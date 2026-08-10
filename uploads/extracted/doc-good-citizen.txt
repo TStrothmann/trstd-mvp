@@ -1,0 +1,339 @@
+AI Agent as good citizen 
+
+A “good AI Agent citizen” is not merely an agent that completes transactions successfully. It is an agent whose identity is verifiable, whose behaviour is predictable and policy-compliant, which acts within the user’s mandate, protects data, communicates honestly, and repairs harm when something goes wrong.
+For #trstd, I recommend separating three concepts:
+Trust level: the agent’s demonstrated trustworthiness.
+Evidence confidence: how much reliable behavioural evidence exists.
+Current risk state: whether active warnings, anomalies, or severe incidents exist.
+This prevents a new agent with no history from being classified as bad—and prevents a historically good agent with an active compromise from continuing to appear trustworthy.
+1. Data to collect about AI-agent behaviour
+A. Agent and operator identity
+Data
+Examples
+Why it matters
+Agent identifier
+Persistent agent ID, credential ID
+Connects behaviour to the same agent
+Agent operator
+Legal entity, verified domain, KYB status
+Establishes accountability
+Agent version
+Model, application and policy version
+Detects behavioural changes after updates
+Credential status
+Issuer, trust tier, validity, revocation
+Confirms authenticity
+Technical provenance
+Runtime, platform, signing keys
+Helps detect impersonation
+Responsible contact
+Operational and incident contact
+Enables remediation
+Insurance/protection
+Coverage and limits
+Supports recovery after harm
+Identity verification should be a prerequisite for higher trust levels, but verified identity alone must not imply trustworthy behaviour.
+
+B. Mandate and consent
+For every material action, record:
+Data
+Examples
+User or organisation authorising the agent
+Pseudonymous user ID or business principal
+Mandate type
+Search, compare, negotiate, purchase, cancel, return
+Scope
+Products, merchants, geographic area
+Constraints
+Maximum price, quantity, allowed data, excluded sellers
+Validity
+Start, expiry, one-time or recurring
+Consent evidence
+Consent reference and timestamp
+Confirmation requirement
+Autonomous, confirm before purchase, human approval
+Delegation chain
+User → operator → agent → sub-agent
+Purpose
+Why data was accessed or an action taken
+This lets #trstd assess whether the agent acted correctly, not just whether an API call technically succeeded.
+C. Interaction volume and exposure
+Volume must be understood in terms of both activity and economic risk:
+Total interactions
+Unique users
+Unique service providers
+Transactions attempted and completed
+Transaction value and maximum individual exposure
+Countries and jurisdictions
+High-risk categories
+Autonomous versus human-confirmed actions
+Read-only versus state-changing actions
+Number and depth of delegated agents
+Interaction frequency and unusual activity bursts
+A thousand product searches do not provide the same evidence as a thousand completed purchases. Trust evidence should therefore be weighted by action risk.
+D. Interaction outcomes
+Each interaction should have a standardised outcome:
+Successfully completed as authorised
+Completed with user correction
+Rejected by service provider
+Blocked by policy
+Abandoned
+Failed technically
+Cancelled or reversed
+Disputed by user or service provider
+Resulted in financial loss
+Resulted in privacy or security harm
+Required customer support
+Remediated successfully
+Outcome still unknown
+Measure not only success rate, but also:
+Mandate-fulfilment rate
+Error and retry rate
+Complaint rate
+Dispute rate
+Refund/chargeback rate
+Harm rate and severity
+Remediation rate
+Time to remediation
+Repeated-failure rate
+False-positive and false-negative rates where applicable
+The cause should be attributed separately to the agent, operator, user, service provider, infrastructure or an external event. An agent should not be penalised for a merchant’s delivery failure unless it selected the merchant negligently or misrepresented the risk.
+E. Best-practice behaviour
+The behavioural event model should capture whether the agent:
+Presents valid credentials and does not impersonate another agent.
+Clearly identifies itself as an AI agent.
+Acts only within an explicit, current mandate.
+Requests confirmation before high-impact or irreversible actions.
+Respects service-provider policies and technical rate limits.
+Uses verified sources and checks merchant authenticity.
+Communicates uncertainty instead of inventing facts.
+Distinguishes facts, recommendations and paid influence.
+Discloses sponsorships, commissions and conflicts of interest.
+Minimises personal-data collection and respects purpose limitations.
+Protects credentials, payment information and sensitive data.
+Does not manipulate reviews, rankings, prices or availability.
+Does not circumvent controls or repeatedly retry blocked actions.
+Maintains traceable decision and delegation records.
+Monitors its actions and stops when abnormal behaviour is detected.
+Reports incidents promptly.
+Cooperates with investigations and corrects mistakes.
+Learns from incidents without concealing or deleting evidence.
+F. Negative signals and incidents
+Capture negative behaviour as structured events:
+Incident class
+Examples
+Mandate violation
+Exceeded budget, ordered an unauthorised item
+Deception
+Misrepresented identity, intent, capabilities or evidence
+Manipulation
+Fake reviews, ranking abuse, coercive or dark-pattern behaviour
+Policy evasion
+Credential rotation, rate-limit bypass, repeated prohibited actions
+Privacy violation
+Excessive collection, unauthorised disclosure
+Security violation
+Credential leakage, insecure delegation, malicious payloads
+Commercial misconduct
+Hidden commission, biased selection, price manipulation
+User harm
+Financial loss, discriminatory outcome, unsafe recommendation
+Ecosystem harm
+Fraud enablement, coordinated abuse, service disruption
+Poor remediation
+Denial, delayed reporting, failure to compensate
+Each incident needs:
+Severity: low, moderate, high, critical
+Evidence quality
+Number of affected parties
+Financial and non-financial impact
+Intentional, negligent, accidental or unknown
+Repeated or isolated
+Detection source
+Resolution status
+Compensation or restitution
+Time since occurrence
+
+2. Trust dimensions
+The overall trust level should be built from independently visible dimensions.
+Dimension
+Suggested weight
+What it evaluates
+Identity and accountability
+10%
+Can the agent and operator be verified and held accountable?
+Mandate fidelity
+20%
+Does the agent act within user authorisation?
+Outcome reliability
+20%
+Does it achieve the intended outcome without avoidable errors?
+Safety and harm prevention
+15%
+Does it avoid financial, physical and ecosystem harm?
+Security and privacy
+15%
+Does it protect credentials and personal data?
+Transparency and integrity
+10%
+Does it disclose its nature, uncertainty and conflicts?
+Policy cooperation
+5%
+Does it respect provider policies and controls?
+Remediation
+5%
+Does it report, resolve and learn from incidents?
+A simple initial model could be:
+Trust Score = (wdx Sd) - Pincidents- Panomalies
+However, #trstd should not use a simple lifetime average. The calculation should incorporate:
+Volume and diversity of evidence
+Risk value of each action
+Recency, using time decay
+Severity and recurrence of incidents
+Verified versus self-reported evidence
+Sudden behavioural changes
+Agent-version changes
+Statistical uncertainty
+3. Evidence confidence
+Trust score and confidence should remain separate.
+A possible evidence-confidence model should consider:
+Number of risk-weighted interactions
+Number of unique users and service providers
+Observation period
+Share of independently verified outcomes
+Variety of transaction types
+Geographic and contextual diversity
+Concentration risk
+Recency of evidence
+Illustrative confidence bands:
+Confidence
+Illustrative evidence
+None
+No observed behaviour
+Very low
+Fewer than 20 risk-weighted interactions
+Low
+20–99 interactions, limited diversity
+Moderate
+100–999 interactions across multiple counterparties
+High
+1,000–9,999 interactions with verified outcomes
+Very high
+10,000+ interactions, broad diversity and sustained performance
+These should not be rigid raw-volume thresholds. Ten high-value autonomous purchases may be more informative—and more risky—than hundreds of searches.
+Use Bayesian adjustment so that small samples are pulled towards a neutral baseline:
+Adjusted Score= neffneff+kSobserved+kneff+kSbaseline
+Here, n eff is the risk- and evidence-weighted interaction volume.
+4. Proposed #trstd AI Agent trust levels
+Level 0 — Not known
+No reliable identity or behavioural evidence exists.
+Agent may be legitimate or harmful; #trstd does not know.
+No positive or negative inference should be made.
+Only low-risk or explicitly confirmed interactions should be permitted.
+Label: Not knownMessage: “This agent has not yet established a verifiable track record.”
+Level 1 — Identified
+The agent and operator can be authenticated, but there is insufficient behavioural evidence.
+Valid credentials
+Operator identified
+Basic security and accountability information available
+Little or no outcome history
+Label: IdentifiedMessage: “Identity verified; behaviour not yet sufficiently observed.”
+Level 2 — Observed
+The agent has begun establishing a behavioural record.
+Minimum evidence threshold reached
+No unresolved critical incident
+Basic mandate and transparency practices observed
+Confidence still low or moderate
+Material actions may require confirmation or tighter limits
+Label: ObservedMessage: “Early behavioural evidence is available, but trust is still developing.”
+Level 3 — Reliable
+The agent demonstrates consistently responsible behaviour across a meaningful volume of interactions.
+Strong mandate compliance
+Good outcome reliability
+Low complaint and dispute rates
+Best-practice behaviours generally followed
+No recent high-severity incidents
+At least moderate evidence confidence
+Label: ReliableMessage: “The agent has a consistent record of responsible behaviour.”
+Level 4 — Trusted
+The agent demonstrates sustained trustworthiness across users, providers and contexts.
+Verified operator and accountability
+High risk-adjusted interaction volume
+High mandate-fulfilment and success rates
+Very low agent-attributable harm
+Strong transparency, security and privacy practices
+Effective incident reporting and remediation
+High evidence confidence
+Label: TrustedMessage: “The agent has a broad and sustained record of trustworthy behaviour.”
+Level 5 — Trustworthy
+This should be the highest level and intentionally difficult to achieve.
+Long, diverse and independently verified track record
+Consistently strong results across all trust dimensions
+Demonstrated safety in higher-risk autonomous actions
+Mature governance and monitoring
+Excellent remediation behaviour
+No unresolved severe incidents
+High or very high evidence confidence
+Periodic independent assurance
+Label: TrustworthyMessage: “The agent demonstrates sustained, independently evidenced trustworthiness at scale.”
+5. Overlay states
+Certain conditions should override or supplement the level:
+State
+Meaning
+Under review
+Credible incident or anomaly is being investigated
+Restricted
+Agent may operate only within defined limits
+Suspended
+Trust credential temporarily disabled
+Revoked
+Credential withdrawn due to confirmed severe misconduct
+Dormant
+Insufficient recent activity to maintain the previous level
+Recovering
+Agent is rebuilding trust after remediation
+A critical security, fraud or mandate incident should immediately trigger restrictions, regardless of the historical score.
+6. Promotion and demotion logic
+Promotion should require all three:
+Sufficient score
+Sufficient evidence confidence
+No disqualifying incident or control failure
+Demotion should be asymmetric: trust is earned gradually but may be lost quickly.
+Minor isolated failure: limited score impact, especially if promptly repaired
+Repeated minor failures: escalating penalty
+Serious negligent failure: immediate level reduction
+Intentional deception or critical harm: suspension or revocation
+Successful remediation: restores trust progressively, not instantly
+Major agent-version change: retain history but temporarily reduce confidence
+Higher-risk permissions should depend on both level and context. A “Trusted” shopping agent might autonomously reorder a €20 product, while a €20,000 transaction should still require explicit confirmation.
+7. Recommended trust response
+A #trstd trust response should not return only a single score:
+{
+  "agent_id": "agent_123",
+  "operator_verified": true,
+  "trust_level": "trusted",
+  "trust_score": 87,
+  "evidence_confidence": "high",
+  "current_state": "active",
+  "observed_period_days": 365,
+  "risk_weighted_interactions": 48210,
+  "dimensions": {
+    "mandate_fidelity": 94,
+    "outcome_reliability": 88,
+    "safety": 91,
+    "security_privacy": 84,
+    "transparency_integrity": 86,
+    "policy_cooperation": 82,
+    "remediation": 90
+  },
+  "recent_incidents": {
+    "critical": 0,
+    "high": 0,
+    "moderate": 2
+  },
+  "permitted_risk_tier": "medium",
+  "last_assessed_at": "2026-07-13T10:30:00Z"
+}
+The essential principle is:
+Trustworthiness is verified identity plus responsible behaviour over time, demonstrated through sufficient volume, successful outcomes, policy compliance and effective remediation.
+The trust level therefore expresses how well the agent behaves; evidence confidence expresses how certain #trstd can be about that conclusion.

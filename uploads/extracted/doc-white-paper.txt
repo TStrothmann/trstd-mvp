@@ -1,0 +1,547 @@
+TRUSTED SHOPS  |  STRATEGIC WHITE PAPER
+#trstd
+The Trust Infrastructurefor People, Brands and AI
+In the Age of AI, Trust Must Be Verifiable.
+
+A strategic publication for potential customers and partnersJuly 2026  |  Customer & Partner White Paper
+
+  EXECUTIVE SUMMARY
+AI can connect. It still needs to earn trust.
+AI agents are becoming a new participant in the digital economy. They can research, compare, communicate and increasingly take action on behalf of people and organisations.
+The opportunity
+New standards are teaching AI agents how to connect, collaborate, shop and pay. Yet every organisation still faces the same business question: Should we trust this interaction?
+#trstd is designed to answer that question. It is an open trust infrastructure through which People, Brands and AI Agents can verify each other before they interact.
+53%
+of web traffic was automated in 2025[1]
+The challenge is no longer “bot or human”. It is trusted automation or uncontrolled automation.
+
+PEOPLE VERIFY BRANDS
+#trstd Login
+A personal #trstd Secret helps a person recognise a genuine participating site.
+AI AGENTS VERIFY BRANDS
+#trstd Protocol
+Brands publish verified, machine-readable trust signals through a Trust Authority.
+BRANDS VERIFY AI
+Credentials + reputation
+Brands check an agent’s credential and Trust Level before granting access.
+
+KEY TAKEAWAY
+#trstd makes trust bidirectional, portable and actionable: verified brands become easier to choose, responsible agents earn access, and suspicious interactions can be challenged or blocked.
+
+  THE PAPER AT A GLANCE
+The idea in 30 seconds
+A Trust Authority verifies facts, signs trusted evidence and turns real behaviour into a reputation that can be used across an ecosystem.
+01  Why now
+AI is becoming the interface to the digital economy.
+02  The Trust Gap
+Connection, authentication and payment do not equal trust.
+03  What #trstd is
+A shared trust infrastructure—not another transaction protocol.
+04  How it works
+Three directions of trust centred on the Trust Authority.
+05  Business value
+Security, visibility, access and new customer journeys.
+06  Use cases
+Retail, high-bot-traffic platforms, insurance and beyond.
+07  Ecosystem fit
+How #trstd complements UCP, A2A, MCP, AP2 and Web Bot Auth.
+08  Why Trusted Shops
+A proven trust network extended into the AI economy.
+
+PLAIN-ENGLISH DEFINITIONS
+AI Agent
+Software that can plan and take actions for a person or organisation—not only answer questions.
+Brand
+Any organisation offering a digital service: retailer, bank, insurer, airline, platform, marketplace or enterprise provider.
+Trust Authority
+An independent party that verifies evidence, issues credentials and provides a trustworthy status others can rely on.
+Trust Level
+A current, context-specific view of whether an agent should be allowed to perform a particular action.
+
+KEY TAKEAWAY
+Identity tells us who is acting. A mandate tells us what is authorised. Behaviour tells us whether that participant should continue to be trusted.
+
+01  WHY NOW
+AI is becoming the interface to the digital economy
+The first wave of the internet connected people to websites. The next wave lets people express an intent and delegate the work to an AI agent.
+
+This shift is already visible in product research and AI-assisted shopping. It will extend to booking, claims, payments, account servicing, procurement and enterprise workflows. Retail is a clear starting point—but any industry with digital transactions will face the same trust questions.
+SCALE
+53% automated traffic
+Bots accounted for more than half of web traffic in 2025; 40% of all traffic was classified as malicious.
+SPEED
+12.5× growth
+Thales reported a 12.5-fold increase in AI-enabled bot attacks in one year.
+COMPLEXITY
+A third category
+AI agents are neither traditional “good bots” nor simple attack bots. Their purpose and permission must be understood.
+
+Industry data: Thales 2026 Bad Bot Report[1]
+
+KEY TAKEAWAY
+Automated access is becoming normal business traffic. A binary “allow all” or “block all” strategy is no longer sustainable.
+
+02  THE TRUST GAP
+Connection is not the same as trust
+The emerging protocol stack can move data and execute actions. Businesses still need a reliable way to understand authenticity, authority, intent and reputation.
+1  Authenticity
+A logo, domain or polished website can be copied. People and AI need proof that a Brand is genuinely who it claims to be.
+2  Intent
+A legitimate assistant and an abusive scraper may use the same API or browser. Technical access alone does not reveal business purpose.
+3  Authority
+An AI agent may be identifiable but still lack permission to access an account, submit a claim or complete a purchase.
+4  Reputation
+Each Brand sees only a fragment of an agent’s behaviour. Good conduct does not travel—and bad actors can repeatedly start again.
+
+The false choice facing digital businesses
+BLOCK EVERYTHING
+Protect systems—but become invisible to legitimate AI assistants, search and emerging agent-driven demand.
+OPEN EVERYTHING
+Gain reach—but expose content, inventory, accounts and business logic to scraping, scalping, fraud and abuse.
+#trstd creates a third option: differentiated access based on verifiable trust.
+The need is already visible: Germany’s Verbraucherzentrale NRW reported that its Fake-Shop Finder had identified 86,000 fraudulent shops, with around 1,200 more added each month.[2]
+
+KEY TAKEAWAY
+Without shared trust, every Brand must become its own border control—and every AI provider must prove itself separately to every Brand.
+
+03  INTRODUCING #TRSTD
+A shared trust infrastructure—not another transaction protocol
+#trstd turns verified identities, trust signals, credentials and observed behaviour into decisions that people, organisations and AI agents can use.
+Think of it as four familiar ideas brought to the AI economy
+A digital passport
+A verifiable identity for a Brand, AI agent and the organisation responsible for it.
+A verified business profile
+Machine-readable evidence such as domain ownership, certification, authentic reviews and assurance.
+A living reputation
+Trust earned through policy-compliant behaviour and real outcomes—not simply claimed at registration.
+A smart access decision
+A Brand remains in control and can allow, limit, challenge or block an action according to its policy.
+
+The Trust Authority is the centre of the model
+A Trust Authority, such as Trusted Shops, verifies evidence and signs it so others can rely on it. It can verify Brands, issue credentials to AI agents, observe relevant interaction outcomes, maintain a current Trust Level and answer verification requests in real time.
+
+KEY TAKEAWAY
+Just as a certificate authority helps a browser verify a website certificate, a #trstd Trust Authority helps the digital ecosystem verify Brands and AI agents—and understand their reputation.
+
+WHAT #TRSTD IS NOT
+Not a checkout system
+It complements transaction protocols such as UCP rather than replacing them.
+Not a universal social score
+Trust is tied to a capability and context—for example, search, purchase or payment.
+Not blind acceptance
+Every Brand keeps its own policies and makes the final access decision.
+Not a public data pool
+The goal is to share the proof and decision needed—not expose raw personal or proprietary data.
+
+04  HOW #TRSTD WORKS
+Three directions of trust, one shared Trust Authority
+The distinctive idea behind #trstd is that trust must flow in every direction—not only from the consumer to the Brand.
+
+Figure 1 — The three-direction trust model behind #trstd.
+1
+People verify Brands
+with #trstd Login and a personal #trstd Secret.
+2
+AI Agents verify Brands
+through machine-readable trust signals verified by a Trust Authority.
+3
+Brands verify AI Agents
+through credentials and reputation issued and maintained by the Trust Authority.
+
+KEY TAKEAWAY
+Together, these flows create bidirectional trust: the Brand can recognise a genuine, responsible agent, while the agent—and the person it represents—can recognise a genuine, trustworthy Brand.
+
+04.1  PEOPLE VERIFY BRANDS
+#trstd Login makes authenticity personal
+Traditional trustmarks and brand logos are visual signals. They can be copied. #trstd Login adds a personal proof that a fake site cannot simply paste into a page.
+
+How the experience works
+A person securely signs in to their #trstd account. After account setup, a personal #trstd Secret is linked to that trusted relationship.[10]
+When the person visits a participating Brand, the Trust Authority verifies that the site is genuine.
+Only the genuine #trstd experience can display that person’s Secret. A lookalike or phishing site cannot reproduce the authenticated proof.
+What this changes for the business
+Stronger anti-phishing signal
+A copied badge is no longer enough to impersonate the Brand.
+Confidence for unfamiliar Brands
+A customer can recognise a genuine site even when the Brand is new to them.
+Less purchase friction
+Trust can be established at the moment of decision rather than through manual research.
+A relationship, not a generic badge
+The proof is personal to the user and backed by the Trust Authority.
+
+KEY TAKEAWAY
+A fake site can copy what everyone sees. It cannot copy a personal proof delivered through a trusted #trstd relationship.
+
+04.2  AI AGENTS VERIFY BRANDS
+AI should verify—not guess
+An AI agent cannot safely rely on visual impressions or marketing claims. It needs structured evidence that can be checked automatically before it recommends, shares data or transacts.
+
+What a Brand publishes through #trstd
+Verified identity
+The legal organisation and the domain or service endpoint belong together.
+Trust status
+Certification, current validity, suspensions or relevant compliance information.
+Authentic experience signals
+Verified customer reviews, dispute outcomes and service quality indicators.
+Assurance and protection
+Buyer protection, insurance, guarantees or other evidence relevant to the transaction.
+Risk signals
+Known fake-shop, impersonation, malware or fraud warnings where appropriate.
+Proof and provenance
+Who verified each claim, when it was issued and whether it is still valid.
+
+The Brand exposes these signals in a machine-readable #trstd profile. The AI agent can query the Trust Authority, verify the cryptographic proof and make a decision based on evidence rather than appearance.
+
+KEY TAKEAWAY
+For Brands, machine-verifiable trust becomes a new form of distribution: it helps AI assistants find, understand and prefer genuine organisations.
+
+04.3  BRANDS VERIFY AI AGENTS
+Good agents should be welcomed. Bad agents should not look the same.
+Before granting access to content, inventory, accounts or checkout, a Brand needs more than a User-Agent string or an IP address. It needs verifiable identity and reputation.
+
+The decision in plain English
+REQUESTED ACTION
+EVIDENCE
+BRAND POLICY
+Read public information
+Identified agent
+Allow
+Access structured price or inventory data
+Observed, policy-compliant agent
+Allow with limits
+Place an order
+Trusted agent + valid customer mandate
+Allow within scope
+Access sensitive account data
+Insufficient evidence or weak mandate
+Challenge or deny
+Any action
+Revoked credential or confirmed abuse
+Block
+Illustrative policy only. Each Brand defines its own thresholds, limits and confirmation requirements.
+
+KEY TAKEAWAY
+A credential proves who the agent is. Reputation helps the Brand decide what that agent should be allowed to do now.
+
+04.4  TRUST IS EARNED
+An AI agent’s reputation is built through behaviour
+Registration creates identity. Repeated, policy-compliant interactions create trust. Serious incidents can reduce, restrict or revoke it.
+
+Signals that build—or reduce—trust
+Policy compliance and rate-limit discipline
+Successful, accurate transactions
+Respect for permissions and data rules
+Incidents, complaints and fraud indicators
+Dispute handling and speed of remediation
+Recency and diversity of verified interactions
+Trust is context-specific
+The same agent can be:
+Trusted for product search
+Observed for placing an order
+Unproven for initiating payment
+Restricted after a security incident
+Trust Level + capability + context + confidence
+The trust graph: a shared memory of verified relationships
+The Trust Authority maintains a graph of verified relationships and outcomes: which organisation operates an agent, which user mandate applies, which Brand received the request, what happened and whether an incident was resolved. It is not a public social graph. Raw personal and commercial data can remain with the source; the ecosystem receives the proof, status and reason needed for a decision.
+
+KEY TAKEAWAY
+Share the decision and the proof—not the dossier. Trust must be explainable, privacy-conscious and open to correction or appeal.
+
+05  BUSINESS VALUE
+From a security cost to a growth capability
+#trstd helps organisations protect digital channels while making them more accessible to legitimate AI-driven demand.
+For People
+Recognise genuine Brands, control delegated actions, understand when AI is acting and retain a clear path for redress.
+For Brands & Platforms
+Welcome trusted agents, reduce fraud and scraping, become visible to AI, set differentiated policies and unlock new journeys.
+For AI Providers
+Prove legitimacy, reduce blocking, understand access rules, build portable reputation and reach more participating Brands.
+For Ecosystem Partners
+Offer trust services at the gateway, cloud, identity, payment or data layer without each customer recreating the same system.
+
+Business outcomes #trstd can influence
+GROWTH
+More qualified AI traffic
+Verified Brands can be discovered and recommended; trusted agents can move further through the journey.
+CONTROL
+Better access decisions
+Replace blanket bot blocking with policies based on identity, reputation, purpose and context.
+EFFICIENCY
+Reusable trust
+Reduce duplicate onboarding, partner checks and custom trust integrations across organisations.
+
+Revenue & conversion
+Agent-originated discovery, qualified referrals, completion rates and average transaction value.
+Risk & abuse
+Fraud, scraping, scalping, account takeover, chargebacks and policy violations.
+Operational quality
+False-positive bot blocks, manual review effort, time to onboard an AI partner and incident resolution time.
+Customer confidence
+Use of verified Brands, safe delegation, dispute transparency and trust in AI-enabled journeys.
+
+KEY TAKEAWAY
+The strategic value is not only blocking bad automation. It is safely opening the door to good automation.
+
+06.1  USE CASE 1
+AI shopping: from the cheapest offer to the safest choice
+A customer asks an AI assistant: “Find the best laptop under €1,000 and buy it from a trustworthy seller.”
+WITHOUT #TRSTD
+The agent may rely on rankings, page content or links that look plausible. A cloned shop can appear legitimate, and the retailer sees only an unknown automated buyer.
+WITH #TRSTD
+The agent verifies the seller’s identity, domain, reviews and protection signals. The retailer verifies the agent, its operator and the customer mandate.
+BUSINESS RESULT
+The customer avoids fake shops. Genuine Brands gain AI visibility. The retailer can complete the transaction with defined limits and clear accountability.
+The #trstd flow
+The AI queries the Trust Authority before recommending the seller.
+The Brand’s verified trust profile confirms that the organisation and domain are genuine.
+At checkout, the Brand checks the agent credential and the customer’s authorised spending scope.
+The completed transaction—or any incident—becomes verified behavioural evidence for future interactions.
+Recent reporting has documented AI shopping results leading consumers to convincing cloned retail sites, showing why machine-verifiable Brand authenticity matters.[3]
+Value to measure in a pilot
+Trust & safety
+Fake-shop avoidance, fraud rate and chargebacks.
+Distribution
+Inclusion in AI recommendations and verified referrals.
+Commerce
+Agent conversion, basket value and checkout completion.
+Experience
+Customer confirmation rate and time to purchase.
+
+KEY TAKEAWAY
+In agentic shopping, a Brand that cannot be verified may become a Brand that is not selected.
+
+06.2  USE CASE 2
+High-bot-traffic platforms: welcome good bots, block bad ones
+Retailers, airlines, ticketing companies, marketplaces, media businesses and travel platforms already receive huge volumes of automated traffic.
+Today’s dilemma
+Block bots
+Protect inventory and content, but also block legitimate AI assistants and lose visibility in new customer journeys.
+Allow bots
+Gain reach, but expose systems to scraping, scalping, credential abuse, inventory hoarding and business-logic attacks.
+
+How #trstd changes the decision
+1  IDENTIFY
+The agent signs the request and presents a credential.
+2  VERIFY
+The platform checks the operator, purpose, status and Trust Level with the Trust Authority.
+3  APPLY POLICY
+Trusted agents receive structured access; new agents receive limited access; abusive agents are blocked.
+4  LEARN
+Interaction outcomes update reputation and improve future decisions.
+
+SECURITY
+Protect high-value assets
+Inventory, content, accounts, APIs and business logic.
+GROWTH
+Preserve legitimate demand
+Remain accessible to shopping, travel and service agents.
+ECONOMICS
+Create differentiated access
+Offer trusted-agent APIs, higher limits or premium data services.
+
+Akamai reported that AI bots represented 47.9% of commerce traffic across its network by December 2025—illustrating why intent and trust are becoming operational requirements.[12]
+
+KEY TAKEAWAY
+The objective is not “bot management”. It is automation governance: deciding which agents may do what, under which conditions.
+
+06.3  USE CASE 3
+Insurance: a trusted action on behalf of a customer
+A customer asks an AI assistant: “Report my accident, upload the documents and start my claim.”
+TRUST QUESTIONS
+Is the agent genuine?
+Who operates it?
+Did the customer authorise this claim?
+Which policy data may it access?
+Which steps require human confirmation?
+WITH #TRSTD
+The insurer verifies the agent credential and reputation.
+The customer mandate proves the permitted action and scope.
+The agent can verify the insurer before sharing sensitive data.
+Each action remains attributable and auditable.
+Incidents and successful outcomes update trust.
+Business value
+SPEED
+Faster first notice of loss
+Automate data collection and routine steps without losing control.
+RISK
+Lower fraud and access risk
+Require proof of agent identity, customer authority and current trust.
+COMPLIANCE
+Clear accountability
+Create an evidence trail for every delegated action and decision.
+
+The same pattern applies wherever an AI acts in a transaction
+Banking
+Retrieve documents, manage service requests or initiate a payment only when the mandate and agent Trust Level are sufficient.
+Travel
+Book or change journeys while airlines distinguish customer agents from inventory scrapers and fare-abuse bots.
+Enterprise & B2B
+Allow trusted agents to access APIs, place orders, open support tickets or coordinate workflows across organisations.
+Media & data
+Offer licensed, policy-compliant access to trusted AI agents while controlling scraping and usage rights.
+
+KEY TAKEAWAY
+The reusable pattern is simple: verify the service, verify the agent, verify the mandate, then make a context-specific decision.
+
+07  ECOSYSTEM FIT
+A trust layer that complements—rather than competes with—the protocol stack
+The AI economy needs multiple layers. Communication, commerce, payments, authentication and trust solve different problems.
+
+Figure 2 — #trstd can operate across the emerging agent protocol stack.
+INITIATIVE
+PRIMARY PURPOSE
+THE QUESTION IT ANSWERS
+MCP
+Connects AI applications to tools and data.
+What tools or information can the agent use?
+A2A
+Lets agents discover and collaborate with other agents.
+How do agents work together?
+UCP
+Standardises merchant discovery, checkout and order flows.
+How is an agentic commerce journey executed?
+AP2
+Supports secure payment authorisation and mandates.
+Was the payment action authorised?
+Web Bot Auth
+Cryptographically authenticates automated HTTP requests.
+Which automated client signed this request?
+W3C VC
+Defines a standard data model for verifiable claims.
+How can a claim be packaged and verified?
+#trstd
+Verifies Brands and AI agents, builds behavioural reputation and supports access decisions.
+Should this interaction be trusted—and under what conditions?
+UCP already includes identity-linking and transaction-accountability mechanisms. #trstd is complementary: it adds an independent Trust Authority, Brand verification for People and AI, and a cross-interaction reputation layer that can work with UCP or outside commerce.
+08  WHY TRUSTED SHOPS
+A proven trust network extended into the AI economy
+Trust infrastructure cannot be created by technology alone. It requires verification expertise, behavioural evidence, governance and network acceptance.
+EXPERIENCE
+Since 1999
+Trusted Shops has verified digital businesses and helped consumers transact with greater confidence.
+NETWORK
+45M+ shoppers
+Trusted Shops currently reports a community of more than 45 million shoppers and more than 32,000 online shops.
+ACTIVITY
+1M transactions/day
+The existing Community of Trust provides real-world signals, relationships and operating experience at scale.
+
+Trusted Shops public company and product information[11]
+Why the existing capabilities matter
+Identity and domain verification
+A foundation for proving that a digital business is genuine.
+Trustmark and Buyer Protection
+Experience turning assurance into a signal people can use at the moment of decision.
+Verified reviews and outcomes
+A long history of collecting behavioural and service evidence.
+Fraud and fake-shop expertise
+Operational knowledge of impersonation, misuse and trustmark abuse.
+Consumer relationship
+The #trstd account and personal #trstd Secret create a direct trust link with People.
+Neutral third-party role
+Trusted Shops already operates between businesses and consumers rather than as the buyer or seller.
+
+An open ecosystem—not a closed gatekeeper
+#trstd is designed to work with open standards and multiple technology providers. Over time, the ecosystem can include Brands, AI platforms, cloud providers, identity and credential services, payment providers, security companies, auditors and additional recognised Trust Authorities. The goal is interoperable trust—not lock-in.
+
+KEY TAKEAWAY
+Trusted Shops is not starting from zero. #trstd extends a proven model from “People trust Brands” to “People, Brands and AI trust each other.”
+
+09  HOW TO ENGAGE
+Start with one high-value interaction and prove the business case
+A useful #trstd pilot does not need autonomous payments on day one. It should focus on a real trust problem with measurable security and growth outcomes.
+Potential customer and partner roles
+Brand or Platform
+Publish verified trust signals, accept agent credentials, define access policies and share signed outcomes.
+AI Provider
+Register the operator and agents, integrate credentials, follow declared policies and earn reputation through behaviour.
+Cloud, CDN or API Partner
+Verify credentials at the edge, enforce decisions and provide scalable event and policy infrastructure.
+Evidence Provider
+Contribute KYB, fraud, payment, security, audit or dispute signals with clear provenance.
+
+A pragmatic 90-day pilot
+1  DEFINE
+Choose the use case, participants, requested actions, risk thresholds and success metrics.
+2  VERIFY
+Onboard the Brand and selected AI agents; issue credentials and publish the initial trust profile.
+3  DECIDE
+Integrate allow, limit, challenge and block decisions into the gateway, application or workflow.
+4  LEARN
+Capture outcomes, update reputation and compare results with the existing control group.
+
+What success looks like
+Access quality
+More legitimate agents recognised; fewer trusted agents blocked.
+Risk reduction
+Lower abuse, fraud, scraping, scalping or unauthorised actions.
+Growth
+More verified AI referrals, completed journeys or partner integrations.
+Operations
+Less manual review and faster onboarding, incident response and policy change.
+
+KEY TAKEAWAY
+Choose a journey where the business currently has to trade growth for security. #trstd should make both better.
+
+  SOURCES & NOTES
+Selected public references
+This paper is written for a business audience. The sources below provide additional detail on the market context and complementary standards.
+1
+Thales / Imperva — 2026 Bad Bot Report
+Reports that bots accounted for 53% of web traffic in 2025, 40% of traffic was malicious, and AI-enabled bot attacks increased 12.5× year over year.
+https://cpl.thalesgroup.com/about-us/newsroom/ai-driven-bot-attacks-surged-according-to-bad-bot-report
+2
+Verbraucherzentrale NRW — Fakeshops haben Hochkonjunktur
+Reports 86,000 fraudulent shops identified by its Fake-Shop Finder and around 1,200 new shops added per month.
+https://www.verbraucherzentrale.nrw/pressemeldungen/digitale-welt/fakeshops-haben-hochkonjunktur-113777
+3
+The Guardian — Cloned sites and AI shopping scams
+Documents examples of AI shopping results directing users to convincing cloned retail sites.
+https://www.theguardian.com/money/2026/jun/07/ai-chatgpt-shopping-scams-fake-websites
+4
+Google — Universal Commerce Protocol
+Official documentation describing UCP as an open standard for agentic commerce, including merchant discovery, checkout and order capabilities.
+https://developers.google.com/merchant/ucp
+5
+Google — Agent Payments Protocol (AP2)
+Official open-source project for secure and interoperable AI-driven payments and mandates.
+https://github.com/google-agentic-commerce/AP2
+6
+Linux Foundation — A2A Protocol
+Official information on the open Agent2Agent protocol for agent communication and collaboration.
+https://a2a-protocol.org/
+7
+Anthropic — Model Context Protocol
+Official explanation of MCP as an open protocol for connecting AI applications with tools and data sources.
+https://docs.anthropic.com/en/docs/mcp
+8
+IETF — HTTP Message Signatures for automated traffic
+Internet-Draft architecture for cryptographically identifying automated HTTP clients.
+https://www.ietf.org/archive/id/draft-meunier-web-bot-auth-architecture-05.html
+9
+W3C — Verifiable Credentials Data Model v2.0
+W3C Recommendation for expressing cryptographically verifiable and machine-readable claims.
+https://www.w3.org/TR/vc-data-model/
+10
+Trusted Shops — #trstd account login
+Public help article explaining that a personal “trstd secret” is created after the first login.
+https://help.trustedshops.com/hc/de/articles/29174941118866-Dein-Login-bei-Trusted-Shops-Einfach-Sicher
+11
+Trusted Shops — Community of Trust
+Public information on the Trusted Shops network, Buyer Protection and business adoption.
+https://business.trustedshops.com/
+12
+Akamai — Securing the Agentic Storefront
+Reports that AI bots represented 47.9% of commerce traffic across Akamai’s network by December 2025.
+https://www.akamai.com/newsroom/press-release/akamai-research-commerce-becomes-the-epicenter-for-ai-bot-attacks-and-agentic-fraud-in-2026
+Important note
+#trstd is an evolving protocol and ecosystem. Product names, Trust Levels, data models, governance arrangements and availability may evolve through pilots, partner collaboration and standardisation.
+Public web sources accessed 22 July 2026. This document is not legal, regulatory or security advice.
+
+THE VISION
+The Internet connected computers.
+The Cloud connected applications.
+AI will connect autonomous agents.
+#trstd enables them to trust each other.
+In the Age of AI, Trust Must Be Verifiable.
+A trusted digital economy begins with one verified interaction.
