@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="routes.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  h1, h2, h3 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.15; }
+  h1 strong, h2 strong, h3 strong { font-weight: 700; }
+  p, li { font-size: 16px; line-height: 1.65; color: var(--text-secondary); margin: 0; text-wrap: pretty; }
+  p strong { color: var(--text-primary); font-weight: 600; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <nav aria-label="Legal pages" style="position:sticky;top:73px;z-index:150;background:var(--surface-default);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;overflow-x:auto">
+      <sc-for list="{{ legalTabs }}" as="t" hint-placeholder-count="4">
+        <a href="{{ t.href }}" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;height:52px;font-size:15px;font-weight:400;color:{{ t.color }};border-bottom:2px solid {{ t.border }};white-space:nowrap;transition:color 200ms ease,border-color 200ms ease" style-hover="color:var(--primary-main);border-bottom-color:var(--divider-default)">{{ t.tab }}</a>
+      </sc-for>
+    </div>
+  </nav>
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h1 style="font-size:clamp(36px,4.4vw,64px);letter-spacing:-0.02em;max-width:900px">Accessibility</h1>
+      <p style="font-size:20px;line-height:1.55;max-width:min(62ch,620px)">We appreciate your interest in the accessibility of our online presence.</p>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:72px 24px 112px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:min(75ch,760px)">
+      <p>We want everyone to be able to use our website without limitations. That’s why we are committed to digital accessibility and are continuously working to make our offerings accessible to all. Accessibility is a central part of our commitment to actively promote inclusion and create a shopping experience that is truly for everyone.</p>
+      <p>Therefore, we strive to make our online presence accessible <strong>in accordance with the national transposition laws of Directive (EU) 2019/882.</strong></p>
+      <p>This Accessibility Statement applies to: <a href="https://www.trstd.com">https://www.trstd.com</a></p>
+
+      <h3 style="font-size:22px;font-weight:700;margin-top:16px">1. General Description of the Service</h3>
+      <p>Through our online presence, we provide you with access to our website. This is an electronic service within the meaning of Directive (EU) 2019/882 and the national laws transposing it.</p>
+      <p>On our website, you can:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li>Book the Trusted Shops services for consumers (Community of Trust Membership)</li>
+        <li>Book individual services as part of the Community of Trust</li>
+      </ul>
+
+      <h3 style="font-size:22px;font-weight:700;margin-top:16px">2. Descriptions and explanations necessary to understand the provision of the service</h3>
+      <p>On the website, you can choose our products.. You can modify your entries at any time before submitting your binding order by using the correction tools provided and explained during the ordering process. The available payment methods are listed during the checkout process.</p>
+
+      <h3 style="font-size:22px;font-weight:700;margin-top:16px">3. Description of Compliance with Accessibility Requirements</h3>
+      <p><strong>3.1 Application of Harmonized Standards and Technical Specifications</strong></p>
+      <p>Our online presence complies:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li>partially with the European Harmonized Standard (EN) 301 549.</li>
+      </ul>
+      <p>(EN) 301 549, titled “Accessibility requirements for ICT products and services,” is a European standard for digital accessibility.</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li>partially with the Web Content Accessibility Guidelines (WCAG) version: 2.1. It meets level AA.</li>
+      </ul>
+      <p>The WCAG are an international standard for accessibility guidelines, developed and maintained by the World Wide Web Consortium (W3C), the body responsible for standardizing web technologies. The goal of these guidelines is to create structures for digital offerings that enable access and use for all persons in terms of digital accessibility.</p>
+      <p><strong>3.2 Supportive Measures</strong></p>
+      <p>Our website provides the following supportive measures:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li>Use of strong contrasts in texts and images</li>
+        <li>Presentation of mandatory information in text form (no graphics or images)</li>
+        <li>Meaningful and comprehensible design of headings and labelling</li>
+        <li>Character and line spacing and text size can be customised without loss of content</li>
+        <li>Alternative texts for images</li>
+        <li>Comprehensible labelling and explanations (especially for forms)</li>
+        <li>Notes on input errors in text form</li>
+        <li>Textual identification of mandatory fields (e.g. using asterisks)</li>
+        <li>Website elements that can be operated using the keyboard and assistive technologies (e.g. ordering process, interactive elements such as buttons, buttons, links and menus)</li>
+      </ul>
+
+      <h3 style="font-size:22px;font-weight:700;margin-top:16px">4. Contact Information – Report an Accessibility Issue</h3>
+      <p>Have you noticed any accessibility issues? Please feel free to contact us.<br>You can reach us by post via email:</p>
+      <p>Trusted Shops SE</p>
+      <p>Subbelrather Straße 15c<br>50823 Köln<br>Deutschland</p>
+      <p>Email: <a href="mailto:info@trustedshops.de">info@trustedshops.de</a></p>
+
+      <h3 style="font-size:22px;font-weight:700;margin-top:16px">5. Competent Market Surveillance Authorities</h3>
+      <p><strong>For Germany:</strong></p>
+      <p>The following market surveillance authority is responsible for us:</p>
+      <p><strong>Market Surveillance Authority of the Federal States for the Accessibility of Products and Services (MLBF AöR)</strong><br>Carl-Miller-Str. 6<br>39112 Magdeburg<br>Germany</p>
+      <p>Phone: +49 391 28 92 30 23<br>Email: kontakt(at)mlbf-barrierefrei.de</p>
+      <p><strong>For Austria:</strong></p>
+      <p>The following market surveillance authority is responsible:</p>
+      <p><strong>Federal Office for Social Affairs and Disability Affairs (Sozialministeriumservice)</strong><br>Babenbergerstraße 5<br>1010 Vienna<br>Austria</p>
+      <p>Website: <a href="https://www.sozialministeriumservice.at/">https://www.sozialministeriumservice.at/</a></p>
+      <p><strong>For the Netherlands:</strong></p>
+      <p>The competent market surveillance authority is:</p>
+      <p><strong>Netherlands Authority for Consumers and Markets</strong> (Autoriteit Consument &amp; Markt – ACM)<br>P.O. Box 16326<br>2500 BH The Hague<br>The Netherlands</p>
+      <p>Phone: +31 70 722 20 00<br>Email: <a href="mailto:acm-post@acm.nl">acm-post@acm.nl</a><br>Website: <a href="https://www.acm.nl/en">https://www.acm.nl/en</a></p>
+      <p><strong>For France:</strong></p>
+      <p>The competent market surveillance authority is:</p>
+      <p><strong>Directorate General for Competition Policy, Consumer Affairs and Fraud Control (DGCCRF)</strong><br>59 Boulevard Vincent-Auriol<br>Télédoc 071<br>75703 Paris Cedex 13<br>France</p>
+      <p><strong>Websites:</strong></p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li><a href="https://www.economie.gouv.fr/dgccrf">https://www.economie.gouv.fr/dgccrf</a></li>
+        <li><a href="https://signal.conso.gouv.fr/">https://signal.conso.gouv.fr/</a></li>
+      </ul>
+      <p><strong>For Italy:</strong></p>
+      <p><strong>Agency for Digital Italy (AgID)</strong></p>
+      <p>AgID is the competent authority for monitoring compliance with accessibility standards for digital services, including websites and mobile applications covered by Legislative Decree No. 82/2022, implementing Directive (EU) 2019/882 (European Accessibility Act).</p>
+      <p><strong>Agency for Digital Italy (AgID)</strong><br>Registered Office: Viale Liszt, 21, 00144 Rome, Italy<br>Phone: +39 06 85264 1<br>Certified Email (PEC): <a href="mailto:protocollo@pec.agid.gov.it">protocollo@pec.agid.gov.it</a><br>Official Website: <a href="http://www.agid.gov.it">www.agid.gov.it</a></p>
+      <p>If you identify any accessibility issues concerning our service, you may submit a complaint to AgID through the dedicated procedure established for reporting potential non-compliance with the applicable accessibility requirements.</p>
+      <p><strong>For Spain:</strong></p>
+      <p>The authorities responsible for market surveillance are designated at regional level in accordance with Article 27 of Law 11/2023. You may submit a complaint to the national coordination authority, which acts as a contact point for businesses and citizens:</p>
+      <p><strong>Technical Support and Coordination Unit for Market Surveillance Authorities on Accessibility Requirements (UTAC)</strong></p>
+      <p>Ministry of Social Rights, Consumer Affairs and Agenda 2030<br>Paseo del Prado, 18-20<br>28014 Madrid, Spain</p>
+      <p>Contact: <a href="mailto:utac@dsca.gob.es">utac@dsca.gob.es</a></p>
+      <p>Website: <a href="https://www.dsca.gob.es/es/derechos-sociales/discapacidad/unidad-tecnica-apoyo-coordinacion-autoridades-vigilancia-materia">Unidad técnica de apoyo y coordinación de las autoridades de vigilancia en materia de requisitos de accesibilidad (UTAC) | Ministerio de Derechos Sociales, Consumo y Agenda 2030</a></p>
+      <p><strong>For Belgium:</strong></p>
+      <p>FPS Economy - Directorate General for Economic Inspection (FOD Economie – Algemene Directie Economische Inspectie / SPF Economie – Direction générale de l’Inspection économique)</p>
+      <p>Koning Albert II-laan 16 / Avenue Roi Albert II 16<br>1000 Brussel / Bruxelles<br>België / Belgique</p>
+      <p>Email: <a href="mailto:toegankelijkheid-accessibilite@economie.fgov.be">toegankelijkheid-accessibilite@economie.fgov.be</a></p>
+      <p>Reporting form: <a href="https://cc.consumerconnect.be/csp?id=report_form&amp;lang=fr">ConsumerConnect</a></p>
+      <p><strong>For Poland:</strong></p>
+      <p>The authorities responsible for market surveillance with regard to ensuring compliance with accessibility requirements are designated in Article 38(3) of the Act on Ensuring Compliance with Accessibility Requirements for Certain Products and Services by Economic Operators.</p>
+      <p>The competent authorities are:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px">
+        <li><strong>President of the Management Board of PFRON (State Fund for Rehabilitation of Disabled Persons)</strong><br><a href="https://www.pfron.org.pl/kontakt/">https://www.pfron.org.pl/kontakt/</a><br>Responsible for monitoring the accessibility of products and services.</li>
+        <li><strong>Minister Responsible for Digital Affairs</strong><br><a href="https://www.gov.pl/web/cyfryzacja">https://www.gov.pl/web/cyfryzacja</a><br>Responsible for the supervision of accessibility requirements relating to e-commerce services.</li>
+        <li><strong>President of the Office of Electronic Communications (UKE)</strong><br><a href="https://uke.gov.pl/kontakt/">https://uke.gov.pl/kontakt/</a><br>Responsible for consumer terminal equipment with interactive computing capabilities used for offering or providing telecommunications services and services providing access to audiovisual media services, terminals, telecommunications services and audiovisual media access services, general-purpose consumer computer hardware systems and their operating systems, e-book readers, and e-book distribution services.</li>
+      </ul>
+      <p>This statement was created on 05.06.2025.</p>
+      <p>The last update was made on 22.07.2026</p>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" page-key="accessibility" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
+class Component extends DCLogic {
+  _openConsent = (e) => {
+    const ui = window.UC_UI;
+    if (ui && ui.showSecondLayer) { if (e) e.preventDefault(); ui.showSecondLayer(); }
+  };
+
+  renderVals() {
+    // Tab bar renders from the route table (routes.js) — see i18n.md.
+    return {
+      legalTabs: (window.TrstdRoutes ? window.TrstdRoutes.legal : () => [])({ currentKey: "accessibility", active: "accessibility" }).map(t => ({
+        ...t,
+        color: t.active ? "var(--primary-main)" : "var(--text-secondary)",
+        border: t.active ? "var(--primary-main)" : "transparent",
+        onClick: t.cookie ? this._openConsent : undefined
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

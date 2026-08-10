@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="vendor/prettier/format.js"></script>
+<script src="vendor/code-presenter.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  h1, h2, h3 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.15; }
+  h1 strong, h2 strong, h3 strong { font-weight: 700; }
+  p, li { font-size: 16px; line-height: 1.65; color: var(--text-secondary); margin: 0; text-wrap: pretty; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:56px 24px 56px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+      <div style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:var(--radius-full);background:var(--signal-orange-50);color:var(--signal-orange-700);font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Internal · not linked in navigation</div>
+      <h1 style="font-size:clamp(32px,3.6vw,52px);letter-spacing:-0.02em;max-width:900px">Cookie &amp; tracking <strong>audit</strong></h1>
+      <p style="font-size:19px;line-height:1.55;max-width:min(62ch,620px)">Live inventory of everything this page stores on your device, read directly from the browser at the moment you loaded it. Nothing here is hardcoded reporting.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
+        <button type="button" onClick="{{ refresh }}" data-ripple="" style="display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid transparent;background:var(--primary-main);color:#FFFFFF;font-family:inherit;font-size:15px;cursor:pointer" style-hover="background:var(--primary-hover)">Re-scan</button>
+        <button type="button" onClick="{{ openConsent }}" data-ripple="" style="display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:transparent;color:var(--text-primary);font-family:inherit;font-size:15px;cursor:pointer" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Open consent manager</button>
+      </div>
+      <p style="font-size:14px;color:var(--neutral-silver-500)">Scanned {{ scannedAt }} · {{ pageUrl }}</p>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:56px 24px 32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="5">
+        <div style="border:1px solid {{ s.border }};border-left:{{ s.rail }};border-radius:var(--radius-12);padding:20px 22px;display:flex;flex-direction:column;gap:6px;background:{{ s.bg }}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="font-family:'Wix Madefor Display',sans-serif;font-size:36px;line-height:1;color:{{ s.color }}">{{ s.count }}</div>
+            <sc-if value="{{ s.icon }}" hint-placeholder-val="{{ false }}">
+              <span class="material-symbols-rounded" style="font-size:24px;color:{{ s.color }}">{{ s.icon }}</span>
+            </sc-if>
+          </div>
+          <div style="font-size:14px;font-weight:{{ s.weight }};color:{{ s.labelColor }}">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="max-width:1360px;margin:0 auto;padding:0 24px 8px;display:flex;gap:10px;align-items:center;justify-content:flex-end">
+    <button onClick="{{ expandAll }}" data-ripple="" style="--ripple-ink:var(--primary-main);display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:none;cursor:pointer;font-family:'Wix Madefor Text',sans-serif;font-size:15px;color:var(--text-primary)" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Expand all</button>
+    <button onClick="{{ collapseAll }}" data-ripple="" style="--ripple-ink:var(--primary-main);display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:none;cursor:pointer;font-family:'Wix Madefor Text',sans-serif;font-size:15px;color:var(--text-primary)" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Collapse all</button>
+  </div>
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 12px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.cmp.cardBorder }};border-radius:{{ sec.cmp.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.cmp.onToggle }}" aria-expanded="{{ sec.cmp.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Consent manager status<sc-if value="{{ sec.cmp.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.cmp.badgeBg }};color:{{ sec.cmp.badgeFg }}">{{ sec.cmp.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.cmp.iconBg }};color:{{ sec.cmp.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.cmp.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.cmp.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:16px;padding:14px 22px;border-bottom:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-size:14px;color:var(--neutral-silver-500)">{{ r.k }}</div>
+            <div style="font-size:15px;color:var(--text-primary);word-break:break-word">{{ r.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasServices }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:16px">
+          <h3 style="font-size:20px;font-weight:700">Services registered in Usercentrics</h3>
+          <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+            <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) 110px 130px minmax(0,1.4fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+              <div>Service</div><div>Category</div><div>Consent</div><div>In use</div><div>Evidence</div>
+            </div>
+            <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) 110px 130px minmax(0,1.4fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:center">
+                <div style="font-size:15px;color:var(--text-primary)">{{ s.name }}</div>
+                <div style="font-size:14px;color:var(--text-secondary)">{{ s.category }}</div>
+                <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.state }}</span></div>
+                <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ s.useBg }};color:{{ s.useFg }}">{{ s.useLabel }}</span></div>
+                <div style="font-size:13px;color:var(--neutral-silver-500);word-break:break-word">{{ s.evidence }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasIdle }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid var(--signal-orange-100);background:var(--signal-orange-25);border-radius:var(--radius-12);padding:18px 22px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary)">{{ idleCount }} declared services were looked for and produced no cookie and no request</div>
+              <p style="font-size:14px;max-width:min(80ch,800px)">{{ idleNames }}</p>
+              <p style="font-size:14px;max-width:min(80ch,800px)">Check these against the other pages before removing them — a service can be page-specific, or blocked because consent was denied. What is never loaded anywhere can be deleted from the Usercentrics configuration and from the privacy notice.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasUnknown }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);padding:18px 22px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary)">{{ unknownCount }} declared services could not be checked — no detection signature on this page</div>
+              <p style="font-size:14px;max-width:min(80ch,800px)">{{ unknownNames }}</p>
+              <p style="font-size:14px;max-width:min(80ch,800px)">These are marked <strong>Unchecked</strong>, not “not loaded”. The audit has no cookie names or hostnames on file for them, so their absence proves nothing. Do not remove them on the basis of this page — add a signature first, or verify manually in the devtools network tab.</p>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 12px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.undeclared.cardBorder }};border-radius:{{ sec.undeclared.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.undeclared.onToggle }}" aria-expanded="{{ sec.undeclared.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">In use but not declared in Usercentrics<sc-if value="{{ sec.undeclared.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.undeclared.badgeBg }};color:{{ sec.undeclared.badgeFg }}">{{ sec.undeclared.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.undeclared.iconBg }};color:{{ sec.undeclared.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.undeclared.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.undeclared.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Detected on this page but missing from the consent manager. Each row carries a ready-made classification and description that can be pasted into a new Usercentrics service entry.</p>
+      <sc-if value="{{ noUndeclared }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--accent-mint-200);background:var(--accent-mint-50);border-radius:var(--radius-12);padding:24px 22px;font-size:15px;color:var(--text-primary)">Nothing detected on this page that is missing from the consent manager.</div>
+      </sc-if>
+      <sc-if value="{{ hasUndeclared }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ undeclared }}" as="u" hint-placeholder-count="2">
+            <div style="border:1px solid {{ u.borderCol }};border-radius:var(--radius-12);overflow:hidden">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 22px;background:{{ u.headBg }}">
+                <div style="font-size:16px;font-weight:700;color:var(--text-primary)">{{ u.label }}</div>
+                <span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:#FFFFFF;color:{{ u.chipFg }}">{{ u.category }}</span>
+              </div>
+              <div style="display:grid;grid-template-columns:minmax(140px,180px) minmax(0,1fr);gap:12px 20px;padding:18px 22px">
+                <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">Detected via</div>
+                <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ u.evidence }}</div>
+                <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">Suggested category</div>
+                <div style="font-size:15px;color:var(--text-primary)">{{ u.category }}</div>
+                <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">Data purposes</div>
+                <div style="font-size:15px;color:var(--text-primary)">{{ u.purposes }}</div>
+                <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">Suggested description</div>
+                <div style="font-size:15px;line-height:1.6;color:var(--text-secondary);max-width:min(80ch,800px)">{{ u.text }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 12px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.cookies.cardBorder }};border-radius:{{ sec.cookies.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.cookies.onToggle }}" aria-expanded="{{ sec.cookies.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Cookies set right now<sc-if value="{{ sec.cookies.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.cookies.badgeBg }};color:{{ sec.cookies.badgeFg }}">{{ sec.cookies.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.cookies.iconBg }};color:{{ sec.cookies.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.cookies.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.cookies.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Classification is matched against a known-vendor list maintained in this page. Anything unmatched is flagged <strong>Unclassified</strong> and needs a decision before go-live.</p>
+      <sc-if value="{{ noCookies }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px dashed var(--divider-default);border-radius:var(--radius-12);padding:28px 22px;font-size:15px;color:var(--text-secondary)">No cookies readable from JavaScript on this page. HttpOnly cookies are invisible here by design — check the browser devtools Application tab for those.</div>
+      </sc-if>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{ g.color }}"></span>
+            <h3 style="font-size:20px;font-weight:700">{{ g.title }}</h3>
+            <span style="font-size:14px;color:var(--neutral-silver-500)">{{ g.count }}</span>
+          </div>
+          <p style="max-width:min(70ch,700px);font-size:15px">{{ g.blurb }}</p>
+          <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+            <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+              <div>Name</div><div>Set by</div><div>Purpose</div>
+            </div>
+            <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+                <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ c.name }}</div>
+                <div style="font-size:14px;color:var(--text-secondary)">{{ c.vendor }}</div>
+                <div style="font-size:14px;color:var(--text-secondary)">{{ c.purpose }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 12px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.storage.cardBorder }};border-radius:{{ sec.storage.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.storage.onToggle }}" aria-expanded="{{ sec.storage.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Local &amp; session storage<sc-if value="{{ sec.storage.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.storage.badgeBg }};color:{{ sec.storage.badgeFg }}">{{ sec.storage.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.storage.iconBg }};color:{{ sec.storage.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.storage.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.storage.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Storage counts as terminal-equipment access under §25 TDDDG just like cookies — consent rules apply the same way.</p>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:110px minmax(0,1.4fr) minmax(0,1.2fr) 110px;gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Store</div><div>Key</div><div>Set by</div><div>Size</div>
+        </div>
+        <sc-for list="{{ storage }}" as="s" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:110px minmax(0,1.4fr) minmax(0,1.2fr) 110px;gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-size:13px;color:var(--neutral-silver-500)">{{ s.store }}</div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ s.key }}</div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ s.vendor }}</div>
+            <div style="font-size:13px;color:var(--neutral-silver-500)">{{ s.size }}</div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 12px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.banner.cardBorder }};border-radius:{{ sec.banner.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.banner.onToggle }}" aria-expanded="{{ sec.banner.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Consent banner styling<sc-if value="{{ sec.banner.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.banner.badgeBg }};color:{{ sec.banner.badgeFg }}">{{ sec.banner.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.banner.iconBg }};color:{{ sec.banner.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.banner.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.banner.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">The banner renders inside an open shadow root, so a page-level stylesheet does not reach it — <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em;background:var(--neutral-silver-50);padding:1px 5px;border-radius:4px">uc-theme.js</code> adopts the file into that shadow root instead. Usercentrics injects Custom CSS in the same place, so the file works unchanged in the backend. Its class names are randomised per build, so the file uses only Usercentrics’ own <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em;background:var(--neutral-silver-50);padding:1px 5px;border-radius:4px">data-testid</code> and <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em;background:var(--neutral-silver-50);padding:1px 5px;border-radius:4px">uc-*</code> hooks — no selector from the surrounding site. All values sit in the token block at the top.</p>
+      <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent-azure-200);background:var(--accent-azure-50);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-azure-500);margin-top:7px;flex:0 0 10px"></span>
+        <p style="font-size:15px;color:var(--text-primary)">Active now: the stylesheet is linked from the site itself, so the banner already carries this styling on every page. The same file pastes unchanged into Usercentrics Admin → Appearance → Custom CSS — hand it over once Legal has signed it off, then drop the local link.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;padding:4px 0">
+        <sc-for list="{{ cssFacts }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">{{ f.k }}</div>
+            <div style="font-size:15px;color:var(--text-primary)">{{ f.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <trstd-code language="css" label="usercentrics-custom.css" theme="dark" line-numbers>{{ cssExtract }}</trstd-code>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <a href="usercentrics-custom.css" download="" data-ripple="" style="display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);color:var(--text-primary);font-size:15px" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Open usercentrics-custom.css</a>
+        <span style="font-size:14px;color:var(--neutral-silver-500)">Full file — the block above is the token section only.</span>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="free-claims" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.freeClaims.cardBorder }};border-radius:{{ sec.freeClaims.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.freeClaims.onToggle }}" aria-expanded="{{ sec.freeClaims.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Where the site says <strong>free</strong><sc-if value="{{ sec.freeClaims.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.freeClaims.badgeBg }};color:{{ sec.freeClaims.badgeFg }}">{{ sec.freeClaims.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.freeClaims.iconBg }};color:{{ sec.freeClaims.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.freeClaims.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.freeClaims.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Every occurrence of a free-of-charge statement in the copy, with the target group of the page it sits on. Generated into <code>free-claims.json</code> by a keyword scan and classified — a scan cannot judge context, so Legal still reads the pages. What it does guarantee is that no page is forgotten, and that a wording change can be traced to every place it appears.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;padding:4px 0">
+        <sc-for list="{{ freeFacts }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">{{ f.k }}</div>
+            <div style="font-size:15px;color:var(--text-primary)">{{ f.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-for list="{{ freeGroups }}" as="g" hint-placeholder-count="5">
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:10px;height:10px;border-radius:50%;background:var(--brand-blue-400)"></span>
+            <h3 style="font-size:20px;font-weight:700">{{ g.audience }}</h3>
+            <span style="font-size:14px;color:var(--neutral-silver-500)">{{ g.count }}</span>
+          </div>
+          <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+            <div style="display:grid;grid-template-columns:minmax(0,1.9fr) 180px minmax(0,0.8fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+              <div>Wording</div><div>Type</div><div>Page</div>
+            </div>
+            <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:minmax(0,1.9fr) 180px minmax(0,0.8fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+                <div style="font-size:15px;color:var(--text-primary);word-break:break-word">{{ c.text }}</div>
+                <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ c.bg }};color:{{ c.fg }}">{{ c.kind }}</span></div>
+                <div style="font-size:13px;color:var(--neutral-silver-500)"><a href="{{ c.href }}" target="_blank" rel="noopener" style="color:var(--primary-main)" style-hover="color:var(--primary-hover);text-decoration:underline">{{ c.page }}</a> · line {{ c.line }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent-azure-200);background:var(--accent-azure-50);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-azure-500);margin-top:7px;flex:0 0 10px"></span>
+        <p style="font-size:15px;color:var(--text-primary)">What Legal usually asks about each of these: what exactly is free, for how long, and what is not. The site answers that in one sentence — core participation is free, paid plans add advanced services — and it must stay reachable from every place the word appears, in every language. A “free” claim that a visitor cannot resolve into a price list is the part that gets challenged.</p>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="licences" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.licences.cardBorder }};border-radius:{{ sec.licences.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.licences.onToggle }}" aria-expanded="{{ sec.licences.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Third-party <strong>libraries</strong> and their licences<sc-if value="{{ sec.licences.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.licences.badgeBg }};color:{{ sec.licences.badgeFg }}">{{ sec.licences.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.licences.iconBg }};color:{{ sec.licences.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.licences.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.licences.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Open-source components distributed with the website. The register is <code>vendor/versions.json</code>, the notices are in <a href="THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">THIRD-PARTY-LICENSES.txt</a>, and this table compares the two: a library whose notice is missing from that file shows up here as an open finding. Licences are not interchangeable — MIT and ISC need the copyright line carried along, Apache-2.0 additionally needs the licence text and a statement of modification, and the OFL needs both plus a restriction on how the fonts may be passed on. None of them requires anything visible to a visitor, which is why nothing is added to the footer or the Imprint.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;padding:4px 0">
+        <sc-for list="{{ licenceFacts }}" as="f" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">{{ f.k }}</div>
+            <div style="font-size:15px;color:{{ f.color }}">{{ f.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasLicenceFindings }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border:1px solid var(--signal-orange-400);border-left-width:4px;border-radius:var(--radius-12);background:var(--signal-orange-25)">
+          <span class="material-symbols-rounded" style="font-size:22px;color:var(--signal-orange-700);flex:none">warning</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:15px;font-weight:700;color:var(--signal-orange-700)">{{ licenceFindingHead }}</div>
+            <div style="font-size:14px;line-height:1.6;color:var(--text-secondary);max-width:min(70ch,700px)">{{ licenceFindingList }}</div>
+          </div>
+        </div>
+      </sc-if>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.2fr) 96px 110px minmax(0,1.4fr) 150px;gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Library</div><div>Version</div><div>Licence</div><div>Obligation</div><div>Status</div>
+        </div>
+        <sc-for list="{{ licenceRows }}" as="l" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:minmax(0,1.2fr) 96px 110px minmax(0,1.4fr) 150px;gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:15px;color:var(--text-primary);word-break:break-word">{{ l.name }}</div>
+              <div style="font-size:13px;color:var(--neutral-silver-500)">{{ l.copyright }}</div>
+            </div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-secondary)">{{ l.version }}</div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ l.license }}</div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:14px;color:var(--text-secondary)">{{ l.obligation }}</div>
+              <div style="font-size:13px;line-height:1.55;color:var(--neutral-silver-500)">{{ l.action }}</div>
+            </div>
+            <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ l.bg }};color:{{ l.fg }}">{{ l.status }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent-azure-200);background:var(--accent-azure-50);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-azure-500);margin-top:7px;flex:0 0 10px"></span>
+        <p style="font-size:15px;color:var(--text-primary)">The convention for anything added later: the library goes into <code>vendor/versions.json</code>, DevAudit watches its version, this page watches its licence, and the notice goes into <code>THIRD-PARTY-LICENSES.txt</code>. A library that skips a step does not disappear — it appears in one of the two audits as an incomplete entry.</p>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:0 24px 112px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.requests.cardBorder }};border-radius:{{ sec.requests.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.requests.onToggle }}" aria-expanded="{{ sec.requests.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Third-party requests<sc-if value="{{ sec.requests.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.requests.badgeBg }};color:{{ sec.requests.badgeFg }}">{{ sec.requests.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.requests.iconBg }};color:{{ sec.requests.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.requests.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.requests.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">External origins this page actually contacted, from the browser’s resource timing. Each one sees the visitor’s IP address, so each needs a legal basis and an entry in the records of processing. Origins that are not on the reviewed baseline are flagged — treat every flag as a change that has to be investigated before it ships.</p>
+      <sc-if value="{{ hasNewOrigins }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border:1px solid var(--signal-orange-400);border-left-width:4px;border-radius:var(--radius-12);background:var(--signal-orange-25)">
+          <span class="material-symbols-rounded" style="font-size:22px;color:var(--signal-orange-700);flex:none">warning</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:15px;font-weight:700;color:var(--signal-orange-700)">{{ newOriginsHead }}</div>
+            <div style="font-size:14px;line-height:1.6;color:var(--text-secondary);max-width:min(70ch,700px)">{{ newOriginsList }} — not part of the reviewed baseline. Check what added it, whether it is registered in Usercentrics and whether it is loaded behind consent (see consent.md). Once cleared, add it to the baseline in this file.</div>
+          </div>
+        </div>
+      </sc-if>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.5fr) 96px 116px minmax(0,1.3fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Origin</div><div>Requests</div><div>Status</div><div>Note</div>
+        </div>
+        <sc-for list="{{ origins }}" as="o" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,1.5fr) 96px 116px minmax(0,1.3fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);border-left:4px solid {{ o.accent }};align-items:baseline;background:{{ o.rowBg }}">
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ o.host }}</div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ o.count }}</div>
+            <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ o.badgeBg }};color:{{ o.badgeFg }}">{{ o.status }}</span></div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ o.note }}</div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
+const CSS_EXTRACT = `/* usercentrics-custom.css — token block
+   Paste the full file into Usercentrics Admin → Appearance → Custom CSS. */
+
+:root {
+  /* Brand */
+  --trstd-primary: #024DF0;
+  --trstd-primary-hover: #002F9C;
+  --trstd-on-primary: #FFFFFF;
+  --trstd-primary-container: #E6EDFE;
+  --trstd-on-primary-container: #002F9C;
+
+  /* State layers — M3: 8% hover, 12% pressed/focus */
+  --trstd-state-hover: rgba(2, 77, 240, 0.08);
+  --trstd-state-pressed: rgba(2, 77, 240, 0.12);
+  --trstd-state-on-primary: rgba(255, 255, 255, 0.12);
+
+  /* Surfaces */
+  --trstd-surface: #FFFFFF;
+  --trstd-surface-muted: #F6F8FA;
+  --trstd-surface-disabled: #EEF1F4;
+  --trstd-scrim: rgba(20, 21, 24, 0.48);
+
+  /* Text */
+  --trstd-text-display: #000000;
+  --trstd-text-primary: #33363B;
+  --trstd-text-secondary: #6A7079;
+  --trstd-text-disabled: #9CA2A9;
+
+  /* Lines */
+  --trstd-divider: #EAEDEF;
+  --trstd-outline: #BAC0C7;
+
+  /* Shape — M3 Expressive */
+  --trstd-radius-card: 24px;
+  --trstd-radius-field: 12px;
+  --trstd-radius-pill: 9999px;
+  --trstd-radius-pressed: 14px;
+
+  /* Type */
+  --trstd-font-display: "Wix Madefor Display", "Wix Madefor Text", system-ui, sans-serif;
+  --trstd-font-text: "Wix Madefor Text", system-ui, sans-serif;
+  --trstd-font-icon: "Material Symbols Rounded", sans-serif;
+
+  /* Elevation */
+  --trstd-shadow-card: 0 8px 32px rgba(20, 21, 24, 0.16), 0 2px 8px rgba(20, 21, 24, 0.08);
+  --trstd-shadow-1: 0 1px 3px rgba(20, 21, 24, 0.18);
+  --trstd-shadow-2: 0 3px 8px rgba(20, 21, 24, 0.20);
+
+  /* Motion — M3 standard + expressive spring */
+  --trstd-easing: cubic-bezier(0.2, 0, 0, 1);
+  --trstd-easing-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --trstd-duration: 280ms;
+  --trstd-duration-fast: 180ms;
+
+  /* Metrics */
+  --trstd-control-height: 48px;
+  --trstd-focus-ring: 2px;
+
+  /* Switch — M3 spec */
+  --trstd-switch-w: 52px;
+  --trstd-switch-h: 32px;
+  --trstd-switch-thumb-off: 16px;
+  --trstd-switch-thumb-on: 24px;
+}
+
+/* --- Buttons: M3 filled (Accept) + outlined (Deny / Save) ---------------- */
+[data-testid="uc-accept-all-button"],
+[data-testid="uc-deny-all-button"],
+[data-testid="uc-save-button"] {
+  min-height: var(--trstd-control-height) !important;
+  padding: 0 24px !important;
+  border-radius: var(--trstd-radius-pill) !important;
+  font-family: var(--trstd-font-text) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border: 1px solid transparent !important;
+  transition: background-color var(--trstd-duration) var(--trstd-easing),
+              border-radius var(--trstd-duration-fast) var(--trstd-easing-spring);
+}
+[data-testid="uc-accept-all-button"] {
+  background: var(--trstd-primary) !important;
+  color: var(--trstd-on-primary) !important;
+}
+[data-testid="uc-accept-all-button"]:hover { background: var(--trstd-primary-hover) !important; }
+
+/* Save Consents is outlined, not grey — same weight as Accept, no dark pattern */
+[data-testid="uc-deny-all-button"],
+[data-testid="uc-save-button"] {
+  background: transparent !important;
+  color: var(--trstd-primary) !important;
+  border-color: var(--trstd-outline) !important;
+}
+[data-testid="uc-deny-all-button"]:hover,
+[data-testid="uc-save-button"]:hover {
+  background: var(--trstd-state-hover) !important;
+  border-color: var(--trstd-primary) !important;
+}
+/* Expressive: pill morphs to 14px while pressed */
+[data-testid="uc-accept-all-button"]:active,
+[data-testid="uc-save-button"]:active { border-radius: var(--trstd-radius-pressed) !important; }
+
+/* --- Tabs: M3 3px rounded indicator, label weight never changes ---------- */
+[data-testid^="uc-tab-"] {
+  position: relative;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  min-height: var(--trstd-control-height) !important;
+  color: var(--trstd-text-secondary) !important;
+  border: 0 !important;
+}
+[data-testid^="uc-tab-"]::after {
+  content: "";
+  position: absolute; left: 50%; right: 50%; bottom: 0;
+  height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--trstd-primary); opacity: 0;
+  transition: left var(--trstd-duration) var(--trstd-easing),
+              right var(--trstd-duration) var(--trstd-easing),
+              opacity var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid^="uc-tab-"][aria-selected="true"] { color: var(--trstd-primary) !important; }
+[data-testid^="uc-tab-"][aria-selected="true"]::after { left: 0; right: 0; opacity: 1; }
+
+/* --- Switch: M3 52×32 track, 16→24px handle with check icon -------------- */
+[data-testid="uc-toggle"] > span:first-child {
+  width: var(--trstd-switch-w) !important;
+  height: var(--trstd-switch-h) !important;
+  border-radius: var(--trstd-radius-pill) !important;
+  background: var(--trstd-surface-muted) !important;
+  border: 2px solid var(--trstd-outline) !important;
+  box-sizing: border-box !important;
+}
+[data-testid="uc-toggle"] > span:first-child > span {
+  width: var(--trstd-switch-thumb-off) !important;
+  height: var(--trstd-switch-thumb-off) !important;
+  border-radius: 50% !important;
+  background: var(--trstd-outline) !important;
+  transform: translateX(6px) !important;
+  transition: transform var(--trstd-duration) var(--trstd-easing-spring),
+              width var(--trstd-duration) var(--trstd-easing-spring),
+              height var(--trstd-duration) var(--trstd-easing-spring);
+}
+[data-testid="uc-toggle"][aria-checked="true"] > span:first-child {
+  background: var(--trstd-primary) !important;
+  border-color: var(--trstd-primary) !important;
+}
+[data-testid="uc-toggle"][aria-checked="true"] > span:first-child > span {
+  width: var(--trstd-switch-thumb-on) !important;
+  height: var(--trstd-switch-thumb-on) !important;
+  background: var(--trstd-on-primary) !important;
+  transform: translateX(24px) !important;
+}
+[data-testid="uc-toggle"][aria-checked="true"] > span:first-child > span::before {
+  content: "check";
+  font-family: var(--trstd-font-icon);
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+  font-size: 16px;
+  color: var(--trstd-primary);
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+}
+
+/* --- Icons: swap the packaged SVGs for Material Symbols Rounded ---------- */
+[data-testid="uc-close-button"] svg,
+[data-testid="uc-language-button"] svg { display: none !important; }
+[data-testid="uc-close-button"]::before,
+[data-testid="uc-language-button"]::before {
+  font-family: var(--trstd-font-icon);
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40;
+  font-size: 24px;
+}
+[data-testid="uc-close-button"]::before { content: "close"; }
+[data-testid="uc-language-button"]::before { content: "language"; }
+
+/* --- Links --------------------------------------------------------------- */
+[data-testid="uc-privacy-policy-link"],
+[data-testid="uc-imprint-link"],
+[data-testid="uc-second-layer"] a {
+  color: var(--trstd-primary) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+}
+[data-testid="uc-second-layer"] a:hover {
+  color: var(--trstd-primary-hover) !important;
+  border-bottom-color: currentColor;
+}`;
+
+const CSS_FACTS = [
+  { k: "Scope", v: "Usercentrics selectors only" },
+  { k: "Sections", v: "12 — fonts, tokens, container, header/footer, links, buttons, tabs, cards, switches, icons, mobile, a11y" },
+  { k: "Delivery", v: "Adopted into the shadow root by uc-theme.js" },
+  { k: "Buttons", v: "M3 filled + outlined, 48px pill, shape-morph on press" },
+  { k: "Switches", v: "M3 52×32 track, 16→24px handle with check icon" },
+  { k: "Tabs", v: "M3 3px rounded indicator, weight stays 400" },
+  { k: "Icons", v: "Material Symbols Rounded, wght 300 / opsz 40" },
+  { k: "Fonts", v: "Wix Madefor, self-hosted from trstd.com" },
+  { k: "Save Consents", v: "Outlined, not grey — equal weight to Accept" }
+];
+
+const CAT = {
+  essential: { title: "Essential", color: "var(--accent-mint-500)", blurb: "Required for the site to work. No consent needed under §25 (2) TDDDG, but they still belong in the privacy notice." },
+  functional: { title: "Functional", color: "var(--accent-azure-500)", blurb: "Improve the experience but are not strictly necessary. Consent required." },
+  analytics: { title: "Analytics", color: "var(--accent-lavender-500)", blurb: "Measurement and audience insight. Consent required." },
+  marketing: { title: "Marketing", color: "var(--accent-apricot-500)", blurb: "Advertising, retargeting and cross-site profiling. Consent required." },
+  unknown: { title: "Unclassified", color: "var(--signal-orange-400)", blurb: "Not matched against the known-vendor list. Needs classification before go-live." }
+};
+
+// Known vendors: [RegExp, category, vendor, purpose]
+const KNOWN = [
+  [/^ucs?_/i, "essential", "Usercentrics", "Consent state and settings for the consent manager"],
+  [/^uc_/i, "essential", "Usercentrics", "Consent state and settings for the consent manager"],
+  [/^usercentrics/i, "essential", "Usercentrics", "Consent manager storage"],
+  [/^_ga($|_)/, "analytics", "Google Analytics", "Distinguishes visitors and sessions"],
+  [/^_gid$/, "analytics", "Google Analytics", "Distinguishes visitors, 24h"],
+  [/^_gat/, "analytics", "Google Analytics", "Throttles request rate"],
+  [/^_gcl_/, "marketing", "Google Ads", "Conversion attribution from ad clicks"],
+  [/^(IDE|test_cookie)$/, "marketing", "Google DoubleClick", "Ad targeting and frequency capping"],
+  [/^(_fbp|_fbc|fr)$/, "marketing", "Meta", "Advertising and conversion tracking"],
+  [/^(li_|lidc|bcookie|bscookie|UserMatchHistory|AnalyticsSyncHistory)/, "marketing", "LinkedIn", "Advertising and conversion tracking"],
+  [/^__hs|^hubspotutk$|^hs[a-z]*_/i, "analytics", "HubSpot", "Visitor identification and session analytics"],
+  [/^messagesUtk$/, "functional", "HubSpot", "Chat widget visitor identification"],
+  [/^_hj/, "analytics", "Hotjar", "Behaviour analytics and session recording"],
+  [/^(VISITOR_INFO1_LIVE|YSC|PREF|CONSENT|__Secure-YEC)/, "marketing", "YouTube / Google", "Video embed preferences and ad targeting"],
+  [/^AWSALB/, "essential", "AWS", "Load balancer session affinity"],
+  [/^__Host-omelette/i, "unknown", "Preview platform", "Set by the preview host — not part of the site"],
+  [/^(csrftoken|XSRF-TOKEN|__Secure-next)/i, "essential", "#trstd", "Security token"],
+  [/^trstd[-_.]/i, "essential", "#trstd", "Application state for this prototype"]
+];
+
+/* Reviewed baseline. Anything contacted that is NOT matched here is flagged as a
+   change to investigate — this is the signal to look at after every push. */
+const ORIGIN_BASELINE = [
+  /googletagmanager\.com$/,
+  /usercentrics\./,
+  /unpkg\.com$/, /cdn\.jsdelivr\.net$/
+];
+
+const ORIGIN_NOTE = [
+  [/unpkg\.com$|cdn\.jsdelivr\.net$/, "Prototype runtime only — not present in production"],
+  [/googletagmanager\.com$/, "Tag manager — loads the consent manager"],
+  [/usercentrics\./, "Consent management platform"],
+  [/google-analytics\.com$|analytics\.google\.com$/, "Analytics collection endpoint"],
+  [/doubleclick\.net$|googlesyndication\.com$/, "Advertising"],
+  [/youtube(-nocookie)?\.com$|ytimg\.com$/, "Video embed"],
+  [/fonts\.(googleapis|gstatic)\.com$/, "Google Fonts — must be self-hosted before go-live"],
+  [/facebook\.|meta\./, "Advertising"],
+  [/linkedin\.|licdn\./, "Advertising"],
+  [/hubspot|hs-|hsforms/, "Marketing automation"]
+];
+
+/* Vendor signatures — used both to prove a declared service is actually running,
+   and to spot anything running that is NOT declared in Usercentrics. */
+const SIGNATURES = [
+  { key: "proto", label: "Prototype runtime (unpkg / jsDelivr)", match: /__never__/,
+    cookies: [], hosts: [/unpkg\.com$/, /cdn\.jsdelivr\.net$/],
+    category: "Not part of the website", purposes: ["Prototype tooling"],
+    text: "React and Babel, loaded only so this prototype can run in the browser. The production website is built and bundled, so these requests do not exist there. No entry in Usercentrics needed — ignore for the legal review.", ignore: true },
+  { key: "gtm", label: "Google Tag Manager", match: /tag\s*manager/i,
+    cookies: [], hosts: [/googletagmanager\.com$/],
+    category: "Essential", purposes: ["Tag management"],
+    text: "Loads and manages the scripts used on this website, including the consent manager itself. Does not set cookies of its own. Processor: Google Ireland Ltd. Legal basis: Art. 6 (1) (f) GDPR — strictly necessary for the technical delivery of the site." },
+  { key: "uc", label: "Usercentrics Consent Management", match: /usercentrics/i,
+    cookies: [/^ucs?_/i, /^uc_/i, /^usercentrics/i], hosts: [/usercentrics\./],
+    category: "Essential", purposes: ["Consent management"],
+    text: "Stores and documents your cookie choices so they can be honoured on later visits and proven to authorities. Provider: Usercentrics GmbH, Germany. Legal basis: §25 (2) TDDDG / Art. 6 (1) (c) GDPR — legally required." },
+  { key: "ga", label: "Google Analytics", match: /google\s*analytics|^ga4|analytics\s*4/i,
+    cookies: [/^_ga($|_)/, /^_gid$/, /^_gat/], hosts: [/google-analytics\.com$/, /analytics\.google\.com$/],
+    category: "Analytics", purposes: ["Analytics", "Optimization"],
+    text: "Measures how visitors use the website so we can improve it. Provider: Google Ireland Ltd. Data may be transferred to the USA. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "gads", label: "Google Ads / DoubleClick", match: /google\s*ads|doubleclick|adsense|floodlight/i,
+    cookies: [/^_gcl_/, /^(IDE|test_cookie)$/], hosts: [/doubleclick\.net$/, /googlesyndication\.com$/, /googleadservices\.com$/],
+    category: "Marketing", purposes: ["Advertising", "Conversion tracking"],
+    text: "Measures the success of our advertising and shows relevant ads on other websites. Provider: Google Ireland Ltd. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "meta", label: "Meta Pixel", match: /facebook|meta\s*pixel/i,
+    cookies: [/^(_fbp|_fbc|fr)$/], hosts: [/facebook\.(com|net)$/, /fbcdn\.net$/],
+    category: "Marketing", purposes: ["Advertising", "Conversion tracking"],
+    text: "Measures advertising performance on Facebook and Instagram and builds audiences for ads. Provider: Meta Platforms Ireland Ltd. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "li", label: "LinkedIn Insight Tag", match: /linkedin/i,
+    cookies: [/^(li_|lidc$|bcookie$|bscookie$|UserMatchHistory$|AnalyticsSyncHistory$)/], hosts: [/linkedin\.com$/, /licdn\.com$/],
+    category: "Marketing", purposes: ["Advertising", "Conversion tracking"],
+    text: "Measures advertising performance on LinkedIn and builds audiences for ads. Provider: LinkedIn Ireland Unlimited Company. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "hs", label: "HubSpot", match: /hubspot/i,
+    cookies: [/^__hs/i, /^hubspotutk$/, /^messagesUtk$/], hosts: [/hubspot\.com$/, /hs-scripts\.com$/, /hsforms\./, /hscollectedforms\./, /hs-analytics\./, /usemessages\.com$/],
+    category: "Analytics", purposes: ["Analytics", "Marketing automation"],
+    text: "Recognises returning visitors, links form submissions to a contact record and measures campaign performance. Provider: HubSpot Ireland Ltd. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "hj", label: "Hotjar", match: /hotjar/i,
+    cookies: [/^_hj/], hosts: [/hotjar\.com$/, /hotjar\.io$/],
+    category: "Analytics", purposes: ["Analytics", "Session recording"],
+    text: "Records anonymised interactions (clicks, scrolling, mouse movement) to show where the site is hard to use. Provider: Hotjar Ltd, Malta. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "clarity", label: "Microsoft Clarity", match: /clarity/i,
+    cookies: [/^_clck$|^_clsk$|^CLID$|^MUID$/], hosts: [/clarity\.ms$/, /bing\.com$/],
+    category: "Analytics", purposes: ["Analytics", "Session recording"],
+    text: "Records anonymised interactions and heatmaps to show where the site is hard to use. Provider: Microsoft Ireland Operations Ltd. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "abtasty", label: "AB Tasty", match: /ab\s*tasty/i,
+    cookies: [/^ABTast/i, /^abtasty/i], hosts: [/abtasty\.com$/],
+    category: "Functional", purposes: ["A/B testing", "Optimization"],
+    text: "Assigns you to a variant of the page so we can test which version works better, and keeps you in the same variant on later visits. Provider: AB Tasty SAS, France. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "yt", label: "YouTube", match: /youtube|vimeo/i,
+    cookies: [/^(VISITOR_INFO1_LIVE|YSC|PREF|CONSENT|__Secure-YEC)/], hosts: [/youtube(-nocookie)?\.com$/, /ytimg\.com$/, /vimeo\.com$/],
+    category: "Marketing", purposes: ["Video playback", "Advertising"],
+    text: "Plays embedded videos and remembers playback preferences. Provider: Google Ireland Ltd. Legal basis: Art. 6 (1) (a) GDPR — consent." },
+  { key: "gfonts", label: "Google Fonts", match: /google\s*fonts/i,
+    cookies: [], hosts: [/fonts\.(googleapis|gstatic)\.com$/],
+    category: "Functional", purposes: ["Font delivery"],
+    text: "Loads typefaces from Google's servers, which transmits the visitor's IP address to Google. Should be self-hosted so no entry is needed at all. Legal basis if kept: Art. 6 (1) (a) GDPR — consent." },
+  { key: "aws", label: "Amazon Web Services", match: /amazon|aws|cloudfront/i,
+    cookies: [/^AWSALB/], hosts: [/amazonaws\.com$/, /cloudfront\.net$/],
+    category: "Essential", purposes: ["Hosting", "Load balancing"],
+    text: "Delivers the website and keeps a session on the same server. Processor: Amazon Web Services EMEA SARL, standard contractual clauses in place. Legal basis: Art. 6 (1) (f) GDPR — strictly necessary." }
+];
+
+function classify(name) {
+  for (const [re, cat, vendor, purpose] of KNOWN) if (re.test(name)) return { cat, vendor, purpose };
+  return { cat: "unknown", vendor: "—", purpose: "Not yet documented" };
+}
+function bytes(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " kB"; }
+
+/* Summary tiles. A tile that reports a finding goes red with a warning icon and
+   a heavier left rail — it has to read as a finding, not as a number. */
+function tiles(list) {
+  return list.map(t => {
+    if (t.alert) return {
+      ...t, color: "var(--error-main)", labelColor: "var(--error-dark)", weight: 700,
+      bg: "var(--error-container-subtle)", border: "var(--error-border-subtle)",
+      rail: "4px solid var(--error-main)", icon: "warning"
+    };
+    if (t.ok) return {
+      ...t, color: "var(--accent-mint-700)", labelColor: "var(--text-secondary)", weight: 400,
+      bg: "var(--surface-default)", border: "var(--divider-default)",
+      rail: "1px solid var(--divider-default)", icon: "check"
+    };
+    return {
+      ...t, color: "var(--text-display)", labelColor: "var(--text-secondary)", weight: 400,
+      bg: "var(--surface-default)", border: "var(--divider-default)",
+      rail: "1px solid var(--divider-default)", icon: null
+    };
+  });
+}
+
+class Component extends DCLogic {
+  state = { tick: 0, at: new Date(), full: null, free: null, vendor: null, notices: null, openSections: {} };
+
+  /* Accordion. A section with an open finding starts expanded, the rest stay
+     closed; an explicit click always wins over that default. */
+  sectionState(defs) {
+    this._keys = defs.map(d => d.key);
+    const open = this.state.openSections || {};
+    const out = {};
+    for (const d of defs) {
+      const on = open[d.key] === undefined ? !!d.defaultOpen : open[d.key];
+      out[d.key] = {
+        expanded: on ? "true" : "false",
+        rows: on ? "1fr" : "0fr",
+        rot: on ? 135 : 0,
+        iconBg: on ? "var(--primary-main)" : "transparent",
+        iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+        cardBorder: on ? "var(--primary-main)" : "var(--divider-default)",
+        cardRadius: on ? "16px" : "24px",
+        badge: d.badge || "",
+        hasBadge: !!d.badge,
+        badgeBg: d.alert ? "var(--signal-orange-25)" : "var(--neutral-silver-100)",
+        badgeFg: d.alert ? "var(--signal-orange-700)" : "var(--neutral-silver-500)",
+        onToggle: () => this.setState({ openSections: { ...(this.state.openSections || {}), [d.key]: !on } })
+      };
+    }
+    return out;
+  }
+
+  setAllSections(value) {
+    const next = {};
+    for (const k of (this._keys || [])) next[k] = value;
+    this.setState({ openSections: next });
+  }
+
+  /* A link from another page can point straight at a section — open it and
+     bring it into view without relying on the browser's own anchor jump. */
+  openFromHash() {
+    const HASH = { "free-claims": "freeClaims" };
+    const raw = (location.hash || "").replace("#", "");
+    if (!raw) return;
+    const key = HASH[raw] || raw;
+    this.setState({ openSections: { ...(this.state.openSections || {}), [key]: true } });
+    setTimeout(() => {
+      const el = document.getElementById(raw);
+      if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 96, behavior: "smooth" });
+    }, 240);
+  }
+
+  componentDidMount() {
+    setTimeout(() => { this.setState({ tick: this.state.tick + 1, at: new Date() }); this.loadFull(); }, 1500);
+    this.loadFree();
+    this.loadLicences();
+    this.openFromHash();
+  }
+
+  async loadLicences() {
+    try {
+      const res = await fetch("vendor/versions.json");
+      if (res.ok) this.setState({ vendor: await res.json() });
+    } catch (e) { /* file not readable here */ }
+    try {
+      const res = await fetch("THIRD-PARTY-LICENSES.txt");
+      if (res.ok) this.setState({ notices: await res.text() });
+    } catch (e) { /* file not readable here */ }
+  }
+
+  /* Licence obligations per SPDX id. Deliberately not one rule for all:
+     what has to travel with the site differs per licence. */
+  licences() {
+    const OBLIGATION = {
+      "MIT": "Carry the copyright line and the full permission notice with the distributed files.",
+      "ISC": "Carry the copyright line and the permission notice with the distributed files.",
+      "Apache-2.0": "Carry the copyright line, a full copy of the licence, any NOTICE file, and state that the file was modified (§4).",
+      "OFL-1.1": "Distribute the copyright notice and the full OFL text with the font files. The fonts may not be sold on their own, and a modified version may not use the Reserved Font Name.",
+      "BSD-3-Clause": "Carry the copyright line, the conditions and the disclaimer; do not use the author's name to endorse.",
+      "BSD-2-Clause": "Carry the copyright line, the conditions and the disclaimer."
+    };
+    const CHIP = {
+      ok: { bg: "var(--accent-mint-50)", fg: "var(--accent-mint-700)" },
+      open: { bg: "var(--signal-orange-25)", fg: "var(--signal-orange-700)" },
+      info: { bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)" }
+    };
+    const libs = (this.state.vendor && this.state.vendor.libraries) || [];
+    const text = this.state.notices || "";
+    const notices = text ? text.split(/^={10,}$/m) : [];
+
+    const blockFor = (name) => notices.find(b => b.indexOf("LIBRARY: " + name) !== -1) || "";
+
+    const rows = libs.map(l => {
+      const distributed = l.distributed !== false;
+      const licence = l.license || null;
+      const obligation = !distributed
+        ? "Not distributed to visitors — no notice obligation while that holds."
+        : (licence ? (OBLIGATION[licence] || "Licence not in the known set — read the licence text and record what it demands.") : "Licence not recorded.");
+      const block = blockFor(l.name);
+      const hasBlock = !!block;
+      const pending = /\[PASTE/.test(block) || l.licenseText === "pending";
+
+      let status, chip, action;
+      if (!licence) {
+        status = "Licence unknown"; chip = CHIP.open;
+        action = "Read the licence out of the package and record it in vendor/versions.json.";
+      } else if (!distributed) {
+        status = "Not distributed"; chip = CHIP.info;
+        action = "Nothing to do. If it is ever shipped to visitors, its notice moves into THIRD-PARTY-LICENSES.txt.";
+      } else if (!l.noticeRequired) {
+        status = "No notice required"; chip = CHIP.info;
+        action = "Nothing to do.";
+      } else if (!hasBlock) {
+        status = "Notice missing"; chip = CHIP.open;
+        action = "No block for this library in THIRD-PARTY-LICENSES.txt. Add the original notice from the package.";
+      } else if (pending) {
+        status = "Notice incomplete"; chip = CHIP.open;
+        action = "The block exists but the full licence text is still a placeholder. Paste the verbatim text out of the package file named in the block.";
+      } else if (!l.version) {
+        status = "Version not recorded"; chip = CHIP.open;
+        action = "Notice is complete, but the version it applies to is not written down. Record it in vendor/versions.json.";
+      } else {
+        status = "Notice present"; chip = CHIP.ok;
+        action = "No action.";
+      }
+
+      return {
+        name: l.name,
+        version: l.version || "not recorded",
+        license: licence || "—",
+        copyright: l.copyright || "No copyright line recorded",
+        obligation, action, status, bg: chip.bg, fg: chip.fg,
+        finding: chip === CHIP.open
+      };
+    });
+
+    const findings = rows.filter(r => r.finding);
+    const distributedCount = libs.filter(l => l.distributed !== false).length;
+    const loaded = libs.length > 0;
+    return {
+      licenceRows: rows,
+      hasLicenceFindings: findings.length > 0,
+      licenceFindingHead: findings.length === 1 ? "1 library needs a licence decision" : findings.length + " libraries need a licence decision",
+      licenceFindingList: findings.map(f => f.name + " — " + f.status.toLowerCase()).join("; ") + ". Details in the table below.",
+      licenceFindings: findings.length,
+      licenceFacts: [
+        { k: "Libraries registered", v: loaded ? libs.length : "—", color: "var(--text-primary)" },
+        { k: "Distributed with the site", v: loaded ? distributedCount : "—", color: "var(--text-primary)" },
+        { k: "Distinct licences", v: loaded ? [...new Set(libs.filter(l => l.license).map(l => l.license))].join(", ") : "—", color: "var(--text-primary)" },
+        { k: "Open findings", v: findings.length, color: findings.length ? "var(--signal-orange-700)" : "var(--accent-mint-700)" },
+        { k: "User-visible notice required", v: libs.some(l => l.userVisibleNotice) ? "yes — check the UI" : "none", color: libs.some(l => l.userVisibleNotice) ? "var(--signal-orange-700)" : "var(--accent-mint-700)" },
+        { k: "Sources", v: "vendor/versions.json + THIRD-PARTY-LICENSES.txt", color: "var(--text-primary)" }
+      ]
+    };
+  }
+
+  async loadFree() {
+    try {
+      const res = await fetch("free-claims.json");
+      if (res.ok) this.setState({ free: await res.json() });
+    } catch (e) { /* file not readable here */ }
+  }
+
+  async loadFull() {
+    const ui = window.UC_UI;
+    if (!ui || !ui.getServicesFullInfo) return;
+    try {
+      const list = await ui.getServicesFullInfo();
+      const byId = {};
+      for (const s of list) byId[s.id] = s;
+      this.setState({ full: byId });
+    } catch (e) { /* ignore */ }
+  }
+
+  scan() {
+    const cookies = (document.cookie || "").split(";").map(s => s.trim()).filter(Boolean).map(s => {
+      const name = s.slice(0, s.indexOf("=")) || s;
+      return { name, ...classify(name) };
+    });
+    const groups = ["essential", "functional", "analytics", "marketing", "unknown"]
+      .map(k => ({ key: k, ...CAT[k], items: cookies.filter(c => c.cat === k).map(c => ({ name: c.name, vendor: c.vendor, purpose: c.purpose })) }))
+      .filter(g => g.items.length)
+      .map(g => ({ ...g, count: g.items.length + (g.items.length === 1 ? " cookie" : " cookies") }));
+
+    const storage = [];
+    for (const [label, store] of [["local", window.localStorage], ["session", window.sessionStorage]]) {
+      try {
+        for (let i = 0; i < store.length; i++) {
+          const key = store.key(i);
+          const val = store.getItem(key) || "";
+          storage.push({ store: label, key, vendor: classify(key).vendor, size: bytes(val.length) });
+        }
+      } catch (e) { /* storage blocked */ }
+    }
+
+    const here = location.host;
+    const counts = {};
+    try {
+      for (const e of performance.getEntriesByType("resource")) {
+        let h; try { h = new URL(e.name).host; } catch (err) { continue; }
+        if (!h || h === here) continue;
+        counts[h] = (counts[h] || 0) + 1;
+      }
+    } catch (e) { /* no timing */ }
+    const origins = Object.keys(counts).sort().map(host => {
+      const hit = ORIGIN_NOTE.find(([re]) => re.test(host));
+      const known = ORIGIN_BASELINE.some(re => re.test(host));
+      return {
+        host, count: counts[host],
+        note: hit ? hit[1] : "Unrecognised — investigate",
+        known,
+        status: known ? "Baseline" : "New",
+        accent: known ? "transparent" : "var(--signal-orange-400)",
+        rowBg: known ? "transparent" : "var(--signal-orange-25)",
+        badgeBg: known ? "var(--neutral-silver-100)" : "var(--signal-orange-50)",
+        badgeFg: known ? "var(--neutral-silver-500)" : "var(--signal-orange-700)"
+      };
+    });
+
+    return { cookies, groups, storage, origins };
+  }
+
+  cmp(cookieNames, hosts) {
+    const ui = window.UC_UI;
+    const ready = !!(ui && ui.isInitialized && ui.isInitialized());
+    let services = [];
+    const matchedKeys = new Set();
+    const sigEvidence = (sig) => {
+      const c = cookieNames.filter(n => sig.cookies.some(re => re.test(n)));
+      const h = hosts.filter(x => sig.hosts.some(re => re.test(x)));
+      return { cookies: c, hosts: h, used: c.length > 0 || h.length > 0 };
+    };
+    if (ready && ui.getServicesBaseInfo) {
+      try {
+        const full = this.state.full || {};
+        services = ui.getServicesBaseInfo().map(s => {
+          const on = !!(s.consent && s.consent.status);
+          const slug = s.categorySlug || "";
+          const f = full[s.id] || {};
+          const purposes = Array.isArray(f.dataPurposes) ? f.dataPurposes.filter(Boolean) : [];
+          let category;
+          if (slug && !/^customCategory-/i.test(slug)) category = slug;
+          else if (purposes.length) category = purposes.join(", ");
+          else if (s.isEssential || f.isEssential) category = "Essential";
+          else category = "Uncategorised (custom category)";
+
+          const name = s.name || s.id;
+          const sig = SIGNATURES.find(g => g.match.test(name));
+          let ev = { used: false, cookies: [], hosts: [] };
+          if (sig) { ev = sigEvidence(sig); if (ev.used) matchedKeys.add(sig.key); }
+          const status = !sig ? "unknown" : (ev.used ? "used" : "idle");
+          const evidence = ev.used
+            ? [...ev.hosts, ...ev.cookies].slice(0, 3).join(", ")
+            : (sig ? "No cookie or request on this page" : "No detection signature — check manually");
+          const chip = {
+            used: { label: "In use", bg: "var(--accent-azure-50)", fg: "var(--accent-azure-700)" },
+            idle: { label: "Not loaded", bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)" },
+            unknown: { label: "Unchecked", bg: "var(--signal-orange-25)", fg: "var(--signal-orange-700)" }
+          }[status];
+          return {
+            name,
+            category,
+            used: ev.used,
+            status,
+            useLabel: chip.label,
+            useBg: chip.bg,
+            useFg: chip.fg,
+            evidence,
+            state: on ? "Granted" : "Denied",
+            bg: on ? "var(--accent-mint-50)" : "var(--neutral-silver-100)",
+            fg: on ? "var(--accent-mint-700)" : "var(--neutral-silver-500)"
+          };
+        });
+      } catch (e) { services = []; }
+    }
+
+    // Anything running that no declared service accounts for
+    const declaredNames = services.map(s => s.name);
+    const undeclared = [];
+    for (const sig of SIGNATURES) {
+      if (matchedKeys.has(sig.key)) continue;
+      const ev = sigEvidence(sig);
+      if (!ev.used) continue;
+      if (declaredNames.some(n => sig.match.test(n))) continue;
+      undeclared.push({
+        label: sig.label,
+        evidence: [...ev.hosts, ...ev.cookies].join(", "),
+        category: sig.category,
+        purposes: sig.purposes.join(", "),
+        text: sig.text,
+        ignore: !!sig.ignore,
+        headBg: sig.ignore ? "var(--neutral-silver-50)" : "var(--signal-orange-25)",
+        borderCol: sig.ignore ? "var(--divider-default)" : "var(--signal-orange-100)",
+        chipFg: sig.ignore ? "var(--neutral-silver-500)" : "var(--signal-orange-700)"
+      });
+    }
+    // Origins and cookies that match no signature at all
+    const knownHost = (h) => SIGNATURES.some(s => s.hosts.some(re => re.test(h)));
+    for (const h of hosts) {
+      if (knownHost(h)) continue;
+      undeclared.push({
+        label: h,
+        evidence: "Request from this page",
+        category: "Needs decision",
+        purposes: "—",
+        text: "No vendor signature for this origin. Identify the recipient, confirm whether personal data (at minimum the IP address) is transferred, then either remove it or add it to Usercentrics with its own purpose and legal basis.",
+        ignore: false,
+        headBg: "var(--signal-orange-25)",
+        borderCol: "var(--signal-orange-100)",
+        chipFg: "var(--signal-orange-700)"
+      });
+    }
+    return { ready, services, undeclared };
+  }
+
+  freeClaims() {
+    const KIND_CHIP = {
+      "Call to action": { bg: "var(--brand-blue-50)", fg: "var(--brand-blue-700)" },
+      "Pricing claim": { bg: "var(--accent-apricot-50)", fg: "var(--accent-apricot-700)" },
+      "Mentions free — read in context": { bg: "var(--signal-orange-25)", fg: "var(--signal-orange-700)" },
+      "Phrase, not a pricing claim": { bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)" }
+    };
+    const claims = (this.state.free && this.state.free.claims) || [];
+    const audiences = [...new Set(claims.map(c => c.audience))];
+    const freeGroups = audiences.map(a => {
+      const items = claims.filter(c => c.audience === a).map(c => ({
+        ...c,
+        // SiteNav and SiteFooter are components, not pages — open Home instead.
+        href: /^(SiteNav|SiteFooter)$/.test(c.page) ? "Home.dc.html" : c.page + ".dc.html",
+        ...(KIND_CHIP[c.kind] || KIND_CHIP["Phrase, not a pricing claim"])
+      }));
+      return { audience: a, items, count: items.length === 1 ? "1 place" : items.length + " places" };
+    }).sort((x, y) => y.items.length - x.items.length);
+    const pricingClaims = claims.filter(c => c.kind === "Pricing claim").length;
+    return {
+      freeGroups,
+      pricingClaims,
+      freeFacts: [
+        { k: "Occurrences", v: claims.length || "—" },
+        { k: "Calls to action", v: claims.filter(c => c.kind === "Call to action").length },
+        { k: "Pricing claims", v: pricingClaims },
+        { k: "Target groups touched", v: audiences.length || "—" },
+        { k: "Generated", v: (this.state.free && this.state.free.generated) || "—" },
+        { k: "Source", v: "free-claims.json" }
+      ]
+    };
+  }
+
+  renderVals() {
+    const { cookies, groups, storage, origins } = this.scan();
+    const free = this.freeClaims();
+    const lic = this.licences();
+    const { ready, services, undeclared } = this.cmp(cookies.map(c => c.name), origins.map(o => o.host));
+    const unclassified = cookies.filter(c => c.cat === "unknown").length;
+    const inUse = services.filter(s => s.status === "used").length;
+    const idleList = services.filter(s => s.status === "idle");
+    const unknownList = services.filter(s => s.status === "unknown");
+    const undeclaredOpen = undeclared.filter(u => !u.ignore).length;
+    const newOrigins = origins.some(o => !o.known);
+    const sec = this.sectionState([
+      { key: "cmp", defaultOpen: false, badge: services.length + " services" },
+      { key: "undeclared", defaultOpen: false, alert: undeclaredOpen > 0, badge: undeclaredOpen ? undeclaredOpen + " to clear" : "none" },
+      { key: "cookies", defaultOpen: false, alert: unclassified > 0, badge: cookies.length + (cookies.length === 1 ? " cookie" : " cookies") },
+      { key: "storage", defaultOpen: false, badge: storage.length + (storage.length === 1 ? " key" : " keys") },
+      { key: "banner", defaultOpen: false },
+      { key: "freeClaims", defaultOpen: false, badge: free.pricingClaims + " pricing claims" },
+      { key: "licences", defaultOpen: false, alert: lic.licenceFindings > 0, badge: lic.licenceFindings ? lic.licenceFindings + " open" : "clear" },
+      { key: "requests", defaultOpen: false, alert: newOrigins, badge: origins.length + " origins" }
+    ]);
+
+    return {
+      ...lic,
+      sec,
+      expandAll: () => this.setAllSections(true),
+      collapseAll: () => this.setAllSections(false),
+      freeGroups: free.freeGroups,
+      freeFacts: free.freeFacts,
+      cssExtract: CSS_EXTRACT,
+      cssFacts: CSS_FACTS,
+      inUseCount: inUse,
+      idleCount: idleList.length,
+      idleNames: idleList.map(s => s.name).join(", ") || "—",
+      hasIdle: idleList.length > 0,
+      unknownCount: unknownList.length,
+      unknownNames: unknownList.map(s => s.name).join(", ") || "—",
+      hasUnknown: unknownList.length > 0,
+      undeclared,
+      hasUndeclared: undeclared.length > 0,
+      noUndeclared: undeclared.length === 0,
+      scannedAt: this.state.at.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "medium" }),
+      pageUrl: location.host + location.pathname,
+      summary: tiles([
+        { count: cookies.length, label: "Cookies readable from JS" },
+        { count: storage.length, label: "Local / session storage keys" },
+        { count: origins.length, label: "Third-party origins contacted" },
+        { count: services.length, label: "Services in consent manager" },
+        { count: inUse, label: "Of those, actually in use" },
+        { count: idleList.length, label: "Declared but not loaded — candidates to remove", alert: idleList.length > 0, ok: idleList.length === 0 },
+        { count: unknownList.length, label: "Could not be checked — no signature", alert: unknownList.length > 0, ok: unknownList.length === 0 },
+        { count: undeclared.filter(u => !u.ignore).length, label: "In use but not declared", alert: undeclared.filter(u => !u.ignore).length > 0, ok: undeclared.filter(u => !u.ignore).length === 0 },
+        { count: unclassified, label: "Unclassified cookies — needs review", alert: unclassified > 0, ok: unclassified === 0 },
+        { count: origins.filter(o => !o.known).length, label: "New third-party origins since the last review", alert: origins.some(o => !o.known), ok: !origins.some(o => !o.known) },
+        { count: free.pricingClaims, label: "Free-of-charge claims in the copy" },
+        { count: lic.licenceRows.length, label: "Third-party libraries registered" },
+        { count: lic.licenceFindings, label: "Of those, licence action needed", alert: lic.licenceFindings > 0, ok: lic.licenceFindings === 0 }
+      ]),
+      cmpRows: [
+        { k: "Platform", v: "Usercentrics Consent Management (loaded via GTM container GTM-PZ5LG2HT)" },
+        { k: "Status", v: ready ? "Initialised" : "Not initialised on this page load" },
+        { k: "Language", v: "Follows the resolved content locale — routes.js decides which language the page is rendered in, and the consent layer uses the same value. English wherever a page has no translation." },
+        { k: "Settings entry point", v: "Footer → Cookies Settings, and #uc-corner-modal-show on any page" },
+        { k: "Consent record", v: ready ? "Stored and versioned by Usercentrics; exportable by Legal from the Usercentrics admin" : "—" }
+      ],
+      hasServices: services.length > 0,
+      services,
+      groups,
+      noCookies: cookies.length === 0,
+      storage,
+      origins,
+      hasNewOrigins: origins.some(o => !o.known),
+      newOriginsHead: (() => {
+        const n = origins.filter(o => !o.known).length;
+        return n === 1 ? "1 new third-party origin since the last review" : n + " new third-party origins since the last review";
+      })(),
+      newOriginsList: origins.filter(o => !o.known).map(o => o.host).join(", "),
+      refresh: () => { this.setState({ tick: this.state.tick + 1, at: new Date() }); this.loadFull(); },
+      openConsent: () => { const ui = window.UC_UI; if (ui && ui.showSecondLayer) ui.showSecondLayer(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

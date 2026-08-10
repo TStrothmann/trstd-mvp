@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<style>
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  /* Explicit text-flow characters: soft hyphen (&shy; U+00AD), word joiner (U+2060),
+     zero-width space (U+200B), NBSP (U+00A0), narrow NBSP (U+202F) and <wbr> are all honoured.
+     pre-wrap keeps hard line structure; hyphens:manual means only YOUR break points are used. */
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+</style>
+</helmet>
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" hint-size="100%,72px"></dc-import>
+<main id="main" tabindex="-1" style="padding-top:73px;max-width:1360px;margin:0 auto;padding:140px 24px 160px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+  <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+    <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+  </div>
+  <h1 style="font-family:'Wix Madefor Display',sans-serif;font-size:clamp(38px,5vw,64px);font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin:0;color:var(--text-display);max-width:22ch">This page is not written yet.</h1>
+  <p style="margin:0;font-size:19px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The navigation and footer point here so the full site structure can be walked end to end. Content follows once the page-level copy is defined.</p>
+  <a href="Home.dc.html" data-ripple style="margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">
+    <span class="material-symbols-rounded" style="font-size:20px">arrow_back</span>Back to the homepage
+  </a>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,600px"></dc-import>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="routes.js"></script>
+<script src="vendor/prettier/format.js"></script>
+<script src="vendor/code-presenter.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  h1, h2, h3 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.15; }
+  h1 strong, h2 strong, h3 strong { font-weight: 700; }
+  p, li { font-size: 16px; line-height: 1.65; color: var(--text-secondary); margin: 0; text-wrap: pretty; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--neutral-silver-50); padding: 1px 5px; border-radius: 4px; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+      <div style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:var(--radius-full);background:var(--signal-orange-50);color:var(--signal-orange-700);font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Internal · not linked in navigation</div>
+      <h1 style="font-size:clamp(32px,3.6vw,52px);letter-spacing:-0.02em;max-width:900px">Developer <strong>handover</strong></h1>
+      <p style="font-size:19px;line-height:1.55;max-width:min(62ch,620px)">What this prototype already does, and what has to be configured on the web server and verified in the QA stage before it can go live. Live checks are read from the browser on load; everything else is a written instruction with an owner.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
+        <button type="button" onClick="{{ refresh }}" data-ripple="" style="display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid transparent;background:var(--primary-main);color:#FFFFFF;font-family:inherit;font-size:15px;cursor:pointer" style-hover="background:var(--primary-hover)">Re-scan</button>
+        <a href="LegalAudit.dc.html" data-ripple="" style="display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);color:var(--text-primary);font-size:15px" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Cookie &amp; tracking audit</a>
+      </div>
+      <p style="font-size:14px;color:var(--neutral-silver-500)">Scanned {{ scannedAt }} · {{ pageUrl }} · checks cover this page only, run them again on Home and the hubs</p>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:56px 24px 32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="6">
+        <div style="border:1px solid {{ s.border }};border-left:{{ s.rail }};border-radius:var(--radius-12);padding:20px 22px;display:flex;flex-direction:column;gap:6px;background:{{ s.bg }}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="font-family:'Wix Madefor Display',sans-serif;font-size:36px;line-height:1;color:{{ s.color }}">{{ s.count }}</div>
+            <sc-if value="{{ s.icon }}" hint-placeholder-val="{{ false }}">
+              <span class="material-symbols-rounded" style="font-size:24px;color:{{ s.color }}">{{ s.icon }}</span>
+            </sc-if>
+          </div>
+          <div style="font-size:14px;font-weight:{{ s.weight }};color:{{ s.labelColor }}">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="max-width:1360px;margin:0 auto;padding:0 24px 8px;display:flex;gap:10px;align-items:center;justify-content:flex-end">
+    <button onClick="{{ expandAll }}" data-ripple="" style="--ripple-ink:var(--primary-main);display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:none;cursor:pointer;font-family:'Wix Madefor Text',sans-serif;font-size:15px;color:var(--text-primary)" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Expand all</button>
+    <button onClick="{{ collapseAll }}" data-ripple="" style="--ripple-ink:var(--primary-main);display:inline-flex;align-items:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:none;cursor:pointer;font-family:'Wix Madefor Text',sans-serif;font-size:15px;color:var(--text-primary)" style-hover="background:var(--primary-hover-surface);border-color:var(--primary-main);color:var(--primary-main)">Collapse all</button>
+  </div>
+  <section id="server" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.server.cardBorder }};border-radius:{{ sec.server.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.server.onToggle }}" aria-expanded="{{ sec.server.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Cannot be done in the prototype<sc-if value="{{ sec.server.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.server.badgeBg }};color:{{ sec.server.badgeFg }}">{{ sec.server.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.server.iconBg }};color:{{ sec.server.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.server.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.server.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">This runs as static files in a sandbox: no server, no response headers, no redirects, no server-side rendering. Every item below is real work outside the design files. <strong>Owner</strong> says who does it, <strong>where</strong> says in which system.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ serverItems }}" as="i" hint-placeholder-count="8">
+          <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 22px;background:var(--neutral-silver-50)">
+              <div style="font-size:16px;font-weight:700;color:var(--text-primary)">{{ i.title }}</div>
+              <span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ i.chipBg }};color:{{ i.chipFg }}">{{ i.priority }}</span>
+              <span style="font-size:13px;color:var(--neutral-silver-500)">{{ i.owner }} · {{ i.where }}</span>
+            </div>
+            <div style="padding:18px 22px;display:flex;flex-direction:column;gap:10px">
+              <p style="font-size:15px;max-width:min(80ch,820px)">{{ i.what }}</p>
+              <sc-if value="{{ i.detail }}" hint-placeholder-val="{{ true }}">
+                <trstd-code language="{{ i.lang }}" label="{{ i.codeLabel }}" theme="dark">{{ i.detail }}</trstd-code>
+              </sc-if>
+              <p style="font-size:14px;color:var(--neutral-silver-500);max-width:min(80ch,820px)">How to check it worked: {{ i.check }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="redirects" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.redirects.cardBorder }};border-radius:{{ sec.redirects.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.redirects.onToggle }}" aria-expanded="{{ sec.redirects.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Redirect table<sc-if value="{{ sec.redirects.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.redirects.badgeBg }};color:{{ sec.redirects.badgeFg }}">{{ sec.redirects.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.redirects.iconBg }};color:{{ sec.redirects.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.redirects.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.redirects.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Read live from <code>routes.js</code>, which is the single source of truth for page keys and slugs. Existing public URLs must keep working as permanent redirects, never as duplicates.</p>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.2fr) 90px minmax(0,1.2fr) minmax(0,0.8fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>From</div><div>Status</div><div>To</div><div>Page key</div>
+        </div>
+        <sc-for list="{{ redirects }}" as="r" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,1.2fr) 90px minmax(0,1.2fr) minmax(0,0.8fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ r.from }}</div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ r.status }}</div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ r.to }}</div>
+            <div style="font-size:14px;color:var(--neutral-silver-500)">{{ r.key }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="max-width:min(70ch,700px);font-size:15px">Rules that go with it: no chained redirects (one hop only), keep the anchor and the query string, redirect trailing-slash variants and the bare <code>/</code> to <code>/en/</code>, and never redirect based on IP or a cookie — the URL the visitor asked for wins. Language detection may only offer a switch banner.</p>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,0.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Page key</div><div>/en/ path</div><div>/de/ path</div>
+        </div>
+        <sc-for list="{{ routeRows }}" as="p" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:minmax(0,0.6fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-size:14px;color:var(--text-primary)">{{ p.key }}</div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-secondary);word-break:break-all">{{ p.en }}</div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-secondary);word-break:break-all">{{ p.de }}</div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="fonts" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.fonts.cardBorder }};border-radius:{{ sec.fonts.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.fonts.onToggle }}" aria-expanded="{{ sec.fonts.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Fonts &amp; icons<sc-if value="{{ sec.fonts.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.fonts.badgeBg }};color:{{ sec.fonts.badgeFg }}">{{ sec.fonts.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.fonts.iconBg }};color:{{ sec.fonts.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.fonts.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.fonts.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Nothing is loaded from Google at runtime. Text faces are Fontsource variable builds, the icon font is a subset built once at authoring time. Both live in <code>fonts/</code> and are declared in <code>fonts.css</code>.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+        <sc-for list="{{ fontChecks }}" as="f" hint-placeholder-count="4">
+          <div style="border:1px solid {{ f.border }};background:{{ f.bg }};border-radius:var(--radius-12);padding:18px 20px;display:flex;gap:12px;align-items:flex-start">
+            <span class="material-symbols-rounded" style="font-size:22px;color:{{ f.iconColor }};flex:none">{{ f.icon }}</span>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary)">{{ f.title }}</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--text-secondary)">{{ f.text }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <h3 style="font-size:20px;font-weight:700;padding-top:8px">Font files requested by this page</h3>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 110px;gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>File</div><div>Origin</div><div>Size</div>
+        </div>
+        <sc-for list="{{ fontFiles }}" as="f" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 110px;gap:16px;padding:12px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ f.file }}</div>
+            <div style="font-size:14px;color:{{ f.originColor }}">{{ f.origin }}</div>
+            <div style="font-size:13px;color:var(--neutral-silver-500)">{{ f.size }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:14px;color:var(--neutral-silver-500);max-width:min(80ch,800px)">Only faces whose unicode-range matches text on the page are downloaded, so this list is short by design. The latin-ext file appears as soon as Polish or Czech characters are on screen.</p>
+      <h3 style="font-size:20px;font-weight:700;padding-top:8px">Icon subset</h3>
+      <p style="max-width:min(70ch,700px);font-size:15px">The subset is derived from actual usage, not appended to. Icons rendered on this page: {{ iconsHere }}. Adding an icon anywhere on the site means rebuilding <code>fonts/material-symbols-rounded.woff2</code> in the same change — the recipe is in <code>fonts/icons.md</code>. A glyph that is not in the file renders as its own name in plain text, which is how you spot a missed rebuild in QA.</p></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="external" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.external.cardBorder }};border-radius:{{ sec.external.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.external.onToggle }}" aria-expanded="{{ sec.external.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Resources loaded from outside the domain<sc-if value="{{ sec.external.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.external.badgeBg }};color:{{ sec.external.badgeFg }}">{{ sec.external.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.external.iconBg }};color:{{ sec.external.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.external.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.external.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Read from the browser's resource timing. Every external origin sees the visitor's IP address, so each one needs a reason to exist, an entry in the consent manager if it is not strictly necessary, and a line in the privacy notice. The target state for production is the first group only.</p>
+      <sc-for list="{{ originGroups }}" as="g" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{ g.color }}"></span>
+            <h3 style="font-size:20px;font-weight:700">{{ g.title }}</h3>
+            <span style="font-size:14px;color:var(--neutral-silver-500)">{{ g.count }}</span>
+          </div>
+          <p style="max-width:min(70ch,700px);font-size:15px">{{ g.blurb }}</p>
+          <sc-if value="{{ g.hasItems }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+              <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 96px minmax(0,1.6fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+                <div>Origin</div><div>Requests</div><div>What it is</div>
+              </div>
+              <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="2">
+                <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 96px minmax(0,1.6fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+                  <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ o.host }}</div>
+                  <div style="font-size:14px;color:var(--text-secondary)">{{ o.count }}</div>
+                  <div style="font-size:14px;color:var(--text-secondary)">{{ o.note }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent-azure-200);background:var(--accent-azure-50);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-azure-500);margin-top:7px;flex:0 0 10px"></span>
+        <p style="font-size:15px;color:var(--text-primary)">Rule for anything new: a third-party script belongs in the GTM container behind a consent trigger, or in the markup with <code>type="text/plain"</code> plus <code>data-usercentrics="ServiceName"</code>. A plain script tag with a src runs before the banner is answered and is a §25 TDDDG violation. Full rule in <code>consent.md</code>.</p>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="vendor" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.vendor.cardBorder }};border-radius:{{ sec.vendor.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.vendor.onToggle }}" aria-expanded="{{ sec.vendor.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Self-hosted third-party code &amp; fonts<sc-if value="{{ sec.vendor.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.vendor.badgeBg }};color:{{ sec.vendor.badgeFg }}">{{ sec.vendor.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.vendor.iconBg }};color:{{ sec.vendor.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.vendor.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.vendor.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Everything the site loads from its own domain but did not write itself. The manifest lives in <code>vendor/versions.json</code>; this table is read from that file, so it cannot drift from the code. Versions are not compared live here on purpose — that would mean the page contacting npm. Run the check during deploy instead:</p>
+      <trstd-code language="bash" label="Deploy check" theme="dark">node vendor/check-versions.js            # informational
+node vendor/check-versions.js --strict   # fails the build on drift</trstd-code>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 130px 110px minmax(0,1.5fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Package</div><div>Pinned here</div><div>Fetched</div><div>Used for</div>
+        </div>
+        <sc-for list="{{ vendorRows }}" as="v" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:minmax(0,1.4fr) 130px 110px minmax(0,1.5fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:15px;color:var(--text-primary);word-break:break-word">{{ v.name }}</div>
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--neutral-silver-500);word-break:break-all">{{ v.file }}</div>
+              <div style="font-size:12px;color:{{ v.shipsColor }}">{{ v.ships }}</div>
+            </div>
+            <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ v.bg }};color:{{ v.fg }}">{{ v.version }}</span></div>
+            <div style="font-size:13px;color:var(--neutral-silver-500)">{{ v.fetched }}</div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:14px;color:var(--text-secondary)">{{ v.use }}</div>
+              <div style="font-size:13px;line-height:1.55;color:var(--neutral-silver-500)">{{ v.note }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasUnrecorded }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--signal-orange-100);background:var(--signal-orange-25);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+          <span class="material-symbols-rounded" style="font-size:22px;color:var(--signal-orange-700);flex:none">warning</span>
+          <p style="font-size:15px;color:var(--text-primary)">{{ unrecordedText }}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasUncovered }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--signal-orange-100);background:var(--signal-orange-25);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+          <span class="material-symbols-rounded" style="font-size:22px;color:var(--signal-orange-700);flex:none">warning</span>
+          <p style="font-size:15px;color:var(--text-primary)">{{ uncoveredText }}</p>
+        </div>
+      </sc-if>
+      <p style="max-width:min(80ch,820px);font-size:15px">In the production build these should be real dependencies with a lockfile rather than committed files, so the version is pinned by the package manager and security advisories reach the team automatically. The manifest then only has to cover assets that genuinely have no package, like the icon subset.</p>
+      <p style="max-width:min(80ch,820px);font-size:15px">One register, three duties. A new third-party library is entered in <code>vendor/versions.json</code> in the commit that introduces it; this page watches its version, <a href="LegalAudit.dc.html#licences" target="_blank" rel="noopener">LegalAudit</a> watches its licence, and the required notice goes into <code>THIRD-PARTY-LICENSES.txt</code>. An entry missing any of those fields surfaces as a finding here or there rather than passing unnoticed.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+        <h3 style="font-size:20px;font-weight:700">Code presentation</h3>
+        <p style="max-width:min(70ch,700px);font-size:15px">Every code block on the site is one element. Prism highlights, Prettier formats, and neither is loaded until a block asks for it: Prism arrives with the first <code>&lt;trstd-code&gt;</code> on the page, Prettier only when <code>format</code> is set. Displayed code is treated as untrusted text — escaped, never evaluated, never sent anywhere. If the vendor files are absent the block still renders as an escaped, scrollable <code>&lt;pre&gt;</code>, which is what the two blocks on this page do right now.</p>
+        <trstd-code language="html" label="Usage" line-numbers>&lt;trstd-code language="json" label="Trust signal" line-numbers format&gt;
+  {"iss":"trstd","sub":"shop-4711"}
+&lt;/trstd-code&gt;</trstd-code>
+        <trstd-code language="json" label="Formatted on load" theme="dark" format>{"iss":"trstd","sub":"shop-4711","scope":["reviews.read","profile.read"],"iat":1786320000,"exp":1786323600}</trstd-code>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+        <h3 style="font-size:20px;font-weight:700">Execution paths</h3>
+        <p style="max-width:min(70ch,700px);font-size:15px">What each self-hosted library could execute or inject, and what stops it. Reviewed against the integrations, not only the library files. Everything below runs from the site's own origin — no library loads a script, a parser or a plugin from a path a caller can influence, and nothing falls back to a CDN.</p>
+        <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+          <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.1fr) minmax(0,1.9fr) 130px;gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+            <div>Library</div><div>Possible path</div><div>What constrains it</div><div>Finding</div>
+          </div>
+          <sc-for list="{{ execPaths }}" as="e" hint-placeholder-count="7">
+            <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.1fr) minmax(0,1.9fr) 130px;gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+              <div style="font-size:15px;color:var(--text-primary);word-break:break-word">{{ e.lib }}</div>
+              <div style="font-size:14px;line-height:1.55;color:var(--text-secondary)">{{ e.path }}</div>
+              <div style="font-size:14px;line-height:1.55;color:var(--text-secondary)">{{ e.guard }}</div>
+              <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ e.bg }};color:{{ e.fg }}">{{ e.label }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="outbound" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.outbound.cardBorder }};border-radius:{{ sec.outbound.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.outbound.onToggle }}" aria-expanded="{{ sec.outbound.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Links pointing off the domain<sc-if value="{{ sec.outbound.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.outbound.badgeBg }};color:{{ sec.outbound.badgeFg }}">{{ sec.outbound.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.outbound.iconBg }};color:{{ sec.outbound.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.outbound.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.outbound.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Generated from the page sources into <code>external-links.json</code> and read from there. These are links a visitor can click, not resources the browser loads — they transmit nothing until someone clicks. What they need is upkeep: link rot, correct locale target, and <code>rel="noopener"</code> on anything opening in a new tab.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 32px;padding:4px 0">
+        <sc-for list="{{ outboundFacts }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral-silver-500)">{{ f.k }}</div>
+            <div style="font-size:15px;color:{{ f.color }}">{{ f.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-for list="{{ outboundGroups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{ g.color }}"></span>
+            <h3 style="font-size:20px;font-weight:700">{{ g.title }}</h3>
+            <span style="font-size:14px;color:var(--neutral-silver-500)">{{ g.count }}</span>
+          </div>
+          <p style="max-width:min(70ch,700px);font-size:15px">{{ g.blurb }}</p>
+          <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,0.9fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+              <div>Host</div><div>Link text</div><div>On page</div>
+            </div>
+            <sc-for list="{{ g.items }}" as="l" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,0.9fr);gap:16px;padding:12px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+                <div style="display:flex;flex-direction:column;gap:3px">
+                  <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ l.host }}</div>
+                  <sc-if value="{{ l.insecure }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:12px;color:var(--signal-orange-700)">http, not https — update the target</div>
+                  </sc-if>
+                </div>
+                <div style="font-size:14px;color:var(--text-secondary);word-break:break-word">{{ l.label }}</div>
+                <div style="font-size:13px;color:var(--neutral-silver-500)">{{ l.pages }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent-azure-200);background:var(--accent-azure-50);border-radius:var(--radius-12);padding:18px 22px;max-width:min(80ch,820px)">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-azure-500);margin-top:7px;flex:0 0 10px"></span>
+        <p style="font-size:15px;color:var(--text-primary)">Two rules for these links once the site is multilingual: the Trusted Shops business site is split by top-level domain, not by directory, so every business.trustedshops.* link has to come from the per-locale table in <code>i18n.md</code> — never a literal reused across languages. Authority and legal links in the legal pages are country-specific and are set by Legal per market, not translated.</p>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="head" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.head.cardBorder }};border-radius:{{ sec.head.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.head.onToggle }}" aria-expanded="{{ sec.head.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Document head &amp; markup checks<sc-if value="{{ sec.head.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.head.badgeBg }};color:{{ sec.head.badgeFg }}">{{ sec.head.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.head.iconBg }};color:{{ sec.head.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.head.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.head.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Live state of this page. The prototype builds pages as components, so the head is written on load from the route table (routes.js) by applyHead(), which is what production uses too. This page is routed as an internal key, so it also carries noindex. Anything flagged here has to exist per page before launch.</p>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(180px,240px) 110px minmax(0,1fr);gap:16px;padding:12px 22px;background:var(--neutral-silver-50);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral-silver-500)">
+          <div>Check</div><div>State</div><div>What it should be</div>
+        </div>
+        <sc-for list="{{ headChecks }}" as="h" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:minmax(180px,240px) 110px minmax(0,1fr);gap:16px;padding:14px 22px;border-top:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-size:15px;color:var(--text-primary)">{{ h.label }}</div>
+            <div><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-full);font-size:12px;background:{{ h.bg }};color:{{ h.fg }}">{{ h.state }}</span></div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ h.want }}</div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="qa" style="max-width:1360px;margin:0 auto;padding:0 24px 12px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.qa.cardBorder }};border-radius:{{ sec.qa.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.qa.onToggle }}" aria-expanded="{{ sec.qa.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">QA stage checklist<sc-if value="{{ sec.qa.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.qa.badgeBg }};color:{{ sec.qa.badgeFg }}">{{ sec.qa.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.qa.iconBg }};color:{{ sec.qa.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.qa.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.qa.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">Things that only break on a real server. Each line is one test with a pass condition, written so it can be pasted into a ticket.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ qa }}" as="q" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;border:1px solid var(--divider-default);border-radius:var(--radius-12);padding:16px 20px;align-items:start">
+            <span style="width:22px;height:22px;border-radius:50%;border:2px solid var(--divider-default);display:inline-block;margin-top:2px"></span>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary)">{{ q.title }}</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--text-secondary);max-width:min(80ch,820px)">{{ q.how }}</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--accent-mint-700)">Pass: {{ q.pass }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+
+  <section id="prototype" style="max-width:1360px;margin:0 auto;padding:0 24px 112px;scroll-margin-top:96px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--surface-default);border:1px solid {{ sec.prototype.cardBorder }};border-radius:{{ sec.prototype.cardRadius }};overflow:hidden;transition:border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 460ms cubic-bezier(0.34,1.56,0.64,1)">
+      <h2 style="margin:0;white-space:normal">
+        <button onClick="{{ sec.prototype.onToggle }}" aria-expanded="{{ sec.prototype.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 18px 16px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:clamp(22px,2.1vw,28px);font-weight:400;letter-spacing:-0.015em;line-height:1.2;color:var(--text-display);text-align:left">
+          <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">Prototype artefacts that must not ship<sc-if value="{{ sec.prototype.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:var(--radius-full);font-family:'Wix Madefor Text',sans-serif;font-size:13px;letter-spacing:0;background:{{ sec.prototype.badgeBg }};color:{{ sec.prototype.badgeFg }}">{{ sec.prototype.badge }}</span></sc-if></span>
+          <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ sec.prototype.iconBg }};color:{{ sec.prototype.iconFg }};transition:background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:rotate({{ sec.prototype.rot }}deg);transition:transform 460ms cubic-bezier(0.34,1.56,0.64,1)"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+          </span>
+        </button>
+      </h2>
+      <div style="display:grid;grid-template-rows:{{ sec.prototype.rows }};transition:grid-template-rows 460ms cubic-bezier(0.34,1.56,0.64,1)"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 28px">
+      <p style="max-width:min(70ch,700px)">These exist only so the design runs in a browser without a build step. They are not design decisions and carry no meaning for the production implementation.</p>
+      <div style="border:1px solid var(--divider-default);border-radius:var(--radius-12);overflow:hidden">
+        <sc-for list="{{ artefacts }}" as="a" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:16px;padding:14px 22px;border-bottom:1px solid var(--divider-default);align-items:baseline">
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--text-primary);word-break:break-all">{{ a.k }}</div>
+            <div style="font-size:14px;color:var(--text-secondary)">{{ a.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <h3 style="font-size:20px;font-weight:700;padding-top:8px">Where the rules live</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+        <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+          <div style="font-size:15px;color:var(--text-secondary)"><code>{{ d.file }}</code> — {{ d.what }}</div>
+        </sc-for>
+      </div></div></div></div></div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
+const OK = { bg: "var(--accent-mint-50)", fg: "var(--accent-mint-700)" };
+const BAD = { bg: "var(--signal-orange-25)", fg: "var(--signal-orange-700)" };
+const TAG = "<" + "script";
+
+const PRIORITY = {
+  blocker: { chipBg: "var(--signal-orange-50)", chipFg: "var(--signal-orange-700)" },
+  required: { chipBg: "var(--accent-azure-50)", chipFg: "var(--accent-azure-700)" },
+  recommended: { chipBg: "var(--neutral-silver-100)", chipFg: "var(--neutral-silver-500)" },
+  done: { chipBg: "var(--accent-mint-50)", chipFg: "var(--accent-mint-700)" }
+};
+
+const SERVER_ITEMS_BASE = [
+  {
+    title: "Locale routing", priority: "required", owner: "Dev", where: "Routing (routes.js)",
+    what: "Implemented in routes.js: page keys, per-locale slugs, TrstdRoutes.keyFor() to recognise a URL and TrstdRoutes.switchLocale() to resolve key + target locale, so a language switch lands on the equivalent page instead of the homepage. What remains is serving the paths — flip MODE to \"path\" and route /{locale}/{slug} to the right page.",
+    codeLabel: "URL pattern", lang: "none",
+    detail: "/en/imprint        /de/impressum\n/en/accessibility  /de/barrierefreiheit\n/en/people         /de/menschen",
+    check: "Open /de/impressum, switch to English, you land on /en/imprint — not on /en/."
+  },
+  {
+    title: "Permanent redirects for today's URLs", priority: "blocker", owner: "Dev", where: "Web server / hosting",
+    what: "The URLs that are public today must 301 to the locale form, one hop, keeping anchor and query string. See the redirect table below.",
+    codeLabel: "Redirect table", lang: "none",
+    detail: "301  /imprint        →  /en/imprint\n301  /accessibility  →  /en/accessibility\n301  /               →  /en/",
+    check: "curl -I https://www.trstd.com/imprint returns 301 and a Location header ending in /en/imprint."
+  },
+  {
+    title: "Canonical and hreflang per page", priority: "done", owner: "Dev", where: "Routing (routes.js)",
+    what: "Generated on every load by TrstdRoutes.applyHead(): self-referencing canonical, one hreflang per published locale and x-default pointing at English. PUBLISHED drives the set, so no locale is advertised before its pages exist, and every locale of a page emits the same list.",
+    codeLabel: "Head tags", lang: "none",
+    detail: "link rel=\"canonical\"  href=\"https://www.trstd.com/en/imprint\"\nlink rel=\"alternate\"  hreflang=\"de\"        href=\"https://www.trstd.com/de/impressum\"\nlink rel=\"alternate\"  hreflang=\"x-default\" href=\"https://www.trstd.com/en/imprint\"",
+    check: "View source on two locales of the same page: both list the same complete set of alternates."
+  },
+  {
+    title: "Consent gating for third-party scripts", priority: "blocker", owner: "Dev + Marketing", where: "GTM container GTM-PZ5LG2HT",
+    what: "Usercentrics does not block anything by itself. A tag either sits in GTM behind a consent trigger, or in the markup with type=\"text/plain\" and data-usercentrics set to the exact service name from the Usercentrics backend. Iframes use data-src the same way.",
+    detail: TAG + " type=\"text/plain\" data-usercentrics=\"HubSpot\" src=\"…\"",
+    check: "Load the site, deny everything, reload: no request to any analytics or ad origin in the network tab."
+  },
+  {
+    title: "Consent layer language", priority: "done", owner: "Dev", where: "Routing (routes.js) + SiteNav",
+    what: "The consent layer follows the resolved content locale rather than a hardcoded language. routes.js resolves once which locale the page is actually rendered in — English wherever a page has no translation — and writes it to html lang; SiteNav reads that into UC_UI_LANGUAGE and re-applies it on UC_UI_INITIALIZED. There is no second detection or fallback rule to keep in sync.",
+    codeLabel: "Resolution order", lang: "none",
+    detail: "requested locale\n  → TrstdRoutes.resolvedLocale()   (English if the page has no translation)\n    → html lang\n    → page metadata\n    → UC_UI_LANGUAGE",
+    check: "Serve a German page: html lang is de and the consent banner opens in German. Request a locale that page does not have: both stay English."
+  },
+  {
+    title: "Cookie inspection for HttpOnly cookies", priority: "required", owner: "Dev", where: "QA stage",
+    what: "The cookie audit reads document.cookie, so cookies set with HttpOnly are invisible to it. Someone has to list them from the server side or the devtools Application tab and hand them to Legal for the privacy notice.",
+    detail: "",
+    check: "The list of cookies in the privacy notice matches devtools → Application → Cookies on a real session."
+  },
+  {
+    title: "Caching and compression headers", priority: "required", owner: "Dev", where: "Web server / hosting",
+    what: "Fonts and other fingerprinted static assets get a long immutable cache; HTML must not be cached that way. woff2 is already compressed, do not compress it again.",
+    codeLabel: "Header rules", lang: "none",
+    detail: "/fonts/*.woff2   Cache-Control: public, max-age=31536000, immutable\n*.html           Cache-Control: no-cache\nBrotli / gzip    on:  html, css, js, svg\nBrotli / gzip    off: woff2, png, jpg",
+    check: "Response headers on a woff2 show max-age=31536000 and no double compression."
+  },
+  {
+    title: "Security headers and CSP", priority: "required", owner: "Dev + Security", where: "Web server / hosting",
+    what: "A content security policy is what keeps a stray third-party script out later. Because everything is self-hosted the policy can stay tight — the only exceptions needed today are the tag manager, the consent manager and the video embed after consent. None of the self-hosted libraries needs 'unsafe-eval' or a remote script host; if one ever does, that is a reason to drop the library, not to widen the policy.",
+    codeLabel: "Response headers", lang: "none",
+    detail: "Content-Security-Policy: default-src 'self';\n  font-src 'self';\n  frame-src https://www.youtube-nocookie.com;\n  script-src 'self' https://*.usercentrics.eu https://www.googletagmanager.com;\n  object-src 'none';\n  base-uri 'self';\n  form-action 'self';\n  frame-ancestors 'none';\nStrict-Transport-Security: max-age=63072000; includeSubDomains\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin",
+    check: "Console shows no CSP violations while clicking through every page, opening the consent banner and opening a page with code blocks."
+  },
+  {
+    title: "Server-rendered markup", priority: "required", owner: "Dev", where: "Implementation",
+    what: "The prototype paints with client-side JavaScript. Production pages must deliver their content in the HTML response — for search engines, for AI crawlers reading the site, and so text is visible before scripts run.",
+    detail: "",
+    check: "curl the page and see the headline and body copy in the response body."
+  },
+  {
+    title: "Sitemap, robots and 404", priority: "recommended", owner: "Dev", where: "Web server / hosting",
+    what: "Sitemap per locale with canonical URLs only, robots.txt pointing at it, and a real 404 that returns status 404 with the site's own layout.",
+    detail: "",
+    check: "A nonsense URL returns HTTP 404 and shows the styled page, not a blank server error."
+  },
+  {
+    title: "Language attribute per locale", priority: "done", owner: "Dev", where: "Routing (routes.js)",
+    what: "applyHead() writes the served locale onto the html element on every load. Soft hyphens and manual hyphenation in the copy depend on it, as do screen readers.",
+    codeLabel: "Head tag", lang: "none",
+    detail: "html lang=\"de\"",
+    check: "German page reports document.documentElement.lang === 'de'."
+  }
+];
+
+const SERVER_ITEMS = SERVER_ITEMS_BASE.concat([
+  {
+    title: "Zero requests to unpkg.com", priority: "blocker", owner: "Dev", where: "Build",
+    what: "unpkg.com exists only because the prototype runs unbundled in the sandbox and pulls React and Babel from there. The production build compiles ahead of time and serves its own assets. Do not swap it for another CDN.",
+    codeLabel: "Acceptance", lang: "none",
+    detail: "Production requirement:  0 runtime requests to unpkg.com\nAllowed production origins:\n  api.usercentrics.eu\n  app.usercentrics.eu\n  www.googletagmanager.com",
+    check: "Load every page with the network tab filtered to unpkg — no entries."
+  },
+  {
+    title: "Skip link", priority: "done", owner: "Dev", where: "Website",
+    what: "Implemented in SiteNav: the first focusable element on every page jumps to the main content, is off-screen until focused and targets the page's own main element.",
+    codeLabel: "Markup", lang: "none",
+    detail: "a href=\"#main\"  →  main id=\"main\" tabindex=\"-1\"",
+    check: "Load a page, press Tab once: the skip link appears; Enter moves focus into the main content."
+  }
+]);
+
+const QA = [
+  { title: "Redirects, one hop", how: "Request every URL in the redirect table with curl -I, including a version with a query string and one with an anchor.", pass: "301, single hop, query string and anchor preserved." },
+  { title: "Deny-all consent run", how: "Deny everything in the banner, reload, then walk Home, all five hubs, Imprint and Accessibility with the network tab open.", pass: "No request leaves the domain except the tag manager and the consent manager." },
+  { title: "Accept-all consent run", how: "Accept everything, repeat the walk, then compare the origins seen against the service list in the consent manager.", pass: "Every external origin has a matching declared service." },
+  { title: "Font loading", how: "Open the network tab filtered to Font on each page.", pass: "Only files from the site's own /fonts/ directory. Zero requests to fonts.googleapis.com or fonts.gstatic.com." },
+  { title: "Icon subset completeness", how: "On every page run: [...document.querySelectorAll('.material-symbols-rounded')].map(e => e.textContent.trim()) — then look for icons rendering as words.", pass: "No page shows a literal icon name as text." },
+  { title: "German text expansion", how: "Switch to the German locale once it exists, or paste the longest German labels into the nav and the buttons.", pass: "No clipped labels and no broken button widths at 35% longer text." },
+  { title: "Keyboard path", how: "Tab through header, flyouts, join dialog, FAQ accordion, video gate and footer without a mouse.", pass: "Focus is always visible, order follows the layout, Escape closes every overlay." },
+  { title: "Reduced motion", how: "Enable the operating system's reduce-motion setting and reload.", pass: "No looping or entrance animation runs; content is complete and static." },
+  { title: "Zoom and small viewport", how: "400% browser zoom, and a 320px viewport width.", pass: "No horizontal scrolling of the page, no overlapping text." },
+  { title: "Print", how: "Print preview on Imprint and Accessibility.", pass: "Full text, no cut-off columns, no navigation overlay." },
+  { title: "Anchor deep links", how: "Open each anchor used by the footer and by external documents directly, e.g. /en/imprint#data-protection.", pass: "The target section sits below the sticky header, not hidden underneath it." },
+  { title: "Query parameter pass-through", how: "Append a campaign parameter to a URL and click through several internal links.", pass: "The parameter survives navigation, as it does in the prototype via params.js." }
+];
+
+/* Execution-path review of the self-hosted libraries. Reviewed by reading the
+   integrations, not only the library files. Re-run this when a library, a
+   plugin or an integration changes. */
+const EXEC_PATHS = [
+  { lib: "prismjs 1.30.0", path: "Writes its highlighted markup into the code element with innerHTML.",
+    guard: "Prism escapes the source before it writes, and the only thing it is ever handed is a node whose content was set with textContent by vendor/code-presenter.js. Code blocks cannot become executable markup. Prism.manual and disableWorkerMessageHandler are set, so Prism neither walks the document nor spawns a worker; highlighting is called synchronously.",
+    state: "clear" },
+  { lib: "Prism plugins", path: "The bundle carries line-numbers, show-language, toolbar, copy-to-clipboard and download-button, plus the typoscript language.",
+    guard: "download-button and typoscript are not used by the site and the presenter draws its own toolbar. No execution path, but they are dead code — leave them out of the next bundle build (vendor/prism/README.md).",
+    state: "cleanup" },
+  { lib: "prettier 3.9.6", path: "Parses and prints JavaScript, TypeScript, HTML, CSS, Markdown, JSON and YAML source.",
+    guard: "No eval, no Function constructor and no network call in any of the eight dist files. Output is inserted with textContent and stays source code — formatted HTML and Markdown are never handed to the DOM or to a Markdown renderer. Parsers come from a fixed map in vendor/prettier/format.js; a caller cannot name a path or a URL.",
+    state: "clear" },
+  { lib: "d3 7.9.0", path: "d3-dsv builds a row accessor with the Function constructor, and D3 selections can write HTML with .html().",
+    guard: "The row accessor is only reachable through d3.csvParse / d3.tsvParse; the site reads JSON, so it is never called and no 'unsafe-eval' is needed. The chart tooltip used to be assembled as an HTML string — it now builds DOM nodes and sets text, so labels and values from resources/charts.json cannot inject markup.",
+    state: "fixed" },
+  { lib: "PDF.js", path: "Not present in this project — nothing loads it and no file references it.",
+    guard: "If a PDF viewer is ever added: keep enableScripting off so JavaScript inside a PDF never runs, isolate the viewer to the one page that needs it, and treat metadata, annotation text, outline entries, link targets and filenames as untrusted — text only, and no javascript: or data: URL taken from a document.",
+    state: "absent" },
+  { lib: "React, Babel (support.js)", path: "The prototype runtime compiles components in the browser with the Function constructor and loads React and Babel from unpkg.",
+    guard: "Sandbox tooling, not part of the production stack. The production build is compiled ahead of time; if either of these appears in a production bundle, the CSP above would have to be widened, which is a reason to stop the release.",
+    state: "proto" },
+  { lib: "Vendor files themselves", path: "Executable third-party files live in vendor/ and are served from the site's own origin.",
+    guard: "They are static, versioned files in the repository. Nothing in the site writes to them, no upload path reaches them, and nothing falls back to a CDN copy: a missing file degrades the feature instead of fetching a remote replacement.",
+    state: "clear" }
+];
+
+const ARTEFACTS = [
+  { k: "AdminBadge.dc.html", v: "Sandbox-only admin switch. Guarded twice — it renders only on file://, localhost or a sandbox host, and it lives in its own file so a single <dc-import> line carries it. Delete the file and its imports during the handoff; nothing in the production build should reference it." },
+  { k: "support.js", v: "Prototype runtime that renders the design components in the browser. Not part of the production stack." },
+  { k: "unpkg.com, cdn.jsdelivr.net", v: "React and Babel for the sandbox only. Production is built and bundled; these requests must not exist." },
+  { k: "*.dc.html", v: "Prototype file names. Real URLs come from the route table — never link to a .dc.html file in production." },
+  { k: "TBD.dc.html", v: "Placeholder target for pages that are not designed yet. Every link pointing here needs a real destination or has to be removed before launch." },
+  { k: "localStorage / sessionStorage", v: "Prototype state only, listed live on the cookie audit page. Nothing here is required by the design." },
+  { k: "uc-theme.js", v: "Injects the consent banner styling into the banner's shadow root. In production the same CSS file is pasted into Usercentrics Admin → Appearance → Custom CSS and this file goes away." }
+];
+
+const DOCS = [
+  { file: "CLAUDE.md", what: "design system, component and typography rules that bind every page" },
+  { file: "i18n.md", what: "URL structure, slugs, anchors, text expansion, language switcher" },
+  { file: "consent.md", what: "how a third-party script may be loaded, and the current state of the site" },
+  { file: "fonts/icons.md", what: "the icon subset list and how to rebuild it" },
+  { file: "nav-responsive.md", what: "navigation behaviour across breakpoints" },
+  { file: "knowledge.md", what: "the source material every product claim in the copy comes from" }
+];
+
+const ORIGIN_NOTE = [
+  [/unpkg\.com$|cdn\.jsdelivr\.net$/, "React / Babel for the sandbox — must be zero in production, and not replaced by another CDN", "proto"],
+  [/googletagmanager\.com$/, "Tag manager, loads the consent manager — approved production origin", "keep"],
+  [/usercentrics\./, "Consent management platform — approved production origin", "keep"],
+  [/youtube(-nocookie)?\.com$|ytimg\.com$/, "Video embed, behind a click gate", "keep"],
+  [/fonts\.(googleapis|gstatic)\.com$/, "Google Fonts — must not exist, fonts are self-hosted", "fix"],
+  [/google-analytics\.com$|analytics\.google\.com$/, "Analytics endpoint — needs consent", "fix"],
+  [/doubleclick\.net$|googlesyndication\.com$/, "Advertising — needs consent", "fix"],
+  [/hubspot|hs-|hsforms/, "Marketing automation — needs consent", "fix"]
+];
+
+function bytes(n) { return !n ? "—" : (n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " kB"); }
+
+/* Summary tiles. A tile that reports something wrong goes red with a warning
+   icon and a heavier left rail — it has to read as a finding, not as a number. */
+function tiles(list) {
+  return list.map(t => {
+    if (t.alert) return {
+      ...t, color: "var(--error-main)", labelColor: "var(--error-dark)", weight: 700,
+      bg: "var(--error-container-subtle)", border: "var(--error-border-subtle)",
+      rail: "4px solid var(--error-main)", icon: "warning"
+    };
+    if (t.ok) return {
+      ...t, color: "var(--accent-mint-700)", labelColor: "var(--text-secondary)", weight: 400,
+      bg: "var(--surface-default)", border: "var(--divider-default)",
+      rail: "1px solid var(--divider-default)", icon: "check"
+    };
+    return {
+      ...t, color: "var(--text-display)", labelColor: "var(--text-secondary)", weight: 400,
+      bg: "var(--surface-default)", border: "var(--divider-default)",
+      rail: "1px solid var(--divider-default)", icon: null
+    };
+  });
+}
+
+const OUTBOUND_GROUPS = [
+  { key: "own", title: "Own and group domains", color: "var(--accent-mint-500)",
+    match: /(^|\.)trstd\.com$|(^|\.)trustedshops\.(com|de|co\.uk|fr|es|it|pl|nl)$/,
+    blurb: "Same company, different host. They still leave the site, so they need the same link-rot check — and once locales exist, the right per-locale target." },
+  { key: "authority", title: "Authorities and legal sources", color: "var(--accent-azure-500)",
+    match: /\.gov(\.|$)|\.gouv\.|europa\.eu$|\.gob\.es$|gesetze-im-internet\.de$|vermittlerregister\.info$|ihk-koeln\.de$|versicherungsombudsmann\.de$|acm\.nl$|agid\.gov\.it$|pfron\.org\.pl$|uke\.gov\.pl$|sozialministeriumservice\.at$|consumerconnect\.be$|dsca\.gob\.es$/,
+    blurb: "Required by the Imprint, the privacy notice and the accessibility statement. Owned by Legal: the target differs per country, and these are the links most likely to rot." },
+  { key: "vendor", title: "Vendor privacy notices and help pages", color: "var(--accent-lavender-500)",
+    match: /policies\.google\.com$|support\.(google|apple|microsoft|mozilla)\.|help\.(opera|instagram|pinterest)\.|about\.pinterest\.com$|privacy\.xing\.com$|facebook\.com$|de-de\.facebook\.com$|twitter\.com$|linkedin\.com$|stripe\.com$|paypal\.com$|gocardless\.com$/,
+    blurb: "Cited in the privacy notice as the recipient's own information, plus the browser cookie-settings instructions. Check them whenever the vendor list changes." },
+  { key: "store", title: "App stores", color: "var(--accent-apricot-500)",
+    match: /apps\.apple\.com$|play\.google\.com$/,
+    blurb: "The install targets behind the join flow. Both must point at the live app listing before launch, and the store badges stay unmodified per the stores' brand rules." }
+];
+
+class Component extends DCLogic {
+  state = { at: new Date(), tick: 0, vendor: null, outbound: null, icons: null, openSections: {} };
+
+  /* Verifies the icon set by fetching the URLs the head actually references —
+     a link tag alone is not evidence that the file is there, and a relative
+     probe would test a different URL than the browser requests. */
+  async checkIcons() {
+    const problems = [];
+    const notes = [];
+    /* The head carries production URLs (root-relative). The prototype is served
+       under a path prefix, so a root-relative probe 404s even when the file is
+       there — retry against the document base before calling it missing. */
+    const resolves = async (url, label) => {
+      const tryOne = async u => {
+        try {
+          const r = await fetch(u, { cache: "no-store" });
+          return r.ok ? r : null;
+        } catch (e) { return null; }
+      };
+      let r = await tryOne(url);
+      if (r) return r;
+      const rel = new URL(String(url).replace(/^\//, ""), document.baseURI).href;
+      if (rel !== new URL(url, location.href).href) {
+        r = await tryOne(rel);
+        if (r) { notes.push(label); return r; }
+      }
+      problems.push(label + " does not resolve");
+      return null;
+    };
+    const hrefOf = sel => {
+      const el = document.head.querySelector(sel);
+      return el ? el.getAttribute("href") : null;
+    };
+    for (const [sel, label] of [
+      ['link[rel="icon"][type="image/svg+xml"]', "SVG favicon"],
+      ['link[rel="icon"][type="image/x-icon"]', "ICO fallback"],
+      ['link[rel="apple-touch-icon"]', "apple-touch-icon"]
+    ]) {
+      const href = hrefOf(sel);
+      if (href) await resolves(href, href);
+      else problems.push(label + " not referenced");
+    }
+    const mfHref = hrefOf('link[rel="manifest"]');
+    const mf = mfHref ? await resolves(mfHref, mfHref) : null;
+    if (!mfHref) problems.push("web manifest not referenced");
+    if (mf) {
+      let json = null;
+      try { json = await mf.json(); } catch (e) { problems.push(mfHref + " is not valid JSON"); }
+      if (json) {
+        const icons = json.icons || [];
+        for (const want of ["192x192", "512x512"]) {
+          const hit = icons.find(i => i.sizes === want);
+          if (!hit) { problems.push("manifest declares no " + want + " icon"); continue; }
+          // Manifest icon paths resolve against the manifest's own URL.
+          await resolves(hit.src, hit.src);
+        }
+        if (!json.name || !json.theme_color) problems.push("manifest is missing name or theme_color");
+      }
+    }
+    this.setState({ icons: { problems, viaPrefix: notes.length } });
+  }
+
+  /* Accordion. A section with an open finding starts expanded, the rest stay
+     closed; an explicit click always wins over that default. */
+  sectionState(defs) {
+    this._keys = defs.map(d => d.key);
+    const open = this.state.openSections || {};
+    const out = {};
+    for (const d of defs) {
+      const on = open[d.key] === undefined ? !!d.defaultOpen : open[d.key];
+      out[d.key] = {
+        expanded: on ? "true" : "false",
+        rows: on ? "1fr" : "0fr",
+        rot: on ? 135 : 0,
+        iconBg: on ? "var(--primary-main)" : "transparent",
+        iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+        cardBorder: on ? "var(--primary-main)" : "var(--divider-default)",
+        cardRadius: on ? "16px" : "24px",
+        badge: d.badge || "",
+        hasBadge: !!d.badge,
+        badgeBg: d.alert ? "var(--signal-orange-25)" : "var(--neutral-silver-100)",
+        badgeFg: d.alert ? "var(--signal-orange-700)" : "var(--neutral-silver-500)",
+        onToggle: () => this.setState({ openSections: { ...(this.state.openSections || {}), [d.key]: !on } })
+      };
+    }
+    return out;
+  }
+
+  setAllSections(value) {
+    const next = {};
+    for (const k of (this._keys || [])) next[k] = value;
+    this.setState({ openSections: next });
+  }
+
+  /* Section keys match the section ids, so a link from another page opens the
+     right one and brings it into view. */
+  openFromHash() {
+    const key = (location.hash || "").replace("#", "");
+    if (!key) return;
+    this.setState({ openSections: { ...(this.state.openSections || {}), [key]: true } });
+    setTimeout(() => {
+      const el = document.getElementById(key);
+      if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 96, behavior: "smooth" });
+    }, 240);
+  }
+
+  componentDidMount() {
+    setTimeout(() => this.setState({ tick: this.state.tick + 1, at: new Date() }), 1200);
+    this.load("vendor/versions.json", "vendor");
+    this.load("external-links.json", "outbound");
+    this.checkIcons();
+    this.openFromHash();
+  }
+
+  async load(url, key) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      this.setState({ [key]: await res.json() });
+    } catch (e) { /* file not readable in this environment */ }
+  }
+
+  resources() {
+    const here = location.host;
+    const fonts = [];
+    const counts = {};
+    try {
+      for (const e of performance.getEntriesByType("resource")) {
+        let u; try { u = new URL(e.name); } catch (err) { continue; }
+        if (/\.woff2?($|\?)/i.test(u.pathname)) {
+          fonts.push({
+            file: u.pathname.replace(/^.*\//, ""),
+            origin: u.host === here ? "self-hosted" : u.host,
+            originColor: u.host === here ? "var(--accent-mint-700)" : "var(--signal-orange-700)",
+            size: bytes(e.encodedBodySize || e.transferSize)
+          });
+        }
+        if (u.host && u.host !== here) counts[u.host] = (counts[u.host] || 0) + 1;
+      }
+    } catch (e) { /* no resource timing */ }
+    return { fonts, counts };
+  }
+
+  renderVals() {
+    const R = window.TrstdRoutes;
+    const { fonts, counts } = this.resources();
+
+    const origins = Object.keys(counts).sort().map(host => {
+      const hit = ORIGIN_NOTE.find(([re]) => re.test(host));
+      return { host, count: counts[host], note: hit ? hit[1] : "Unrecognised — identify before launch", bucket: hit ? hit[2] : "fix" };
+    });
+    const groupDef = [
+      { key: "keep", title: "Stays in production", color: "var(--accent-mint-500)", blurb: "Needed for the site to work as designed. Each one is declared in the consent manager and named in the privacy notice." },
+      { key: "proto", title: "Prototype only", color: "var(--neutral-silver-400)", blurb: "Exists because this runs unbundled in a sandbox. Ignore it for the legal review, and make sure it disappears in the build." },
+      { key: "fix", title: "Needs a decision", color: "var(--signal-orange-400)", blurb: "Either remove it, or give it a service entry, a legal basis and a consent gate. Google Fonts showing up here means a stylesheet slipped back to the CDN." }
+    ];
+    const originGroups = groupDef.map(g => {
+      const items = origins.filter(o => o.bucket === g.key);
+      return { ...g, items, hasItems: items.length > 0, count: items.length === 1 ? "1 origin" : items.length + " origins" };
+    }).filter(g => g.hasItems || g.key === "fix");
+
+    const googleFonts = origins.some(o => /fonts\.(googleapis|gstatic)\.com$/.test(o.host));
+    const externalFonts = fonts.filter(f => f.origin !== "self-hosted").length;
+    const uniqueIcons = [...new Set([...document.querySelectorAll(".material-symbols-rounded")].map(e => e.textContent.trim()))];
+
+    const fontChecks = [
+      {
+        title: googleFonts ? "Google Fonts is being requested" : "No Google request at runtime",
+        text: googleFonts
+          ? "A stylesheet is pulling from fonts.googleapis.com or fonts.gstatic.com. That transmits the visitor's IP address to Google and needs consent. Replace it with the local declaration in fonts.css."
+          : "Nothing is fetched from Google while the page runs. Wix Madefor Text and Display come from fonts/ as Fontsource variable builds, the icon font is a local subset. The only contact with Google happens at authoring time, when the subset is rebuilt.",
+        icon: googleFonts ? "warning" : "check",
+        border: googleFonts ? "var(--signal-orange-100)" : "var(--accent-mint-200)",
+        bg: googleFonts ? "var(--signal-orange-25)" : "var(--accent-mint-50)",
+        iconColor: googleFonts ? "var(--signal-orange-700)" : "var(--accent-mint-700)"
+      },
+      {
+        title: "Icon font is a subset, not the full set",
+        text: "Material Symbols Rounded carries only the 45 icons the site actually uses — around 64 kB instead of 5.3 MB. The variable axes survive, so FILL, wght, GRAD and opsz still work. The list in fonts/icons.md is derived from usage: adding or removing an icon means rebuilding the file in the same change.",
+        icon: "check", border: "var(--accent-mint-200)", bg: "var(--accent-mint-50)", iconColor: "var(--accent-mint-700)"
+      },
+      {
+        title: "Text faces are split by unicode-range",
+        text: "latin and latin-ext are separate faces, so Polish, Czech and Hungarian only download the extra file when those characters appear. Variable weight 400–800 in one file per face, font-display: swap.",
+        icon: "check", border: "var(--accent-mint-200)", bg: "var(--accent-mint-50)", iconColor: "var(--accent-mint-700)"
+      },
+      {
+        title: externalFonts ? externalFonts + " font file from another origin" : "Preload the faces above the fold",
+        text: externalFonts
+          ? "A font is loading from a host that is not this site. Find the stylesheet that declares it and move the file into fonts/."
+          : "Recommended in production, not possible here: preload the Display and Text latin faces from the page template so the first headline does not swap. Preload only what is actually used above the fold.",
+        icon: externalFonts ? "warning" : "pending",
+        border: externalFonts ? "var(--signal-orange-100)" : "var(--divider-default)",
+        bg: externalFonts ? "var(--signal-orange-25)" : "var(--surface-default)",
+        iconColor: externalFonts ? "var(--signal-orange-700)" : "var(--neutral-silver-500)"
+      }
+    ];
+
+    const head = document.head;
+    const chk = (cond) => cond ? { state: "Present", ...OK } : { state: "Missing", ...BAD };
+
+    /* Icon set: check what is actually referenced and that the referenced files
+       resolve, rather than accepting the presence of any one icon link. */
+    const iconState = this.state.icons;
+    const externalIcons = Array.prototype.slice.call(head.querySelectorAll('link[rel*="icon"], link[rel="manifest"]'))
+      .map(el => el.getAttribute("href") || "")
+      .filter(h => /^https?:\/\//i.test(h) && h.indexOf(location.origin) !== 0);
+    const iconProblems = (externalIcons.length ? ["externally hosted: " + externalIcons.join(", ")] : [])
+      .concat((iconState && iconState.problems) || []);
+    const icons = !iconState
+      ? { state: "Checking", bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)",
+          want: "Verifying that the referenced icon files resolve." }
+      : iconProblems.length
+        ? { state: "Incomplete", ...BAD, want: "Open: " + iconProblems.join("; ") + "." }
+        : { state: "Complete", ...OK,
+            want: "SVG favicon, ICO fallback, apple-touch-icon and manifest — all root-relative and self-hosted; the manifest parses and declares the 192 and 512 icons, and every referenced file resolves."
+              + (iconState.viaPrefix ? " Verified through the prototype's path prefix; production serves these from the site root." : "") };
+
+    const headChecks = [
+      { label: "lang attribute", ...(document.documentElement.lang ? { state: document.documentElement.lang, ...OK } : { state: "Not set", ...BAD }), want: "The served locale, e.g. de. Manual hyphenation and screen readers depend on it." },
+      { label: "meta viewport", ...chk(head.querySelector('meta[name="viewport"]')), want: "width=device-width, initial-scale=1." },
+      { label: "title", ...(document.title ? { state: "Present", ...OK } : { state: "Missing", ...BAD }), want: "Unique per page and per locale. Generated from the route table." },
+      { label: "meta description", ...chk(head.querySelector('meta[name="description"]')), want: "Per page and per locale. Generated from the route table." },
+      { label: "canonical", ...chk(head.querySelector('link[rel="canonical"]')), want: "Self-referencing absolute URL of the locale path." },
+      (R && R.PAGES[R.keyFor()] && R.PAGES[R.keyFor()].internal)
+        ? { label: "hreflang alternates", state: "n/a", ...OK, want: "Internal page — deliberately no alternates and no sitemap entry. Public pages get one per published locale plus x-default." }
+        : { label: "hreflang alternates", ...chk(head.querySelector('link[rel="alternate"][hreflang]')), want: "One per published locale plus x-default pointing at /en/." },
+      { label: "Open Graph", ...chk(head.querySelector('meta[property^="og:"]')), want: "og:title, og:description and og:image per page for link previews." },
+      { label: "favicon / app icons", ...icons },
+      { label: "Skip link", ...chk(document.querySelector('a[href="#main"], a[href^="#content"]')), want: "First focusable element jumps to the main content — accessibility requirement." }
+    ];
+
+    const redirects = R ? Object.keys(R.LEGACY_REDIRECTS).map(from => ({
+      from: "https://www.trstd.com" + from,
+      status: "301",
+      to: "https://www.trstd.com" + R.path(R.LEGACY_REDIRECTS[from], { locale: "en" }),
+      key: R.LEGACY_REDIRECTS[from]
+    })).concat([{ from: "https://www.trstd.com/", status: "301", to: "https://www.trstd.com/en/", key: "home" }]) : [];
+
+    const routeRows = R ? Object.keys(R.PAGES).filter(k => k !== "tbd" && !R.PAGES[k].internal).map(k => ({
+      key: k, en: R.path(k, { locale: "en" }), de: R.path(k, { locale: "de" })
+    })) : [];
+
+    const libs = (this.state.vendor && this.state.vendor.libraries) || [];
+    // A font carries no semantic version, so its absence is a fact to record,
+    // not a dependency warning. Only versioned software is monitored for drift.
+    const isFont = l => l.kind === "font";
+    const vendorRows = libs.map(l => ({
+      name: l.name,
+      file: l.file,
+      version: l.version || (isFont(l) ? (l.sha256 ? "sha256 " + l.sha256.slice(0, 12) : "no version published") : "not recorded"),      bg: (l.version || isFont(l)) ? "var(--accent-mint-50)" : "var(--signal-orange-25)",
+      fg: (l.version || isFont(l)) ? "var(--accent-mint-700)" : "var(--signal-orange-700)",
+      fetched: l.fetched || "—",
+      ships: l.distributed === false ? "tooling only" : "ships to visitors",
+      shipsColor: l.distributed === false ? "var(--neutral-silver-500)" : "var(--text-secondary)",
+      use: l.use || "",
+      note: l.note || (l.registry ? "" : "No registry to compare against — verify by hand.")
+    }));
+    const unrecorded = libs.filter(l => !l.version && !isFont(l)).length;
+    /* Coverage check, not a second register: an entry DevAudit can see but that
+       carries no licence information is one Legal cannot clear. */
+    const uncovered = libs.filter(l => !l.license || (l.distributed !== false && l.noticeRequired && l.licenseText === "pending"));
+
+    const domains = (this.state.outbound && this.state.outbound.domains) || [];
+    const flat = [];
+    for (const d of domains) {
+      const byUrl = {};
+      for (const l of d.links) {
+        const k = l.url;
+        byUrl[k] = byUrl[k] || { host: d.host, label: l.label, insecure: /^http:/i.test(l.url), pages: [] };
+        byUrl[k].pages.push(l.page.replace(/\.dc\.html$/, ""));
+      }
+      for (const k of Object.keys(byUrl)) {
+        const e = byUrl[k];
+        flat.push({ ...e, pages: [...new Set(e.pages)].join(", ") });
+      }
+    }
+    const outboundGroups = OUTBOUND_GROUPS.map(g => {
+      const items = flat.filter(l => g.match.test(l.host));
+      return { title: g.title, color: g.color, blurb: g.blurb, items, count: items.length === 1 ? "1 link" : items.length + " links" };
+    }).filter(g => g.items.length);
+    const claimed = new Set(outboundGroups.flatMap(g => g.items.map(i => i.host + i.label)));
+    const rest = flat.filter(l => !claimed.has(l.host + l.label));
+    if (rest.length) {
+      outboundGroups.push({
+        title: "Not classified", color: "var(--signal-orange-400)",
+        blurb: "Not covered by any of the groups above. Decide who owns each one, then extend the grouping in this page.",
+        items: rest, count: rest.length === 1 ? "1 link" : rest.length + " links"
+      });
+    }
+    const insecureCount = flat.filter(l => l.insecure).length;
+    const outboundFacts = [
+      { k: "Outbound links", v: flat.length || "—", color: "var(--text-primary)" },
+      { k: "Distinct hosts", v: domains.length || "—", color: "var(--text-primary)" },
+      { k: "Links using http", v: insecureCount, color: insecureCount ? "var(--signal-orange-700)" : "var(--accent-mint-700)" },
+      { k: "Generated", v: (this.state.outbound && this.state.outbound.generated) || "—", color: "var(--text-primary)" },
+      { k: "Source", v: "external-links.json", color: "var(--text-primary)" }
+    ];
+
+    // Any state that is not a pass counts — a green section header over a red
+    // row is worse than no header at all.
+    const missingHead = headChecks.filter(h => h.fg !== OK.fg).length;
+    const needsDecision = origins.filter(o => o.bucket === "fix").length;
+    const blockers = SERVER_ITEMS.filter(i => i.priority === "blocker").length;
+    const vendorOpen = unrecorded + uncovered.length;
+    const sec = this.sectionState([
+      { key: "server", defaultOpen: false, alert: blockers > 0, badge: blockers + " blockers" },
+      { key: "redirects", defaultOpen: false, badge: redirects.length + " rules" },
+      { key: "fonts", defaultOpen: false, alert: externalFonts > 0, badge: fonts.length + " files" },
+      { key: "external", defaultOpen: false, alert: needsDecision > 0, badge: needsDecision ? needsDecision + " to decide" : origins.length + " origins" },
+      { key: "vendor", defaultOpen: false, alert: vendorOpen > 0, badge: vendorOpen ? vendorOpen + " open" : libs.length + " assets" },
+      { key: "outbound", defaultOpen: false, badge: domains.length + " hosts" },
+      { key: "head", defaultOpen: false, alert: missingHead > 0, badge: missingHead ? missingHead + " missing" : "complete" },
+      { key: "qa", defaultOpen: false, badge: QA.length + " tests" },
+      { key: "prototype", defaultOpen: false, badge: ARTEFACTS.length + " items" }
+    ]);
+
+    return {
+      sec,
+      expandAll: () => this.setAllSections(true),
+      collapseAll: () => this.setAllSections(false),
+      scannedAt: this.state.at.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "medium" }),
+      pageUrl: location.host + location.pathname,
+      refresh: () => this.setState({ tick: this.state.tick + 1, at: new Date() }),
+      summary: tiles([
+        { count: SERVER_ITEMS.filter(i => i.priority === "blocker").length, label: "Launch blockers", alert: true },
+        { count: SERVER_ITEMS.length, label: "Handover items in total" },
+        { count: origins.length, label: "External origins contacted" },
+        { count: needsDecision, label: "Of those, need a decision", alert: needsDecision > 0, ok: needsDecision === 0 },
+        { count: fonts.length, label: "Font files loaded here" },
+        { count: externalFonts, label: "Font files from another origin", alert: externalFonts > 0, ok: externalFonts === 0 },
+        { count: uniqueIcons.length, label: "Icon glyphs used on this page" },
+        { count: missingHead, label: "Head tags missing here", alert: missingHead > 0, ok: missingHead === 0 },
+        { count: QA.length, label: "QA tests to run on the stage" },
+        { count: vendorRows.length, label: "Self-hosted third-party assets" },
+        { count: unrecorded, label: "Of those, version not recorded", alert: unrecorded > 0, ok: unrecorded === 0 },
+        { count: uncovered.length, label: "Of those, licence not fully cleared", alert: uncovered.length > 0, ok: uncovered.length === 0 },
+        { count: domains.length, label: "Hosts linked to off the domain" }
+      ]),
+      serverItems: SERVER_ITEMS.map(i => ({ ...i, lang: i.lang || "none", codeLabel: i.codeLabel || "Detail", ...PRIORITY[i.priority] })),
+      execPaths: EXEC_PATHS.map(e => ({
+        ...e,
+        ...({
+          clear: { label: "No path", bg: "var(--accent-mint-50)", fg: "var(--accent-mint-700)" },
+          fixed: { label: "Fixed", bg: "var(--accent-mint-50)", fg: "var(--accent-mint-700)" },
+          cleanup: { label: "Cleanup", bg: "var(--signal-orange-25)", fg: "var(--signal-orange-700)" },
+          absent: { label: "Not present", bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)" },
+          proto: { label: "Prototype only", bg: "var(--neutral-silver-100)", fg: "var(--neutral-silver-500)" }
+        }[e.state])
+      })),
+      vendorRows,
+      hasUnrecorded: unrecorded > 0,
+      hasUncovered: uncovered.length > 0,
+      uncoveredText: uncovered.length + " registered librar" + (uncovered.length === 1 ? "y is" : "ies are") + " not fully covered on the legal side: " + uncovered.map(l => l.name).join(", ") + ". The licence and the required notice belong in vendor/versions.json and THIRD-PARTY-LICENSES.txt — LegalAudit reads both and lists the open action.",
+      unrecordedText: unrecorded + " self-hosted asset(s) carry no version number. A woff2 file has no version inside it, so if it is not written into vendor/versions.json at download time, nobody can tell later whether the site runs a current build or a three-year-old one. Record it the next time the file is refreshed.",
+      outboundGroups,
+      outboundFacts,
+      redirects,
+      routeRows,
+      fontChecks,
+      fontFiles: fonts,
+      iconsHere: uniqueIcons.length ? uniqueIcons.join(", ") : "none",
+      originGroups,
+      headChecks,
+      qa: QA,
+      artefacts: ARTEFACTS,
+      docs: DOCS
+    };
+  }
+}
+</script>
+</body>
+</html>

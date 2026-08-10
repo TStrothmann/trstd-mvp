@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="uc-theme.js"></script>
+<script src="vendor/d3.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  /* FAQ headline only sticks while it sits beside the accordion. */
+  @media (min-width: 900px) { .faq-aside { position: sticky; top: 112px; } }
+  a:hover { color: var(--primary-hover); }
+  /* Shared type scale across all hub pages — keep these in sync when changing one. */
+  h1 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(36px, 4.4vw, 64px); max-width: 900px; }
+  h2 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(26px, 2.6vw, 36px); }
+  h1 strong, h2 strong { font-weight: 700; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" active="brands" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h1><b>Verifiable trust turns AI&nbsp;traffic into </b><strong>visibility, <span style="font-weight: normal;">not&nbsp;risk.</span></strong></h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">With #trstd, identify trusted agents, control their access and make trust in your Brand verifiable to People and AI.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join free</a>
+        <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Log in</a>
+      </div>
+      <div style="font-size:13px;color:var(--text-secondary)">Trust is earned, never bought. Paid plans add advanced services.</div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:24px 24px 96px">
+      <div id="ai-audit" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">Run our AI audit on your website.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Get started right away with the free #trstd &lt;protocol&gt; and track how trust develops.</p>
+          <div style="width:100%;max-width:min(62ch,620px);display:flex;flex-direction:column;gap:12px">
+            <div style="position:relative">
+              <input type="url" name="website" inputmode="url" autocomplete="url" spellcheck="false" data-1p-ignore="" data-lpignore="true" data-form-type="other" value="{{ site }}" onInput="{{ onSite }}" onFocus="{{ onSiteFocus }}" onBlur="{{ onSiteBlur }}" onKeyDown="{{ onSiteKey }}" ref="{{ siteRef }}" aria-label="Your website address" style="height:56px;padding:0 48px 0 16px;border-radius:var(--radius-8);border:{{ siteBorder }};background:var(--surface-default);font-family:inherit;font-size:var(--type-body1-font-size);color:var(--text-primary);width:100%;outline:none;transition:border-color 200ms ease">
+              <span style="position:absolute;left:12px;top:{{ siteLabelTop }};transform:translateY(-50%);padding:0 4px;background:var(--surface-default);font-size:{{ siteLabelSize }};line-height:1;color:{{ siteLabelColor }};pointer-events:none;transition:top 180ms cubic-bezier(0.2,0,0,1),font-size 180ms cubic-bezier(0.2,0,0,1),color 180ms ease">Your website address</span>
+              <button type="button" onClick="{{ clearSite }}" aria-label="Clear" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:{{ siteClearDisplay }};align-items:center;justify-content:center;width:36px;height:36px;border:none;background:transparent;border-radius:var(--radius-full);cursor:pointer;color:var(--text-secondary)" style-hover="background:var(--neutral-container)">
+                <span class="material-symbols-rounded" style="font-size:20px">cancel</span>
+              </button>
+            </div>
+            <div style="display:{{ siteHintDisplay }};font-size:14px;line-height:1.5;color:{{ siteHintColor }}">{{ siteHint }}</div>
+          </div>
+          <a href="{{ auditHref }}" onClick="{{ submitAudit }}" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Run the AI audit</a>
+        </div>
+      </div>
+      <div id="ai-traffic" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0 32px;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Manage and control AI traffic</div>
+          <h2 style="max-width:20ch">AI is exploding web&nbsp;traffic –
+but blocking it costs you <strong>visibility</strong>.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Most agents are not acting in your interest, and scraping your data is only one part of the problem. The dilemma: block that traffic and you switch off your visibility. In chats, only your competitors and fakes get recommended, because the good AI agents no longer know what you offer either.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd is the answer. Knowing the identity of an AI agent, or of its operator, is only the first step. Being able to verify its behaviour and its Reputation is what gives you control, because only then can you respond to every request the way you want to.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Reputation starts from verified identity and keeps developing through the verified behaviour of an AI agent. That is why #trstd is the infrastructure for trust, free for everyone. Every interaction strengthens this Community of Trust, made up of People, Brands and AI. Together we are #trstd: 40M+ member accounts and more than 30K+ service providers today — with you next?</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Don’t block agents, control them!</p>
+          
+          <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;padding:0 0 56px;border-bottom:1px solid var(--divider-default);margin-bottom:0">
+        <h3 style="margin:0;font-family:'Wix Madefor Display',sans-serif;font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.22;letter-spacing:-0.01em;color:var(--text-display);max-width:34ch;white-space:pre-wrap">Agent-mediated transactions are growing at <strong style="font-weight:700">thousands of percent year-over-year</strong></h3>
+        <div ref="{{ chartRef }}" data-chart="agentic-market" style="width:100%;border-radius:var(--radius-24);background:var(--surface-default)"></div>
+        <div style="font-size:14px;line-height:1.55;color:var(--text-secondary);max-width:min(80ch,820px)"><b>Agentic commerce market projections by independent analysts, 2024–2030. <br></b>Sources: McKinsey, Juniper Research, Bain &amp; Company.</div>
+      </div>
+      <div id="ai-visibility" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Stay visible in AI-driven journeys</div>
+          <h2 style="max-width:20ch">Make your trust verifiable –
+and AI traffic becomes <strong>business</strong>.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">AI agents do not care about trustworthy design or big brand names. They interpret data — and fall for doubtful or outright fake reviews from open systems in the process. That is a problem for everyone involved, AI agents included. In the end it raises the question of liability, or at least of doubt. The only winner is the fake.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">With the #trstd &lt;protocol&gt;, your trust becomes machine-readable and verified. Your Reputation grows from your verified identity and keeps developing through trustworthy, verified behaviour — attested and rated by your customers, human or AI agent.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Trust has to be verifiable — for the visibility of your Brand.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Integrate the #trstd &lt;protocol&gt;</p>
+          <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+
+        </div>
+      </div>
+      <div id="protection-from-fakes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Protection from fakes</div>
+          <h2 style="max-width:20ch">Let your website prove that it is genuine –
+and take the <strong>effect out of phishing</strong>.</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-top:16px">
+            <div role="img" aria-label="Trustbadge AI+" style="position:relative;width:102px;height:150px;overflow:hidden;border-radius:10px;border:1px solid var(--divider-default);background:#FFFFFF">
+              <img src="assets/tb-ai-plus/tb-ai-plus-en.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px">
+            </div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:var(--text-secondary);max-width:34ch;text-wrap:pretty">In shops you may see it alongside the Trusted&nbsp;Shops&nbsp;Trustmark.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Data phishing and brand impersonation have always existed. In the age of AI, “fakes as a service” has become industrial — out of control in volume and in quality. Visual trust is destroyed. That is a systemic problem for Brands: when everything can be doubted, trust loses, and so do all of us.</p>
+          <div>{{ loginToggle }}</div>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">No IT expertise needed: the #trstd Login. One click is enough to check whether a site is genuine. Done.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">All it takes is a free account. It creates a personal #trstd Secret — a combination of a first name, a date that matters to that person and a favourite colour.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">When your website is asked to show the #trstd Secret and it holds up to the member’s check, the answer is clear: your website is verified. Protect your customers from fakes. Protect your Brand.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Get your credentials. Integrate the #trstd Login.</p>
+          <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+        </div>
+      </div>
+      <div id="trust-signals" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Your verified trust signals</div>
+          <h2 style="max-width:20ch">Trust builds from evidence.
+Not from claims.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The same rule applies to everyone in #trstd: verified identity plus provable behaviour form a checkable Reputation that keeps developing. In sum, trust becomes verifiable — for AI agents too, through the feedback loop with Trusted Shops, the Trust Authority in the system.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Brands and Service Providers build their trust signals from verified identity, Reviews, interaction and transaction evidence, behaviour and Reputation — all drawn from conformant use of #trstd. They develop continuously as new verified interactions add evidence.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Everyone contributes to trust, and everyone benefits from it.<br>Evidence-based, verifiable trust is the core of a Brand that does successful business.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">How it works: get your credentials, put the #trstd Login on your website and integrate the #trstd &lt;protocol&gt;. You prove your website is genuine and make yourself worth recommending to AI agents.</p>
+          <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd<span class="trstd-ink" style="height: 127.362px; width: 127.362px; left: 12.9988px; top: -39.4543px;"></span><span class="trstd-ink" style="height: 127.362px; width: 127.362px; left: 12.9988px; top: -39.4543px;"></span></a>
+        </div>
+      </div>
+      <div id="profile" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Your #trstd Profile</div>
+          <h2 style="max-width:20ch">Your trust at a glance:
+your <strong>#trstd Profile</strong></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Included from the start, your #trstd Profile brings your identity, Reviews, Reputation and other trust signals together in one canonical place — accessible to People and machine-readable for AI.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Your Profile is more than a business card. It is the public view of everything #trstd can back with evidence. Badges let you show that verifiable data at different touchpoints on your own site — and make it available to AI in machine-readable form.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The Profile itself is strong in SEO and GEO, because it is a node in the #trstd infrastructure — connected, or rather linked, to your customers, who become your trust influencers “headless”.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">In the backend you get control over your data and can respond to Reviews.<br>Get your Profile. It is free.</p>
+          <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:var(--text-disabled);max-width:min(62ch,620px);text-wrap:pretty">Advanced services such as Review Invites and sentiment analysis are available as paid add-ons.</p>
+        </div>
+      </div>
+      <div id="insights" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Your #trstd Insights</div>
+          <h2 style="max-width:20ch">Building trust takes action.
+Know where to act.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd Insights analyses verified customer feedback to show what is shaping your Reputation beyond the score. See what People value, where sentiment is changing and which topics deserve your attention.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Every insight remains connected to the verified Reviews behind it. Follow the evidence back to the original customer feedback, understand why an insight exists and act on findings you can actually verify.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">First things first: Join #trstd for free.<br>#trstd Insights is an optional paid add-on for deeper analysis and actionable guidance.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+            <a href="https://business.trustedshops.com/products/trstd-insights" target="_blank" rel="noopener" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface)">Explore #trstd Insights<span class="material-symbols-rounded" style="font-size:20px">arrow_outward</span></a>
+          </div>
+        </div>
+      </div>
+      <div id="trustmark-and-buyer-protection" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled)">Trusted Shops Trustmark and Buyer Protection</div>
+          <h2 style="max-width:20ch">Earn the Trusted Shops Trustmark. Protect the Purchase</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-top:16px">
+            <div role="img" aria-label="Trustbadge AI+, available in ten languages" style="position:relative;width:102px;height:171px;flex:none;border-radius:10px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,0.08),0 6px 16px rgba(0,0,0,0.10)">
+                <img src="assets/tb-ai-plus/tb-ai-plus-en.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_en_t }};transition:{{ badge_en_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-de.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_de_t }};transition:{{ badge_de_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-fr.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_fr_t }};transition:{{ badge_fr_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-it.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_it_t }};transition:{{ badge_it_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-es.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_es_t }};transition:{{ badge_es_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-nl.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_nl_t }};transition:{{ badge_nl_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-da.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_da_t }};transition:{{ badge_da_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-no.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_no_t }};transition:{{ badge_no_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-fi.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_fi_t }};transition:{{ badge_fi_tr }}">
+                <img src="assets/tb-ai-plus/tb-ai-plus-cs.svg" alt="" aria-hidden="true" width="112" height="181" style="position:absolute;left:-5px;top:-5px;width:112px;height:181px;transform:{{ badge_cs_t }};transition:{{ badge_cs_tr }}">
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Shops awarded the Trusted Shops Trustmark come with the Money-Back Guarantee, regardless of the payment method.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">First impressions matter — but trust needs to be verifiable. Trustbadge AI+ brings Trustmark, Reviews and Buyer Protection into your shop and includes #trstd Login, helping your website prove it is genuine. Relevant trust information is also provided to AI agents in a structured, machine-readable form.</p>
+          <p style="margin:0;font-size:17px;line-height:1.65;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Trustbadge AI+ connects verified shops, shoppers and real purchase events. Reviews and Buyer Protection are therefore backed by verifiable transaction evidence, adding trusted interaction data to #trstd and helping Reputation develop over time.</p>
+          <a href="https://business.trustedshops.com/" target="_blank" rel="noopener" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-48);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-md-font-size);font-weight:var(--type-button-md-font-weight);letter-spacing:var(--type-button-md-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Explore Trusted Shops<span class="material-symbols-rounded" style="font-size:20px">arrow_outward</span></a>
+        </div>
+      </div>
+  </section>
+
+  <section id="faq" style="background:var(--surface-default);border-top:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:112px 24px">
+      <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+        <div style="flex:1 1 260px;max-width:400px;display:flex;flex-direction:column;gap:24px;align-items:flex-start" class="faq-aside">
+          <h2 style="font-size:clamp(26px,2.8vw,40px);max-width:34ch">Questions about #trstd for Brands?</h2>
+        </div>
+        <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:{{ f.radius }};overflow:hidden;transition:background 320ms cubic-bezier(0.2,0,0,1),border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 420ms cubic-bezier(0.34,1.56,0.64,1)">
+              <button onClick="{{ f.onToggle }}" aria-expanded="{{ f.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 18px 18px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--text-display);text-align:left">
+                {{ f.q }}
+                <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ f.iconBg }};color:{{ f.iconFg }};transform:rotate({{ f.rot }}deg);transition:transform 420ms cubic-bezier(0.34,1.56,0.64,1),background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+                </span>
+              </button>
+              <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows 420ms cubic-bezier(0.34,1.56,0.64,1)">
+                <div style="overflow:hidden">
+                  <div style="font-size:16px;line-height:1.65;color:var(--text-secondary);max-width:min(78ch,760px);padding:0 24px 24px;text-wrap:pretty">{{ f.a }}</div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FAQS = [
+  { q: "What does #trstd cost for a Brand?", a: "Core protocol access and basic trust signals are free. Premium services \u2014 assurance, control, risk reduction, analytics, protection and service levels \u2014 are paid. Access to the network itself is never monetised." },
+  { q: "Do I have to block AI agents to stay safe?", a: "No. Blocking removes you from AI-driven discovery entirely. #trstd lets you recognise agents and decide per request based on verifiable trust: allow, allow with limits, challenge, deny or block." },
+  { q: "What do I need to integrate?", a: "The #trstd <protocol> for agent traffic and the #trstd Login for proving your site is genuine to People. Both build on recognised standards \u2014 Web Bot Auth, HTTP Message Signatures, W3C Verifiable Credentials, OAuth/OIDC \u2014 so you authenticate with what you already use." },
+  { q: "How is a Trust Level established?", a: "From signed, passive data trails: identity and continuity, request behaviour, policy responses, transactions, outcomes and remediation. Both sides sign what happened, so the record is dual-sided rather than self-reported." },
+  { q: "Is my customer data shared?", a: "No. #trstd works with categories and value bands instead of raw personal data, and shares the decision and the proof \u2014 not the dossier." },
+  { q: "How fast can trust be lost?", a: "Trust is earned gradually and lost quickly. Demotion is deliberately asymmetric, and mandatory gates \u2014 a revoked credential, an invalid signature, an unresolved critical incident \u2014 override any accumulated score." }
+];
+
+const CHART_COLORS = ["var(--accents-mint-600)", "var(--accents-mint-600)", "var(--accents-apricot-500)", "var(--primary-main)"];
+
+/* Trustbadge AI+ ships per language; the loop shows shops it exists in all of them. */
+const BADGE_LANGS = ["en", "de", "fr", "it", "es", "nl", "da", "no", "fi", "cs"];
+
+/* #trstd Login badge, animated. Same artwork as the one in the top navigation,
+   scaled to the height of the Secret pill: the knob slides across, the track
+   fills, the e-mark inverts. On with ease-in-out, off snapping back fast. */
+const LOGIN_E = "M13.4688 12.5199C12.5502 13.8811 11.2642 15.1253 9.5607 15.1253C7.74864 15.1253 6.68817 13.9897 6.68817 12.1525C6.68817 9.17976 8.89268 6.2654 11.9824 6.2654C13.0178 6.25705 14.4208 6.67457 14.4208 7.9355C14.4208 10.1901 10.8884 10.9417 9.15153 11.3926C9.08473 11.7266 9.04306 12.1191 9.03471 12.5199C9.03471 13.3049 9.45216 14.0231 10.3123 14.0231C11.4312 14.0231 12.3248 12.9458 12.9845 12.1442L13.4688 12.5199ZM12.5085 7.66833C12.5085 7.20905 12.2496 6.84999 11.7736 6.84999C10.3373 6.84999 9.59417 9.64734 9.3186 10.7413C10.6547 10.3404 12.5085 9.24657 12.5085 7.66833Z";
+const ON_MS = 620, HOLD_ON = 1800, OFF_MS = 180, HOLD_OFF = 1000;
+
+function TrstdLoginToggle() {
+  const [on, setOn] = React.useState(false);
+  const timers = React.useRef([]);
+
+  React.useEffect(() => {
+    const t = setTimeout(() => setOn(v => !v), on ? ON_MS + HOLD_ON : OFF_MS + HOLD_OFF);
+    timers.current.push(t);
+    return () => clearTimeout(t);
+  }, [on]);
+
+  const el = React.createElement;
+  const ms = on ? ON_MS : OFF_MS;
+  const ease = on ? "cubic-bezier(0.4,0,0.2,1)" : "cubic-bezier(0.16,1,0.3,1)";
+  const t = "all " + ms + "ms " + ease;
+  return el("svg", {
+    viewBox: "0 0 33 21", height: 44, width: 69, role: "img",
+    "aria-label": on ? "#trstd Login active" : "#trstd Login not active",
+    style: { display: "block", overflow: "visible" }
+  },
+    el("rect", {
+      x: 0.7, y: 0.7, width: 31.08, height: 19.48, rx: 9.74, strokeWidth: 1.4,
+      style: { fill: on ? "#024DF0" : "transparent", stroke: on ? "#024DF0" : "#000000", transition: t }
+    }),
+    el("g", { style: { transform: on ? "translateX(11.3976px)" : "translateX(0px)", transition: t } },
+      el("circle", {
+        cx: 10.6398, cy: 10.44, r: 9.5, strokeWidth: 1.4,
+        style: { fill: on ? "#FFFFFF" : "transparent", stroke: on ? "transparent" : "#000000", transition: t }
+      }),
+      // Active state: the white knob carries a blue ring on the inside, the
+      // same weight as the outline it replaces.
+      el("circle", {
+        cx: 10.6398, cy: 10.44, r: 8.8, fill: "none", strokeWidth: 1.4,
+        style: { stroke: "#024DF0", opacity: on ? 1 : 0, transition: t }
+      }),
+      el("path", { d: LOGIN_E, style: { fill: on ? "#024DF0" : "#000000", transition: t } })
+    )
+  );
+}
+
+class Component extends DCLogic {
+  _chartRefs = {};
+  state = { openFaq: null, badge: 0 };
+
+  faqRows() {
+    const open = this.state.openFaq;
+    return FAQS.map((f, i) => {
+      const on = open === i;
+      return {
+        q: f.q, a: f.a, expanded: on ? "true" : "false",
+        bg: "var(--surface-default)",
+        border: on ? "var(--primary-main)" : "var(--divider-default)",
+        radius: on ? "16px" : "24px",
+        rows: on ? "1fr" : "0fr",
+        rot: on ? 135 : 0,
+        iconBg: on ? "var(--primary-main)" : "transparent",
+        iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+        onToggle: () => this.setState({ openFaq: on ? null : i })
+      };
+    });
+  }
+
+  componentDidMount() {
+    this.drawCharts();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // A hot reload or a second mount would otherwise leave two clocks running
+    // at an offset, which reads as an uneven rhythm.
+    clearInterval(this._badgeTimer);
+    clearInterval(window.__trstdBadgeTimer);
+    window.__trstdBadgeTimer = this._badgeTimer = setInterval(
+      () => this.setState(s => ({ badge: (s.badge + 1) % BADGE_LANGS.length })), 2600);
+  }
+
+  componentWillUnmount() { clearInterval(this._badgeTimer); }
+  componentDidUpdate() { this.drawCharts(); }
+
+  // d3 is a 273 kB script in <helmet>; it usually finishes loading after mount,
+  // so wait for it rather than bailing out on the first miss.
+  waitForD3() {
+    if (window.d3) return Promise.resolve(window.d3);
+    if (this._d3Ready) return this._d3Ready;
+    this._d3Ready = new Promise(resolve => {
+      const tick = () => {
+        if (window.d3) return resolve(window.d3);
+        if (Date.now() - t0 > 15000) return resolve(null);
+        setTimeout(tick, 60);
+      };
+      const t0 = Date.now();
+      tick();
+    });
+    return this._d3Ready;
+  }
+
+  async drawCharts() {
+    const nodes = Object.values(this._chartRefs).map(r => r.current).filter(Boolean);
+    if (!nodes.length) return;
+    if (!await this.waitForD3()) return;
+    if (!this._chartData) {
+      try { this._chartData = await (await fetch("resources/charts.json")).json(); }
+      catch (e) { return; }
+    }
+    for (const el of nodes) {
+      const key = el.getAttribute("data-chart");
+      const data = this._chartData[key];
+      if (!data || el.dataset.drawn === key) continue;
+      el.dataset.drawn = key;
+      el.style.border = "1px solid var(--divider-default)";
+      el.style.padding = "clamp(16px,2vw,28px)";
+      this.lineChart(el, data);
+      if (!this._resize) {
+        this._resize = () => {
+          for (const n of Object.values(this._chartRefs).map(r => r.current).filter(Boolean)) {
+            const k = n.getAttribute("data-chart");
+            if (this._chartData[k]) this.lineChart(n, this._chartData[k]);
+          }
+        };
+        window.addEventListener("resize", this._resize);
+      }
+    }
+  }
+
+  componentWillUnmount() { if (this._resize) window.removeEventListener("resize", this._resize); }
+
+  // Multi-series projection chart with a shared crosshair readout.
+  lineChart(el, data) {
+    const d3 = window.d3;
+    d3.select(el).selectAll("*").remove();
+
+    const W = el.clientWidth || 900;
+    const H = Math.max(320, Math.min(460, W * 0.42));
+    const m = { top: 16, right: 20, bottom: 64, left: 64 };
+
+    const svg = d3.select(el).append("svg")
+      .attr("width", "100%").attr("viewBox", "0 0 " + W + " " + H)
+      .attr("role", "img").style("display", "block").style("overflow", "visible");
+
+    const x = d3.scaleLinear().domain(d3.extent(data.years)).range([m.left, W - m.right]);
+    const maxY = d3.max(data.series, s => d3.max(s.values));
+    const y = d3.scaleLinear().domain([0, maxY]).nice().range([H - m.bottom, m.top]);
+
+    svg.append("g").attr("transform", "translate(0," + (H - m.bottom) + ")")
+      .call(d3.axisBottom(x).tickValues(data.years).tickFormat(d3.format("d")).tickSizeOuter(0))
+      .call(g => g.selectAll("text").attr("fill", "var(--text-secondary)").style("font-size", "13px"))
+      .call(g => g.selectAll("line,path").attr("stroke", "var(--divider-default)"));
+
+    svg.append("g").attr("transform", "translate(" + m.left + ",0)")
+      .call(d3.axisLeft(y).ticks(5).tickFormat(d => d + "T").tickSize(-(W - m.left - m.right)))
+      .call(g => g.select(".domain").remove())
+      .call(g => g.selectAll("text").attr("fill", "var(--text-secondary)").style("font-size", "13px"))
+      .call(g => g.selectAll("line").attr("stroke", "var(--divider-default)"));
+
+    svg.append("text").attr("transform", "rotate(-90)")
+      .attr("x", -(H - m.bottom + m.top) / 2).attr("y", 16)
+      .attr("text-anchor", "middle").attr("fill", "var(--text-secondary)")
+      .style("font-size", "12px").text("$ Trillion");
+
+    const line = d3.line().x((d, i) => x(data.years[i])).y(d => y(d)).curve(d3.curveMonotoneX);
+
+    data.series.forEach((s, i) => {
+      svg.append("path").datum(s.values)
+        .attr("fill", "none").attr("stroke", CHART_COLORS[i % CHART_COLORS.length])
+        .attr("stroke-width", 2.5).attr("stroke-linecap", "round")
+        .attr("stroke-dasharray", s.dashed ? "8 6" : null)
+        .attr("d", line);
+    });
+
+    // crosshair + readout
+    const focus = svg.append("g").style("display", "none");
+    focus.append("line").attr("y1", m.top).attr("y2", H - m.bottom)
+      .attr("stroke", "var(--neutral-silver-400)").attr("stroke-dasharray", "4 4");
+    const dots = data.series.map((s, i) => focus.append("circle").attr("r", 4)
+      .attr("fill", CHART_COLORS[i % CHART_COLORS.length]));
+
+    const tip = d3.select(el).append("div")
+      .style("position", "absolute").style("pointer-events", "none")
+      .style("display", "none").style("padding", "12px 14px")
+      .style("background", "var(--surface-default)")
+      .style("border", "1px solid var(--divider-default)")
+      .style("border-radius", "var(--radius-12)")
+      .style("box-shadow", "var(--elevation-3)")
+      .style("font-size", "14px").style("line-height", "1.5")
+      .style("color", "var(--text-primary)").style("z-index", "5");
+    d3.select(el).style("position", "relative");
+
+    svg.append("rect")
+      .attr("x", m.left).attr("y", m.top)
+      .attr("width", W - m.left - m.right).attr("height", H - m.top - m.bottom)
+      .attr("fill", "transparent")
+      .on("mouseenter touchstart", () => { focus.style("display", null); tip.style("display", "block"); })
+      .on("mouseleave touchend", () => { focus.style("display", "none"); tip.style("display", "none"); })
+      .on("mousemove touchmove", (event) => {
+        const px = d3.pointer(event)[0];
+        const yr = Math.round(x.invert(px));
+        const i = data.years.indexOf(Math.max(data.years[0], Math.min(data.years[data.years.length - 1], yr)));
+        if (i < 0) return;
+        focus.select("line").attr("x1", x(data.years[i])).attr("x2", x(data.years[i]));
+        data.series.forEach((s, k) => dots[k].attr("cx", x(data.years[i])).attr("cy", y(s.values[i])));
+        // Chart data is treated as untrusted: the tooltip is built from DOM nodes
+        // and text, never from an HTML string (no .html(), no innerHTML).
+        tip.selectAll("*").remove();
+        tip.append("div").style("font-weight", "700").style("margin-bottom", "6px")
+          .text(String(data.years[i]));
+        data.series.forEach((s, k) => {
+          const row = tip.append("div")
+            .style("display", "flex").style("align-items", "center").style("gap", "8px");
+          row.append("span")
+            .style("width", "9px").style("height", "9px").style("border-radius", "50%")
+            .style("background", CHART_COLORS[k % CHART_COLORS.length]);
+          row.append("span").text(s.label + ": ");
+          row.append("strong").text("$" + s.values[i] + "T");
+        });
+        const left = x(data.years[i]) > W / 2 ? x(data.years[i]) - 280 : x(data.years[i]) + 20;
+        tip.style("left", Math.max(8, left) + "px").style("top", (m.top + 20) + "px");
+      });
+
+    // legend
+    const legend = d3.select(el).append("div")
+      .style("display", "flex").style("flex-wrap", "wrap")
+      .style("gap", "10px 24px").style("justify-content", "center")
+      .style("padding-top", "8px");
+    data.series.forEach((s, i) => {
+      const item = legend.append("div").style("display", "flex").style("align-items", "center").style("gap", "8px");
+      item.append("span")
+        .style("width", "26px").style("height", "0")
+        .style("border-top", (s.dashed ? "2.5px dashed " : "2.5px solid ") + CHART_COLORS[i % CHART_COLORS.length]);
+      item.append("span").style("font-size", "14px").style("color", "var(--text-secondary)").text(s.label);
+    });
+  }
+
+  // M3 outlined field for the AI audit. A valid address is carried into the join
+  // flow as ?site=… so it can be handed to the Control Center after sign-up.
+  siteRef = React.createRef();
+
+  normalisedSite() {
+    const raw = (this.state && this.state.site || "").trim();
+    if (!raw) return null;
+    const withScheme = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    let url;
+    try { url = new URL(withScheme); } catch (e) { return null; }
+    // require a dotted host with a plausible TLD, and no spaces
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(url.hostname)) return null;
+    return url.origin + (url.pathname === "/" ? "" : url.pathname);
+  }
+
+  auditField() {
+    const value = (this.state && this.state.site) || "";
+    const focused = !!(this.state && this.state.siteFocus);
+    const floating = focused || value.length > 0;
+    const site = this.normalisedSite();
+    // No live validation: the error only appears after a submit attempt, and it
+    // clears as soon as the field is touched again.
+    const invalid = !!(this.state && this.state.siteError);
+
+    const params = new URLSearchParams(location.search);
+    if (site) params.set("site", site);
+    const query = params.toString();
+
+    return {
+      site: value,
+      siteRef: this.siteRef,
+      siteBorder: invalid ? "2px solid var(--signal-red-500)"
+        : focused ? "2px solid var(--primary-main)" : "1px solid var(--outline-default)",
+      // error wins over focus so the two treatments never fight
+      siteLabelTop: floating ? "0px" : "28px",
+      siteLabelSize: floating ? "12px" : "16px",
+      siteLabelColor: invalid ? "var(--signal-red-500)" : focused ? "var(--primary-main)" : "var(--text-secondary)",
+      siteClearDisplay: value.length > 0 ? "flex" : "none",
+      siteHintDisplay: invalid ? "block" : "none",
+      siteHint: value.trim() ? "That does not look like a website address yet." : "Enter your website address to start the audit.",
+      siteHintColor: "var(--signal-red-500)",
+      // The button always reads the same and stays clickable — pressing it with
+      // an unusable address is what surfaces the error.
+      auditHref: site ? "JoinBrands.dc.html" + (query ? "?" + query : "") : "JoinBrands.dc.html",
+      submitAudit: (e) => {
+        const ok = this.normalisedSite();
+        if (ok) return;
+        if (e) e.preventDefault();
+        this.setState({ siteError: true });
+        const el = this.siteRef.current;
+        if (el) el.focus();
+      },
+      onSite: (e) => this.setState({ site: e.target.value, siteError: false }),
+      onSiteFocus: () => this.setState({ siteFocus: true }),
+      onSiteBlur: () => this.setState({ siteFocus: false }),
+      onSiteKey: (e) => {
+        if (e.key !== "Enter") return;
+        const ok = this.normalisedSite();
+        if (!ok) { e.preventDefault(); this.setState({ siteError: true }); return; }
+        const p = new URLSearchParams(location.search);
+        p.set("site", ok);
+        location.href = "JoinBrands.dc.html?" + p.toString();
+      },
+      clearSite: (e) => {
+        if (e) e.preventDefault();
+        this.setState({ site: "", siteError: false });
+        const el = this.siteRef.current;
+        if (el) el.focus();
+      }
+    };
+  }
+
+  badgeVals() {
+    const i = this.state.badge;
+    const prev = (i - 1 + BADGE_LANGS.length) % BADGE_LANGS.length;
+    // The card is a frame; the language slides through it. The outgoing badge
+    // exits left, the next one waits just outside the right edge. Layers that
+    // are neither get parked left with the transition off, so they never
+    // travel back across the frame.
+    const N = BADGE_LANGS.length;
+    const MOVE = "transform 900ms cubic-bezier(.4,0,.2,1)";
+    const out = {};
+    BADGE_LANGS.forEach((code, n) => {
+      const d = (n - i + N) % N;
+      // d 2 teleports to the right edge with the transition off, so by the time
+      // it is d 1 it already carries MOVE and slides in properly. Without that
+      // one-step lead the incoming layer jumps and the outgoing one shows
+      // through underneath it.
+      out["badge_" + code + "_t"] = d === 0 ? "translateX(0)"
+        : (d === 1 || d === 2) ? "translateX(100%)"
+        : "translateX(-100%)";
+      out["badge_" + code + "_tr"] = (d === 0 || d === 1 || d === N - 1) ? MOVE : "none";
+    });
+    return {
+      ...out,
+      badgeLangs: BADGE_LANGS.map((code, n) => ({
+        code: code.toUpperCase(),
+        color: n === i ? "var(--primary-contrast-text)" : "var(--text-disabled)",
+        bg: n === i ? "var(--primary-main)" : "transparent"
+      }))
+    };
+  }
+
+  renderVals() {
+    // The chart lives only on this page; d3 is loaded in this page's helmet.
+    const loginToggle = React.createElement(TrstdLoginToggle);
+    this._chartRefs["ai-traffic"] = this._chartRefs["ai-traffic"] || React.createRef();
+    return { chartRef: this._chartRefs["ai-traffic"], loginToggle, faqs: this.faqRows(), ...this.badgeVals(), ...this.auditField() };
+  }
+}
+</script>
+</body>
+</html>

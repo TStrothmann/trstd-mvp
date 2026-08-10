@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="uc-theme.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  /* FAQ headline only sticks while it sits beside the accordion. */
+  @media (min-width: 900px) { .faq-aside { position: sticky; top: 112px; } }
+  a:hover { color: var(--primary-hover); }
+  /* Shared type scale across all hub pages — keep these in sync when changing one. */
+  h1 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(36px, 4.4vw, 64px); max-width: 900px; }
+  h2 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(26px, 2.6vw, 36px); }
+  h1 strong, h2 strong { font-weight: 700; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" active="ecosystem" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h1>Trust must be <strong>verifiable.</strong></h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd is the trust infrastructure for People, Brands and AI.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <a href="Ecosystem.dc.html#how-it-works" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Explore the Ecosystem</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:24px 24px 96px">
+      <div id="how-it-works" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">How #trstd works</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how Identity, Behavior and Reputation make trust verifiable over time.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+      <div id="people-brands-ai" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">People, Brands and AI</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how each side checks the other and is checked in return.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+      <div id="identity-behavior-reputation" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">The Fake Problem</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See why appearance and self-declared trust signals are no longer enough.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+      <div id="trust-authority" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">Trust Authority</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how identities, evidence and trust signals are verified, evaluated and governed.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+      <div id="standards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">Standards</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Explore the standards-first, protocol-neutral foundations for interoperable trust.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+      <div id="security-privacy" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">Security &amp; Privacy</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how identities, interactions and trust data are protected.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-secondary)">
+            <span class="material-symbols-rounded" style="font-size:16px">pending</span>Content TBD
+          </div>
+        </div>
+      </div>
+
+  </section>
+
+  <section id="faq" style="background:var(--surface-default);border-top:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:112px 24px">
+      <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+        <div style="flex:1 1 260px;max-width:400px;display:flex;flex-direction:column;gap:24px;align-items:flex-start" class="faq-aside">
+          <h2 style="font-size:clamp(26px,2.8vw,40px);max-width:34ch">Questions about
+the #trstd ecosystem?</h2>
+        </div>
+        <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:{{ f.radius }};overflow:hidden;transition:background 320ms cubic-bezier(0.2,0,0,1),border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 420ms cubic-bezier(0.34,1.56,0.64,1)">
+              <button onClick="{{ f.onToggle }}" aria-expanded="{{ f.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 18px 18px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--text-display);text-align:left">
+                {{ f.q }}
+                <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ f.iconBg }};color:{{ f.iconFg }};transform:rotate({{ f.rot }}deg);transition:transform 420ms cubic-bezier(0.34,1.56,0.64,1),background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+                </span>
+              </button>
+              <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows 420ms cubic-bezier(0.34,1.56,0.64,1)">
+                <div style="overflow:hidden">
+                  <div style="font-size:16px;line-height:1.65;color:var(--text-secondary);max-width:min(78ch,760px);padding:0 24px 24px;text-wrap:pretty">{{ f.a }}</div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FAQS = [
+  {
+    "q": "What exactly is #trstd?",
+    "a": "A shared trust infrastructure for People, Brands and AI. It makes identity, behaviour and reputation verifiable, so all three can recognise each other and act on evidence rather than appearance."
+  },
+  {
+    "q": "What is #trstd not?",
+    "a": "It is not a checkout system, not a universal social score, not blind acceptance, and not a public data pool."
+  },
+  {
+    "q": "What does the Trust Authority do?",
+    "a": "It verifies evidence, signs it, issues credentials, observes outcomes, maintains a current Trust Level and answers verification requests in real time. Trusted Shops acts as the Trust Authority."
+  },
+  {
+    "q": "How is a Trust Level different from a score?",
+    "a": "Three things are kept separate: the Trust Level (demonstrated trustworthiness), evidence confidence (how much reliable evidence exists) and the current risk state (active warnings or incidents). Every decision returns machine-readable reason codes, never an unexplained number."
+  },
+  {
+    "q": "Which standards does #trstd build on?",
+    "a": "Web Bot Auth and HTTP Message Signatures for request authentication, DIDs and HTTPS identifiers for agent identity, W3C Verifiable Credentials 2.0 for credentials, OAuth/OIDC and TSAI for authorisation, A2A and MCP for communication. #trstd adds the behavioural evidence and reputation layer on top."
+  },
+  {
+    "q": "Is a blockchain involved?",
+    "a": "No. The evidence log is append-only and tamper-evident, but no public blockchain is required."
+  }
+];
+
+class Component extends DCLogic {
+  state = { openFaq: null };
+  renderVals() {
+    const open = this.state.openFaq;
+    return {
+      faqs: FAQS.map((f, i) => {
+        const on = open === i;
+        return {
+          q: f.q, a: f.a, expanded: on ? "true" : "false",
+          bg: "var(--surface-default)",
+          border: on ? "var(--primary-main)" : "var(--divider-default)",
+          radius: on ? "16px" : "24px",
+          rows: on ? "1fr" : "0fr",
+          rot: on ? 135 : 0,
+          iconBg: on ? "var(--primary-main)" : "transparent",
+          iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+          onToggle: () => this.setState({ openFaq: on ? null : i })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
