@@ -1,0 +1,182 @@
+{
+  "$notes": "Every place the site says a service is free. Generated from the .dc.html sources by a keyword scan (free / kostenlos / no cost / €0), then classified: Call to action, Pricing claim, or a phrase that only contains the word. Long legal paragraphs are reduced to the sentence carrying the claim, marked with … where text was cut. A scan cannot judge context — Legal reads the page, this list makes sure no page is forgotten. Regenerate after copy changes.",
+  "generated": "2026-08-07",
+  "total": 25,
+  "claims": [
+    {
+      "page": "AI",
+      "audience": "AI",
+      "line": 40,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "AI",
+      "audience": "AI",
+      "line": 202,
+      "kind": "Pricing claim",
+      "text": "Core protocol access and basic trust signals are free, including for strategic AI Agent Operators. Premium services monetise assurance, control, analytics and protection — never access to the network."
+    },
+    {
+      "page": "Accessibility",
+      "audience": "Legal",
+      "line": 92,
+      "kind": "Phrase, not a pricing claim",
+      "text": "Have you noticed any accessibility issues? Please feel free to contact us."
+    },
+    {
+      "page": "Brands-standalone",
+      "audience": "Brands",
+      "line": 60,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "Brands-standalone",
+      "audience": "Brands",
+      "line": 73,
+      "kind": "Pricing claim",
+      "text": "Get started right away with the free #trstd <protocol> and track how trust develops."
+    },
+    {
+      "page": "Brands-standalone",
+      "audience": "Brands",
+      "line": 96,
+      "kind": "Pricing claim",
+      "text": "… Deshalb ist #trstd die Infrastruktur für Vertrauen – kostenlos für alle. …"
+    },
+    {
+      "page": "Brands",
+      "audience": "Brands",
+      "line": 41,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "Brands",
+      "audience": "Brands",
+      "line": 54,
+      "kind": "Pricing claim",
+      "text": "Get started right away with the free #trstd <protocol> and track how trust develops."
+    },
+    {
+      "page": "Brands",
+      "audience": "Brands",
+      "line": 77,
+      "kind": "Pricing claim",
+      "text": "… Deshalb ist #trstd die Infrastruktur für Vertrauen – kostenlos für alle. …"
+    },
+    {
+      "page": "Brands",
+      "audience": "Brands",
+      "line": 143,
+      "kind": "Pricing claim",
+      "text": "Hol‘ dir dein Profile. Es ist kostenlos."
+    },
+    {
+      "page": "Brands",
+      "audience": "Brands",
+      "line": 157,
+      "kind": "Pricing claim",
+      "text": "First things first: Join #trstd for free."
+    },
+    {
+      "page": "Community",
+      "audience": "Community",
+      "line": 40,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "Home",
+      "audience": "All target groups",
+      "line": 51,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "Home",
+      "audience": "All target groups",
+      "line": 236,
+      "kind": "Pricing claim",
+      "text": "That is why core participation in #trstd is free for People, Brands and AI."
+    },
+    {
+      "page": "Home",
+      "audience": "All target groups",
+      "line": 340,
+      "kind": "Pricing claim",
+      "text": "Is core participation in #trstd free?"
+    },
+    {
+      "page": "Home",
+      "audience": "All target groups",
+      "line": 340,
+      "kind": "Pricing claim",
+      "text": "Yes. Core participation is free for People, Brands and AI. Membership is the primary relationship; tools, services and documentation support it."
+    },
+    {
+      "page": "Imprint-standalone",
+      "audience": "Legal",
+      "line": 155,
+      "kind": "Mentions free — read in context",
+      "text": "If you register for one of our newsletters or provide your data in order to download a document from our website free of charge, or our Facebook or LinkedIn pages, we use this data, or data separately provided by you, for regularly sending you our email newsletter with your consent pursuant to Art. 6 (1) (a) GDPR."
+    },
+    {
+      "page": "Imprint-standalone",
+      "audience": "Legal",
+      "line": 199,
+      "kind": "Phrase, not a pricing claim",
+      "text": "… Should you still require assistance in this regard, feel free to contact us."
+    },
+    {
+      "page": "Imprint",
+      "audience": "Legal",
+      "line": 139,
+      "kind": "Mentions free — read in context",
+      "text": "If you register for one of our newsletters or provide your data in order to download a document from our website free of charge, or our Facebook or LinkedIn pages, we use this data, or data separately provided by you, for regularly sending you our email newsletter with your consent pursuant to Art. 6 (1) (a) GDPR."
+    },
+    {
+      "page": "Imprint",
+      "audience": "Legal",
+      "line": 183,
+      "kind": "Phrase, not a pricing claim",
+      "text": "… Should you still require assistance in this regard, feel free to contact us."
+    },
+    {
+      "page": "People",
+      "audience": "People",
+      "line": 42,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "People",
+      "audience": "People",
+      "line": 182,
+      "kind": "Pricing claim",
+      "text": "Nothing. A basic membership is free. Paid plans add advanced services — trust itself is earned, never bought. A PLUS membership adds a higher buyer protection in ecommerce, for example for German shoppers from €100 each purchase up to €20,000."
+    },
+    {
+      "page": "SiteFooter",
+      "audience": "All target groups (global footer)",
+      "line": 30,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "SiteNav",
+      "audience": "All target groups (global navigation)",
+      "line": 59,
+      "kind": "Call to action",
+      "text": "Join free"
+    },
+    {
+      "page": "SiteNav",
+      "audience": "All target groups (global navigation)",
+      "line": 204,
+      "kind": "Pricing claim",
+      "text": "Get started right away with the free #trstd <protocol> and track how trust develops."
+    }
+  ]
+}

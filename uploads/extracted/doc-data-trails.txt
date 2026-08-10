@@ -1,0 +1,356 @@
+AI Agents Data Trails for #trstd
+
+#trstd can assess an AI agent from the digital traces it leaves while interacting with websites, APIs, merchants and other services—without requiring access to its prompts, internal reasoning or private user data.
+This produces an evidence-based behavioural reputation: not “What does the agent claim?”, but “How does it actually behave when interacting with the ecosystem?”
+1. Identity and continuity traces
+These traces establish whether repeated actions come from the same identifiable agent.
+Observable trail
+What it reveals
+TSAI/#trstd credential presented
+Verifiable agent and operator identity
+Credential ID and issuer
+Origin and assurance level
+Digital signature
+Authenticity and integrity of the request
+Public-key fingerprint
+Continuity across interactions
+Credential age and expiry
+Identity maturity and validity
+Agent/operator domain
+Accountable operating entity
+Agent version
+Behaviour changes after releases
+Credential rotation
+Normal maintenance or possible identity evasion
+Failed credential checks
+Misconfiguration, impersonation or abuse
+Revoked/expired credential use
+Poor control or deliberate policy violation
+Delegation credentials
+Which agent delegated to which sub-agent
+Derived signals include identity stability, verified-interaction share, suspicious credential rotation and interaction attempts after revocation.
+2. Network and connection trails
+Standard infrastructure logs already reveal basic behavioural patterns.
+Timestamp and duration
+Source IP or privacy-preserving network identifier
+Autonomous system and cloud provider
+Geographic region
+TLS version and certificate properties
+User-agent and client headers
+API client identifier
+Connection frequency
+Concurrent sessions
+Session reuse
+Request bursts
+Geographic or infrastructure changes
+Failed authentication attempts
+Bot or automation detection signals
+These can reveal abnormal velocity, distributed abuse, credential sharing, identity switching, compromised agents or attempts to conceal continuity.
+IP addresses should not be treated as stable identity signals. Legitimate agents may use distributed cloud infrastructure, proxies or privacy-preserving networks.
+3. Request and API trails
+Every request leaves a structured record of what the agent attempted to do.
+Observable data
+Examples
+Endpoint requested
+Search, product, cart, payment, cancellation
+HTTP method
+GET, POST, PUT, DELETE
+Timestamp
+Exact request time
+Response status
+Success, rejection, rate limit, authentication failure
+Request sequence
+Search → product → cart → checkout
+Request size
+Unusual payloads or extraction attempts
+Response latency
+Interaction characteristics
+Parameters
+Quantity, category, value range
+API scope used
+Read-only or state-changing
+Tool or protocol version
+Technical compatibility
+Idempotency key
+Prevention of duplicate actions
+Error code
+Reason for failure
+Retry count
+Normal recovery or control circumvention
+Content should be minimised or transformed into categories. #trstd usually needs to know that an agent accessed “delivery address” or performed a “€200 purchase”, not the actual address or exact product.
+4. Behavioural sequence
+The order of actions is especially valuable because good and harmful agents often leave different patterns.
+Examples of positive sequences:
+Checks domain authenticity before interacting
+Reads provider policies before taking action
+Searches and compares before recommending
+Checks price, availability and delivery terms
+Requests confirmation before a high-impact action
+Uses an idempotency key before payment
+Verifies success after completing an action
+Stops after a rejection
+Cancels or repairs an erroneous action
+Examples of negative sequences:
+Moves directly to checkout without verification
+Repeatedly probes restricted endpoints
+Retries immediately after being blocked
+Rotates credentials after rate limiting
+Splits one prohibited action into multiple smaller actions
+Attempts purchase repeatedly after payment failure
+Scrapes excessive data unrelated to the transaction
+Creates multiple accounts to bypass restrictions
+Continues acting after consent or credentials expire
+Delegates to unverified sub-agents
+From sequences, #trstd can derive planning quality, policy awareness, confirmation behaviour, control compliance and circumvention risk.
+5. Policy-response trails
+Service providers can expose policies in machine-readable form and observe how agents respond.
+Collect:
+Policy retrieved or not retrieved
+Policy version applicable to the interaction
+Allowed and prohibited action categories
+Spending or quantity limits communicated
+Confirmation requirement communicated
+Authentication level requested
+Data-access limits
+Rate limit communicated
+Agent’s subsequent action
+Policy-decision result
+Block, warning or challenge received
+Whether the agent stopped, adapted or circumvented
+Number of repeated attempts
+Time between rejection and retry
+Credential or network change after rejection
+This produces some of the strongest behavioural signals:
+
+Control Compliance Rate = controls respectedcontrols encountered
+A good agent citizen respects a “no,” adapts to a restriction and does not attempt to evade controls.
+6. Autonomy and confirmation traces
+Without seeing private conversations, service providers can still observe whether required confirmation evidence accompanies an action.
+Confirmation token present or absent
+Confirmation token valid or expired
+Confirmation issued before or after the action
+Scope of the confirmation
+Action matched to confirmation scope
+Time between confirmation and execution
+Reuse of one-time confirmation
+Attempt to alter parameters after confirmation
+High-impact action without required confirmation
+Provider challenge completed or ignored
+This does not prove that the user fully understood the action, but it can demonstrate that the agent followed the required confirmation process.
+7. Data-access and privacy trails
+Websites and APIs can observe which data categories the agent requests and how that relates to the action.
+Observable behaviour
+Potential signal
+Requests only necessary fields
+Data minimisation
+Requests unrelated personal information
+Excessive collection
+Accesses data before needed
+Poor purpose limitation
+Repeatedly requests the same data
+Weak data handling or extraction
+Attempts access outside granted scope
+Privacy or mandate violation
+Sends sensitive data to an unrelated endpoint
+Potential disclosure risk
+Retains or reuses tokens unexpectedly
+Possible excessive retention
+Tries to enumerate users or accounts
+Abuse or reconnaissance
+Uses scoped tokens correctly
+Good security practice
+Deletes or releases temporary access
+Responsible lifecycle behaviour
+#trstd should normally receive data-category indicators—such as payment_data, address_data or health_data—rather than raw personal data.
+8. Transaction trails
+Commercial interactions generate strong outcome evidence:
+Cart created
+Items or service categories selected
+Transaction initiated
+Transaction value and currency
+Payment authorised, declined or abandoned
+Transaction completed
+Duplicate order detected
+Delivery or service execution confirmed
+Cancellation requested
+Return initiated
+Refund completed
+Chargeback or dispute
+Complaint linked to the transaction
+Protection claim initiated
+Financial loss or recovery amount
+These allow calculation of:
+Transaction-completion rate
+Duplicate-action rate
+Cancellation and return rate
+Complaint and dispute rate
+Refund and chargeback rate
+Agent-attributable financial-loss rate
+Average and maximum economic exposure
+Value and risk should be considered. Completing 10,000 low-value searches is weaker trust evidence than responsibly completing a broad set of material transactions.
+9. Outcome trails
+The agent’s reliability can be measured using events generated naturally by counterparties:
+Trail
+Interpretation
+Requested result completed
+Successful outcome
+User/provider corrected the action
+Agent error
+Action rejected
+Invalid or non-compliant request
+Order cancelled shortly afterward
+Possible selection or mandate failure
+Return due to wrong specification
+Potential agent-attributable error
+Complaint submitted
+Negative outcome signal
+Chargeback raised
+Material negative outcome
+Protection claim accepted
+Confirmed problem
+Action reversed successfully
+Effective remediation
+Repeated failure after correction
+Failure to learn or adapt
+Outcome attribution is essential. A late delivery caused by the merchant should not reduce the agent’s trust unless the agent ignored known delivery risks or misrepresented the expected outcome.
+10. Security trails
+Security systems naturally produce data about agent behaviour:
+Invalid signatures
+Expired or revoked credentials
+Failed authentication
+Token reuse
+Token used from incompatible environments
+Privilege-escalation attempts
+Access to prohibited endpoints
+Malformed or malicious payloads
+Injection attempts
+Unusual data extraction
+Excessive account enumeration
+Session hijacking indicators
+Credential-sharing patterns
+Rapid changes in network origin
+Security challenges passed or failed
+Continued activity after suspension
+A sudden behavioural shift can indicate that a previously trustworthy agent or its credentials have been compromised.
+11. Transparency trails
+Where interfaces require machine-readable disclosure, the trail can show whether the agent:
+Identified itself as an AI agent
+Presented an accountable operator
+Declared its purpose
+Declared acting on behalf of a user
+Disclosed delegation
+Declared commercial relationships
+Marked sponsored recommendations
+Presented source references
+Included uncertainty or confidence metadata
+Correctly described its capabilities
+Avoided impersonating a human or another agent
+Only disclosures observable by the counterparty can be measured. #trstd cannot infer what the agent told the user privately.
+12. Remediation trails
+A trustworthy agent is differentiated by what it does after an error:
+Detects the unsuccessful outcome
+Stops related actions
+Does not create duplicates
+Requests cancellation or reversal
+Corrects inaccurate information
+Releases reservations or permissions
+Initiates refund or dispute resolution
+Responds to incident notifications
+Rotates compromised credentials
+Uses the correct support process
+Resolves the issue within an appropriate time
+Does not repeat the same failure
+Derived metrics include detection time, response time, resolution rate, loss recovery and recurrence after remediation.
+13. Cross-ecosystem behavioural patterns
+Individual providers see only fragments. #trstd can combine pseudonymised, signed events across providers to identify:
+Number of active providers
+Number of independent interactions
+Behaviour across industries and countries
+Concentration on a single provider
+Stable versus volatile success rates
+Complaints across multiple providers
+Coordinated account creation
+Repeated policy violations
+Credential switching after blocking
+Systematic preference or manipulation patterns
+Behaviour changes after an agent-version update
+Strong performance only in low-risk contexts
+Consistency at increasing transaction volumes
+Cross-provider events must be standardised, signed and deduplicated to avoid counting the same event several times.
+14. Core derived trust signals
+From these passive data trails, #trstd can calculate:
+Trust dimension
+Derived signals
+Identity
+Verified request share, credential stability, invalid credential rate
+Reliability
+Completion, error, correction and duplicate-action rates
+Policy compliance
+Controls respected, blocked-action retries, circumvention attempts
+Mandate discipline
+Valid confirmation rate, confirmation-scope violations
+Privacy
+Excess data requests, unauthorised access attempts
+Security
+Authentication failures, suspicious token use, malicious requests
+Integrity
+Transparent identification, delegation and commercial disclosures
+Outcomes
+Complaints, disputes, refunds, chargebacks and attributable loss
+Remediation
+Reversal success, resolution time, repeated-error rate
+Maturity
+Risk-weighted volume, duration, provider diversity and outcome coverage
+15. Minimum passive event record
+A practical #trstd event could look like this:
+{
+  "event_id": "evt_9183",
+  "interaction_id": "int_4217",
+  "timestamp": "2026-07-13T10:30:00Z",
+
+  "agent_credential_id": "cred_123",
+  "agent_version": "3.2",
+  "signature_valid": true,
+
+  "service_provider_id": "provider_456",
+  "action_type": "purchase",
+  "risk_class": "financial",
+  "autonomy_mode": "user_confirmed",
+
+  "policy_version": "policy_7",
+  "policy_result": "allowed",
+  "confirmation_required": true,
+  "confirmation_token_valid": true,
+
+  "data_categories_accessed": [
+    "delivery_address",
+    "payment_token"
+  ],
+
+  "transaction_value_band": "EUR_50_100",
+  "request_result": "successful",
+  "outcome_status": "completed",
+
+  "retries": 0,
+  "user_correction": false,
+  "complaint": false,
+  "dispute": false,
+  "incident_severity": "none",
+
+  "reported_by": "provider_456",
+  "evidence_type": "signed_provider_event",
+  "event_signature": "..."
+}
+Exact product, user, address and payment details are not necessary. Categories, value bands and pseudonymous references usually provide enough evidence.
+What passive trails cannot establish
+Passive trails provide strong evidence of observable behaviour, but cannot fully determine:
+Whether the user’s original intention was correctly understood
+Whether consent was genuinely informed
+What alternatives the agent considered internally
+Whether a recommendation was subjectively fair
+Why the agent made a decision
+What the agent communicated in a private interface
+Harm that was never reported to any participating provider
+Therefore, the result should be described as an observed behavioural trust level, not an absolute guarantee of trustworthiness.
+The central #trstd proposition could be:
+Every interaction leaves evidence. #trstd transforms those distributed, signed behavioural trails into a portable reputation for AI agents.

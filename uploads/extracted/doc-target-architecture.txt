@@ -1,0 +1,1016 @@
+Target architecture for assessing AI-agent trustworthiness
+The central architectural principle should be:
+Identity establishes who is acting. Credentials establish what the actor is entitled to do. Behaviour establishes whether the actor should continue to be trusted.
+TSAI provides the authenticated transport and policy-enforcement layer: an AI-agent request carries a verifiable trust level, enabling the receiving service provider to adapt access and responses. The #trstd protocol should add the dynamic trust-intelligence layer that calculates, explains and distributes that trust level. (trstd.com)
+The protocol must therefore combine four fundamentally different types of evidence:
+Verified identity and accountability
+Declared capabilities and permissions
+Observed interaction behaviour
+Outcomes, violations and dispute resolution
+A trust score based only on registration, self-declaration or unverified ratings would be vulnerable to manipulation. Recent empirical research into agent reputation systems found that feedback not tied to verifiable interactions can be heavily affected by coordinated or Sybil behaviour. (arXiv)
+
+1. Actors in the #trstd ecosystem
+The trust graph should distinguish at least seven actor types:
+Actor
+Role
+AI Agent Operator — AO
+Company or person legally and operationally responsible for the agent
+AI Agent— AI
+Individually identifiable software agent performing actions
+AI Agent User— AU
+Person or organisation authorising the agent
+Service Provider — SP
+Brand, merchant, platform, API or website receiving agent requests
+Tool / Sub-agent Provider
+External agent, model, API, payment service or tool invoked by the agent
+Trust Authority — TA
+#trstd or another recognised party verifying identity and issuing credentials
+Independent Evidence Provider
+KYC/KYB provider, fraud service, cybersecurity provider, auditor, payment provider or dispute resolver
+The system must never collapse these actors into one identity. An excellent operator can run a newly deployed agent with no history. Conversely, an agent with good historic behaviour may be transferred to another operator or significantly changed.
+
+2. Which data do we need from each actor?
+2.1 AI Agent Operator
+The operator is the primary accountable entity.
+Identity and organisational data
+Data
+Purpose
+Legal entity name and identifier
+Establish accountable party
+Registered address and jurisdiction
+Legal and regulatory context
+Company registration, VAT and LEI where available
+KYB verification
+Verified domains
+Bind operator to digital presence
+Authorised representatives
+Credential issuance and lifecycle management
+Contact and incident-response endpoints
+Escalation and remediation
+Beneficial ownership or control information, where required
+Prevent shell and impersonation abuse
+Insurance or financial guarantees, where relevant
+Recovery and risk mitigation
+Operational assurance data
+Data
+Purpose
+Agent inventory
+Know which agents the operator controls
+Security contact and response SLA
+Operational accountability
+Credential and key-management practices
+Authentication assurance
+Software development and release process
+Change-risk assessment
+Model and tool governance
+Understand the agent’s operating environment
+Human-oversight and shutdown mechanisms
+Assess controllability
+Incident history
+Establish operational reputation
+Audit reports and certifications
+Independent assurance
+Data-protection and retention policies
+Privacy and compliance
+Operator-level behavioural outcomes
+Number of active agents
+Total verified interactions
+Violation rates across all agents
+Average remediation time
+Recurrence of similar incidents
+Credential revocations
+Disputes upheld or rejected
+Percentage of agents running current approved versions
+Responsiveness to SP complaints
+Evidence of coordinated or evasive behaviour
+The operator trust score should influence, but never fully determine, individual-agent trust.
+
+2.2 AI Agent
+Each deployed agent needs a persistent, cryptographically verifiable identity.
+Agent identity data
+Data
+Purpose
+Unique agent_id
+Stable graph identity
+Operator identifier
+Accountability link
+Public key or key reference
+Request authentication
+Credential identifier
+TSAI/#trstd verification
+Agent name and version
+Version-specific reputation
+Deployment identifier
+Distinguish separate deployments
+Creation, activation and expiry timestamps
+Lifecycle controls
+Status: active, suspended, revoked, retired
+Enforcement
+Supported protocols
+Interoperability
+Service endpoints
+Discovery and verification
+Web Bot Auth is relevant here because it is being standardised to let automated HTTP clients cryptographically sign requests, rather than relying on spoofable User-Agent strings or IP addresses. Its architecture is based on HTTP Message Signatures. (IETF Datatracker)
+Declared capabilities
+Search and information retrieval
+Content access
+Comparison and recommendation
+Account access
+Form submission
+Reservation
+Purchase
+Payment initiation
+Contract acceptance
+Data modification
+Communication on behalf of a user
+Delegation to sub-agents
+Tool execution
+Processing of personal or sensitive data
+Each capability should have:
+{
+  "capability": "purchase",
+  "scope": {
+    "maximum_amount": 500,
+    "currency": "EUR",
+    "merchant_categories": ["retail"],
+    "territories": ["EU"]
+  },
+  "requires_user_confirmation": true,
+  "expires_at": "2026-12-31T23:59:59Z"
+}
+Technical assurance data
+Software and agent version
+Model family and material configuration changes
+Execution environment
+Security attestation, where available
+Tools and connectors enabled
+Data sources authorised
+Policy-engine version
+Prompt and instruction security controls
+Delegation controls
+Rate limits
+Logging capability
+Kill-switch availability
+Hardware-backed attestation may later strengthen this evidence, particularly where an agent handles secrets, credentials or sensitive data. Research identifies remote attestation and trusted execution environments as potentially useful, while noting that no broadly established end-to-end standard currently covers the complete multi-agent chain. (arXiv)
+Observed behavioural data
+Every interaction should produce a signed or integrity-protected event:
+Event field
+Example
+Event ID
+Unique, non-reusable identifier
+Interaction ID
+End-to-end transaction reference
+Timestamp
+Trusted event time
+Agent and operator IDs
+Acting entities
+User authorisation reference
+Who authorised the action
+Service-provider ID
+Target of action
+Capability invoked
+Search, reserve, buy
+Requested resource
+Product, endpoint or operation
+Policy presented
+Applicable SP policy
+Agent trust credential
+Trust state at request time
+Decision
+Allowed, restricted, challenged, denied
+Action performed
+Actual observed action
+Outcome
+Success, failure, cancellation
+Violation indicators
+Specific policy breaches
+Delegation chain
+Other agents or tools involved
+Evidence references
+Logs, signatures, receipts
+Privacy classification
+Retention and disclosure rules
+Behavioural dimensions
+The agent should be assessed for:
+Authentication consistency
+Scope compliance
+User-intent compliance
+Policy compliance
+Consent compliance
+Rate-limit compliance
+Transaction accuracy
+Pricing and product accuracy
+Proper disclosure of agent identity
+Respect for robots, API and access policies
+Data minimisation
+Confidentiality
+Secure credential handling
+Delegation transparency
+Resistance to manipulation
+Reversibility and correction behaviour
+Dispute cooperation
+Non-recurrence after remediation
+
+2.3 AI Agent User
+The user should be represented separately from the operator and agent.
+Required data
+Data
+Purpose
+Pseudonymous or verified user identifier
+Bind authorisation to a principal
+Identity assurance level
+Determine permitted risk
+Agent-user relationship
+Establish control or mandate
+Consent and mandate
+Prove authorised action
+Delegated capabilities
+Define allowed scope
+Financial limits
+Bound transactional exposure
+Time and territory restrictions
+Limit mandate
+Confirmation requirements
+Control high-risk actions
+Revocation status
+Stop further use
+Dispute and complaint history
+Outcome evidence
+The trust graph normally should not expose a person’s full identity. It should share assertions such as:
+{
+  "user_assurance": "substantial",
+  "mandate_valid": true,
+  "purchase_limit": {
+    "amount": 500,
+    "currency": "EUR"
+  },
+  "identity_disclosed_to_service_provider": false
+}
+The protocol should favour selective disclosure rather than distributing personal data.
+
+2.4 Service Provider or brand
+The SP is not merely a passive feedback provider. It defines the policy against which the agent’s conduct is measured.
+Identity and trust data
+Verified legal identity
+Verified domain and API endpoints
+Trusted Shops/#trstd membership status
+Website authenticity
+Commercial category
+Jurisdiction
+Security posture
+Service and product review signals
+Buyer-protection availability
+Fraud and fake-shop indicators
+Complaint and dispute history
+Agent-interaction policies
+Policy area
+Example
+Permitted agents
+Verified agents only
+Minimum trust level
+T2
+Allowed capabilities
+Search and purchase
+Prohibited actions
+Automated account creation
+Rate limits
+100 requests/minute
+Transaction limits
+€1,000
+User confirmation
+Required before payment
+Data-use conditions
+No model training
+Delegation rules
+Only declared sub-agents
+Logging requirements
+Signed interaction receipt
+Challenge requirements
+Step-up verification
+Geography
+EU-based users only
+Evidence supplied by the SP
+Request received
+Credential validation result
+Policy decision
+Action observed
+Rate-limit or security events
+Transaction outcome
+Cancellation, refund or chargeback
+User complaint
+Confirmed abuse
+Remediation outcome
+SP claims must be signed and traceable to an actual interaction. They should not be accepted as ungrounded ratings.
+
+2.5 Tools, models and sub-agents
+An agent’s trustworthiness depends partly on its supply chain.
+For each dependency, collect:
+Tool or sub-agent identity
+Operator identity
+Version
+Requested capability
+Data shared
+Credentials delegated
+Invocation time
+Result
+Failure or violation
+Attestation status
+Geographic processing location, where relevant
+Whether the user authorised the delegation
+The delegation chain must remain intact:
+User
+  └── authorises Agent A
+        ├── invokes Tool X
+        └── delegates task to Agent B
+              └── invokes Payment Provider Y
+Agent A should not escape accountability simply because Agent B performed the final action. The graph must record both:
+Direct performer
+Delegating principal
+
+2.6 Trust Authority
+The Trust Authority contributes high-assurance claims:
+KYB/KYC verification status
+Domain-control verification
+Operator credential
+Agent credential
+Capability credential
+Membership credential
+Security or audit credential
+Issuance date
+Expiry date
+Revocation status
+Assurance level
+Evidence provenance
+Credential policy version
+W3C Verifiable Credentials 2.0 provides an appropriate standards-based model for expressing cryptographically secured and machine-verifiable claims issued by a trusted party. (W3C)
+
+2.7 Independent evidence providers
+These parties provide specialised signals:
+KYB/KYC status
+Sanctions and fraud screening
+Malware or domain-risk findings
+Payment success and chargebacks
+Security attestations
+Penetration-test results
+Regulatory status
+Insurance confirmation
+Dispute-resolution results
+Independent audit results
+Every assertion requires:
+Issuer
+Subject
+Claim type
+Claim value
+Evidence reference
+Assurance level
+Issued at
+Valid until
+Revocation mechanism
+Signature
+
+3. How do we obtain the data?
+Use five acquisition channels.
+3.1 Registration and credential issuance
+At onboarding:
+Operator registers.
+#trstd performs KYB directly or via a third party.
+Operator proves domain control.
+Operator registers one or more agents.
+Cryptographic keys are bound to agent identities.
+Capabilities and policies are declared.
+#trstd issues operator and agent credentials.
+Credentials are made revocable and time-limited.
+Registration data is verified evidence, but it is not behavioural reputation.
+
+3.2 Signed transport telemetry
+Every TSAI-compliant request should carry or reference:
+Agent identity
+Operator identity
+Trust credential
+Capability
+Delegation chain
+Request signature
+Timestamp and replay protection
+Optional user-mandate proof
+Interaction ID
+Web Bot Auth can provide cryptographic request authentication at HTTP level, while TSAI carries the relevant trust and policy context. The two should be complementary rather than competing mechanisms. Web Bot Auth answers “which automated client signed this request?”; TSAI/#trstd answers “what is this client trusted and authorised to do?” (IETF Datatracker)
+
+3.3 Service-provider event reporting
+Provide an SP SDK, gateway or edge integration that emits standard events:
+agent.request.received
+agent.identity.verified
+agent.policy.evaluated
+agent.challenge.issued
+agent.action.allowed
+agent.action.denied
+agent.transaction.completed
+agent.policy.violated
+agent.dispute.opened
+agent.dispute.resolved
+Where possible, events should be generated automatically by trusted infrastructure rather than manually reported.
+Possible integrations:
+AWS/API gateway
+CDN/WAF
+Reverse proxy
+Trustbadge AI+
+Merchant backend
+Payment provider
+E-commerce platform plug-in
+MCP or A2A gateway
+#trstd protocol SDK
+
+3.4 Agent-side receipts
+The agent or operator should submit a corresponding signed receipt:
+What it intended to do
+Which mandate it used
+What policy it received
+What action it believes it performed
+Which tools it invoked
+What result it received
+This creates bilateral evidence.
+SP observation ← interaction ID → Agent receipt
+Disagreement between the two becomes a trust signal itself and may trigger investigation.
+
+3.5 Outcome and dispute data
+Behavioural trust must be tied to outcomes:
+Transaction completed correctly
+User accepted or rejected result
+Order cancelled
+Refund issued
+Chargeback received
+Complaint substantiated
+Security incident confirmed
+Agent corrected its action
+Operator remediated the defect
+Dispute resolved for or against the agent
+Outcome signals should carry more weight than superficial interaction volume.
+
+4. How should the data be stored?
+Do not build this as one monolithic graph database. Use a layered architecture.
+4.1 Recommended logical architecture
+                    ┌─────────────────────────────┐
+                    │ Identity & Credential Store │
+                    └──────────────┬──────────────┘
+                                   │
+Agent / SP / Gateway Events ───────▼───────────────
+                    ┌─────────────────────────────┐
+                    │ Signed Event Ingestion      │
+                    │ Validation / Normalisation  │
+                    └──────────────┬──────────────┘
+                                   │
+              ┌────────────────────┼────────────────────┐
+              ▼                    ▼                    ▼
+     Immutable evidence      Operational event     Privacy vault
+         ledger/log                store             / PII store
+              │                    │                    │
+              └──────────────┬─────┴────────────────────┘
+                             ▼
+                    Trust Intelligence
+               features, rules, anomaly models
+                             │
+              ┌──────────────┼──────────────┐
+              ▼              ▼              ▼
+        Trust graph     Feature store   Score history
+              │              │              │
+              └──────────────┴──────────────┘
+                             ▼
+                #trstd Policy & Protocol API
+
+4.2 Storage components
+A. Identity and credential registry
+Stores:
+Operators
+Agents
+Service providers
+Public keys
+Credential metadata
+Capability declarations
+Lifecycle and revocation status
+Do not store private keys.
+B. Immutable evidence log
+Stores tamper-evident evidence references:
+Event hash
+Signer
+Timestamp
+Evidence type
+Storage location
+Validation result
+This does not require a public blockchain. An append-only log, Merkle structure or equivalent tamper-evident mechanism is sufficient for an initial implementation.
+C. Event store
+Use an append-only canonical event model.
+Example:
+{
+  "event_id": "evt_8934",
+  "event_type": "agent.action.completed",
+  "interaction_id": "int_2387",
+  "occurred_at": "2026-07-21T12:34:45Z",
+  "actor": {
+    "type": "ai_agent",
+    "id": "agent_123",
+    "credential_id": "cred_456"
+  },
+  "counterparty": {
+    "type": "service_provider",
+    "id": "sp_789"
+  },
+  "action": {
+    "capability": "purchase",
+    "resource": "order_987",
+    "value": {
+      "amount": 159.90,
+      "currency": "EUR"
+    }
+  },
+  "policy_result": {
+    "decision": "allowed",
+    "policy_version": "sp-policy-3.2"
+  },
+  "outcome": {
+    "status": "successful"
+  },
+  "evidence": {
+    "signatures_valid": true,
+    "source": "sp_gateway"
+  }
+}
+D. Privacy vault
+PII, commercial secrets and user mandate details must be held separately from the general event store.
+The graph should contain pseudonymous IDs and assurance attributes, not raw identity data.
+E. Feature store
+Stores computed features such as:
+Interactions in 7, 30 and 180 days
+Success rate
+Policy violation rate
+Confirmed incident rate
+Dispute rate
+Median remediation time
+Number of distinct trusted counterparties
+Behavioural consistency
+Version-change indicator
+Delegation-chain completeness
+Anomaly score
+F. Graph database
+Stores actors, relationships and aggregated evidence. It should not necessarily contain every raw request event. Detailed events remain in the event store, while the graph holds relationships and summaries.
+G. Trust-score history
+Never overwrite trust scores. Store:
+Score
+Level
+Component values
+Confidence
+Reason codes
+Model/rule version
+Valid-from and valid-until
+Triggering evidence
+Superseded score
+This makes every decision reproducible and auditable.
+
+5. What does the trust graph look like?
+5.1 Core node types
+Person / Organisation
+AI Agent Operator
+AI Agent
+Agent Version
+User Mandate
+Service Provider
+Domain
+Endpoint
+Tool
+Sub-agent
+Model
+Credential
+Policy
+Interaction
+Transaction
+Incident
+Dispute
+Audit
+Trust Authority
+5.2 Core edge types
+OPERATES
+OWNS
+AUTHORISED_BY
+ACTS_FOR
+DEPLOYED_AS
+USES_MODEL
+INVOKES_TOOL
+DELEGATES_TO
+AUTHENTICATED_WITH
+HOLDS_CREDENTIAL
+ISSUED_BY
+INTERACTED_WITH
+SUBJECT_TO_POLICY
+COMPLIED_WITH
+VIOLATED
+RESULTED_IN
+REPORTED_BY
+DISPUTED_BY
+RESOLVED_BY
+SUPERSEDES
+SHARES_INFRASTRUCTURE_WITH
+5.3 Example graph
+                         ┌──────────────────┐
+                         │ Trust Authority │
+                         │     #trstd      │
+                         └───────┬──────────┘
+                                 │ ISSUED
+                    ┌────────────▼────────────┐
+                    │   Agent Credential     │
+                    └────────────┬────────────┘
+                                 │ HELD_BY
+┌─────────────┐ OPERATES ┌───────▼──────┐ INTERACTED_WITH ┌─────────────┐
+│ Operator A  ├─────────►│   Agent A    ├────────────────►│ Merchant B  │
+└─────┬───────┘          └───────┬──────┘                 └──────┬──────┘
+      │                          │                               │
+      │                          │ ACTS_FOR                      │ DEFINES
+      │                          ▼                               ▼
+      │                 ┌────────────────┐              ┌────────────────┐
+      │                 │ User mandate  │              │ Agent policy   │
+      │                 └────────────────┘              └───────┬────────┘
+      │                                                         │
+      │                         COMPLIED_WITH / VIOLATED         │
+      │                 ┌────────────────────────────────────────┘
+      │                 ▼
+      │          ┌───────────────┐ RESULTED_IN ┌──────────────┐
+      └─────────►│ Interaction   ├────────────►│ Transaction  │
+                 └───────┬───────┘             └──────┬───────┘
+                         │                            │
+                         │ DELEGATED_TO               │ SUBJECT_OF
+                         ▼                            ▼
+                 ┌───────────────┐             ┌──────────────┐
+                 │ Sub-agent C   │             │ Dispute /    │
+                 └───────────────┘             │ Outcome      │
+                                               └──────────────┘
+
+6. How should the data be interpreted?
+6.1 Separate trust dimensions
+Do not publish one opaque universal score. Compute a trust profile.
+Dimension
+Question
+Identity assurance
+Do we know who operates and signs for this agent?
+Accountability
+Is there a legally and operationally responsible party?
+Authorisation
+Is the action covered by a valid user mandate?
+Security assurance
+Is the agent deployment and credential handling adequately secured?
+Policy compliance
+Does it follow the receiving party’s rules?
+Behavioural reliability
+Does it perform actions accurately and consistently?
+Outcome quality
+Do interactions lead to correct, non-harmful outcomes?
+Transparency
+Does it identify itself and disclose delegation appropriately?
+Remediation
+Are incidents corrected rapidly and effectively?
+Evidence confidence
+Is there enough independent, recent evidence?
+Example:
+{
+  "agent_id": "agent_123",
+  "trust_profile": {
+    "identity_assurance": 95,
+    "accountability": 90,
+    "authorisation": 88,
+    "security_assurance": 78,
+    "policy_compliance": 96,
+    "behavioural_reliability": 91,
+    "outcome_quality": 89,
+    "transparency": 94,
+    "remediation": 82
+  },
+  "confidence": 86
+}
+
+6.2 Trust and confidence are different
+An agent can have:
+A high provisional score but low confidence because it has only five interactions.
+A slightly lower score but very high confidence after millions of interactions.
+Strong search reliability but insufficient evidence for autonomous purchasing.
+Therefore always publish:
+Trust value + confidence + applicable capability + context
+Example:
+Purchase trust: 82
+Confidence: High
+Evidence: 43,721 verified purchase interactions
+Context: EU retail transactions below €500
+
+6.3 Context-specific trust
+Trust is not universal.
+An agent may be trusted to:
+Read public product information
+Compare prices
+Add products to a basket
+but not yet trusted to:
+Access a bank account
+Initiate payment
+Enter a binding contract
+Process health information
+The score should therefore be calculated as:
+Trust=f(agent, operator, capability, counterparty, jurisdiction, mandate, time)
+Not simply:
+Trust=f(agent)
+
+6.4 Suggested scoring model
+For capability (c):
+Tc=G × wII+ wAA+wsS+wpP+wbB+woO+wrR-Penalties
+Where:
+(I): identity assurance
+(A): authorisation assurance
+(S): security assurance
+(P): policy compliance
+(B): behavioural reliability
+(O): outcome quality
+(R): remediation quality
+(G): gating factor for mandatory conditions
+Example mandatory gates:
+Revoked credential → no trust
+Invalid signature → deny
+Missing mandate for purchase → deny
+Operator suspended → deny
+Critical unresolved security incident → restricted or deny
+A weighted average must never allow a strong review history to compensate for an invalid identity or missing authorisation.
+
+6.5 Evidence weighting
+Weight evidence according to:
+Provenance
+Cryptographically observed infrastructure event
+Bilaterally confirmed event
+Independent third-party evidence
+SP-only or operator-only claim
+User report
+Unverified assertion
+Recency
+Recent evidence should matter more:
+wtime=e-λ∆t
+Different evidence types need different decay rates. Identity verification may remain valid for a year; behavioural evidence may decay more quickly.
+Volume
+Use diminishing returns. Ten thousand interactions should provide more confidence than ten, but not one thousand times more influence.
+Diversity
+Evidence across 100 unrelated service providers is stronger than the same volume from one related party.
+Severity
+One confirmed credential theft or deliberate fraudulent transaction can outweigh thousands of low-risk successful requests.
+Independence
+Detect common ownership, shared infrastructure and coordinated feedback to reduce Sybil manipulation risk.
+
+6.6 Trust levels
+A practical TSAI-compatible model could be:
+Level
+Meaning
+Typical access
+T0 — Unknown
+Identity or operator cannot be verified
+Public information only or deny
+T1 — Identified
+Cryptographic identity and operator verified; insufficient behaviour history
+Low-risk read actions
+T2 — Observed
+Meaningful verified interaction history with acceptable behaviour
+Search, compare, limited account actions
+T3 — Trusted
+Strong, recent, diverse evidence; high policy compliance and outcome quality
+Transactional access within policy
+T4 — Assured
+High-assurance identity, mature behaviour, independent assurance and strong controls
+Higher-risk delegated actions
+TX — Restricted
+Specific risk, incident or insufficient capability-level evidence
+Challenge or reduced scope
+TR — Revoked
+Credential revoked or unacceptable behaviour
+Deny
+These levels should be capability-specific. An agent can simultaneously be:
+Search: T4
+Account access: T3
+Purchase: T2
+Payment initiation: T1
+
+6.7 Explainability
+Every trust decision should return machine-readable reason codes.
+{
+  "decision": "allow_with_constraints",
+  "trust_level": "T3",
+  "confidence": "high",
+  "reasons": [
+    {
+      "code": "IDENTITY_VERIFIED",
+      "impact": "positive"
+    },
+    {
+      "code": "POLICY_COMPLIANCE_HIGH",
+      "impact": "positive",
+      "evidence_count": 18422
+    },
+    {
+      "code": "NEW_AGENT_VERSION",
+      "impact": "negative"
+    }
+  ],
+  "constraints": {
+    "maximum_transaction_value": 500,
+    "user_confirmation_required": true
+  }
+}
+The service provider needs a decision, not an unexplained number.
+
+7. How should the data be shared?
+Use four sharing mechanisms.
+7.1 Verifiable credentials
+Use credentials for relatively stable assertions:
+Operator identity
+Agent identity
+Membership
+Capability eligibility
+Audit status
+Domain ownership
+Assurance certification
+W3C VC 2.0 is suitable for portable, cryptographically verifiable claims and supports an issuer–holder–verifier model. (W3C)
+Do not place rapidly changing reputation directly into long-lived credentials unless they have very short validity periods.
+
+7.2 TSAI request context
+At interaction time, carry the minimum necessary trust context:
+Signature-Agent: https://agent.example/.well-known/signature-agent
+TSAI-Agent-ID: agent_123
+TSAI-Trust-Level: T3
+TSAI-Capability: purchase
+TSAI-Credential: <compact-verifiable-presentation>
+TSAI-Interaction-ID: int_2387
+The exact header design should remain aligned with TSAI and emerging Web Bot Auth specifications, which are still evolving Internet Drafts rather than final RFCs. (IETF Datatracker)
+
+7.3 #trstd protocol API
+The API should answer specific questions.
+Trust assessment
+POST /v1/trust/assess
+{
+  "agent_id": "agent_123",
+  "service_provider_id": "sp_789",
+  "capability": "purchase",
+  "context": {
+    "amount": 159.90,
+    "currency": "EUR",
+    "jurisdiction": "DE"
+  }
+}
+Response:
+{
+  "decision": "allow",
+  "trust_level": "T3",
+  "trust_score": 89,
+  "confidence": 92,
+  "valid_until": "2026-07-21T13:04:45Z",
+  "constraints": {
+    "maximum_amount": 500,
+    "confirmation_required": false
+  },
+  "reason_codes": [
+    "OPERATOR_VERIFIED",
+    "AGENT_CREDENTIAL_VALID",
+    "MANDATE_VALID",
+    "HIGH_POLICY_COMPLIANCE",
+    "NO_OPEN_CRITICAL_INCIDENT"
+  ],
+  "proof": {
+    "issuer": "did:web:trstd.com",
+    "signature": "..."
+  }
+}
+Credential status
+GET /v1/credentials/{credential_id}/status
+Trust evidence summary
+GET /v1/agents/{agent_id}/trust?capability=purchase
+Incident reporting
+POST /v1/interactions/{interaction_id}/incidents
+Interaction receipt
+POST /v1/interactions/{interaction_id}/receipts
+
+7.4 Event streams and alerts
+Operators and service providers need event-based integration:
+Trust-level changed
+Credential nearing expiry
+Credential revoked
+New critical incident
+Unusual behavioural pattern
+Policy violation detected
+Agent version changed
+Trust recovered after remediation
+Webhooks, streaming topics or cloud event buses can be supported, but the shared event schema should remain provider-neutral.
+
+8. Data-access model
+Not every actor receives the same data.
+Recipient
+Data shared
+Service provider
+Decision, level, confidence, constraints and reason codes
+Agent operator
+Detailed evidence and diagnostic information about its agents
+Agent user
+Human-readable activity, mandates, incidents and dispute status
+Trust Authority
+Verification evidence and audit trail
+Independent auditor
+Purpose-limited evidence with appropriate authorisation
+Public
+Only non-sensitive status or membership claims
+Other AI agents
+Minimal machine-verifiable trust assertions
+The default should be:
+Share the trust decision and proof, not the underlying personal or proprietary raw data.
+
+9. Security and governance requirements
+Mandatory safeguards
+Cryptographic signing of credentials and events
+Key rotation and revocation
+Replay protection
+Trusted timestamps
+Separation of identity and behaviour data
+Tenant isolation
+Regional data residency
+Encryption in transit and at rest
+Purpose limitation
+Configurable retention
+Selective disclosure
+Access logging
+Model and rule versioning
+Evidence-level auditability
+Appeal and dispute process
+Correction of inaccurate evidence
+Protection against collusion and Sybil attacks
+Human governance for critical suspensions
+Important governance distinction
+#trstd should operate three separate functions with organisational controls:
+Credential issuer
+Evidence processor
+Trust-score and policy provider
+This prevents an identity-verification decision from automatically becoming an unchallengeable reputation decision.
+
+10. Recommended MVP
+The MVP should avoid attempting a universal AI trust score.
+MVP scope
+Actors
+AI Agent Operator
+AI Agent
+Service Provider
+#trstd as Trust Authority
+Capabilities
+Public content access
+Product search
+Product comparison
+Purchase initiation
+Data
+KYB-verified operator
+Cryptographically authenticated agent
+Agent version
+Declared capability
+SP policy
+Signed request
+Allow/deny decision
+Transaction outcome
+Confirmed violation
+Credential status
+Initial trust dimensions
+Identity assurance
+Operator accountability
+Policy compliance
+Behavioural reliability
+Outcome quality
+Evidence confidence
+Initial levels
+T0 Unknown
+T1 Identified
+T2 Observed
+T3 Trusted
+TX Restricted
+TR Revoked
+Architecture
+TSAI/Web Bot Auth request authentication
+↓
+#trstd credential validation
+↓
+SP policy evaluation
+↓
+Signed interaction events
+↓
+Trust Intelligence
+↓
+Capability-specific trust assessment
+↓
+TSAI trust level + policy response
+
+11. Architectural recommendation
+The #trstd protocol should be implemented as five distinct platform services:
+Service
+Responsibility
+Identity and Credential Service
+Operators, agents, keys, credentials and revocation
+Interaction Evidence Service
+Signed events, receipts and provenance
+Trust Graph Service
+Relationships between actors, agents, mandates and outcomes
+Trust Intelligence Service
+Features, rules, anomalies, scores, confidence and explanations
+Trust Decision Service
+Real-time TSAI-compatible allow, challenge, restrict or deny response
+The decisive product principle is:
+#trstd must not certify that an AI agent is universally “good.” It must provide verifiable evidence about who operates the agent, what it is authorised to do, how it has behaved in comparable situations, and whether the requested action should be trusted under the receiving party’s policy.
+That creates a defensible trust infrastructure rather than another reputation rating system.

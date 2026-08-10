@@ -1,0 +1,78 @@
+/* Prism token colours on trstd Core tokens. Ours, not Prism's — keep on update.
+   Light is the default; dark applies inside [data-code-theme="dark"]. */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  background: transparent;
+  color: inherit;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 2;
+  hyphens: none;
+}
+
+pre[class*="language-"] { margin: 0; padding: 0; }
+
+/* Light */
+.token.comment, .token.prolog, .token.cdata { color: #6B7688; font-style: normal; }
+.token.punctuation { color: #7A8494; }
+.token.property, .token.tag, .token.constant, .token.symbol, .token.deleted { color: #B3261E; }
+.token.boolean, .token.number { color: #7A3E9D; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #1B6E3C; }
+.token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string { color: #7A6A18; background: transparent; }
+.token.atrule, .token.attr-value, .token.keyword { color: #1350C4; }
+.token.function, .token.class-name { color: #9A3B8C; }
+.token.regex, .token.important, .token.variable { color: #B3591E; }
+.token.important, .token.bold { font-weight: 700; }
+.token.italic { font-style: italic; }
+
+/* Dark */
+[data-code-theme="dark"] .token.comment,
+[data-code-theme="dark"] .token.prolog,
+[data-code-theme="dark"] .token.cdata { color: #93A0BB; }
+[data-code-theme="dark"] .token.punctuation { color: #A9B4CC; }
+[data-code-theme="dark"] .token.property,
+[data-code-theme="dark"] .token.tag,
+[data-code-theme="dark"] .token.constant,
+[data-code-theme="dark"] .token.symbol,
+[data-code-theme="dark"] .token.deleted { color: #FF9E8A; }
+[data-code-theme="dark"] .token.boolean,
+[data-code-theme="dark"] .token.number { color: #D8B4FE; }
+[data-code-theme="dark"] .token.selector,
+[data-code-theme="dark"] .token.attr-name,
+[data-code-theme="dark"] .token.string,
+[data-code-theme="dark"] .token.char,
+[data-code-theme="dark"] .token.builtin,
+[data-code-theme="dark"] .token.inserted { color: #8EE0AC; }
+[data-code-theme="dark"] .token.operator,
+[data-code-theme="dark"] .token.entity,
+[data-code-theme="dark"] .token.url { color: #E7D48A; }
+[data-code-theme="dark"] .token.atrule,
+[data-code-theme="dark"] .token.attr-value,
+[data-code-theme="dark"] .token.keyword { color: #9EC5FF; }
+[data-code-theme="dark"] .token.function,
+[data-code-theme="dark"] .token.class-name { color: #F0A8DF; }
+[data-code-theme="dark"] .token.regex,
+[data-code-theme="dark"] .token.important,
+[data-code-theme="dark"] .token.variable { color: #FFC08A; }
+
+/* Line numbers plugin, restyled to match */
+pre.line-numbers { position: relative; counter-reset: linenumber; }
+pre.line-numbers > code { position: relative; white-space: inherit; }
+.line-numbers .line-numbers-rows {
+  position: absolute; top: 0; font-size: 100%; left: -3.2em; width: 2.6em;
+  letter-spacing: -1px; border-right: 1px solid var(--divider-default);
+  user-select: none; pointer-events: none;
+}
+[data-code-theme="dark"] .line-numbers .line-numbers-rows { border-right-color: rgba(255,255,255,0.12); }
+.line-numbers-rows > span { display: block; counter-increment: linenumber; }
+.line-numbers-rows > span::before {
+  content: counter(linenumber); display: block; padding-right: 0.8em;
+  text-align: right; color: var(--neutral-silver-400);
+}
+[data-code-theme="dark"] .line-numbers-rows > span::before { color: rgba(230,237,254,0.42); }
+
+/* Prism's own toolbar stays out of the way — the presenter draws its own */
+div.code-toolbar > .toolbar { display: none; }

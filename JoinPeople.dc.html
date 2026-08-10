@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="routes.js"></script>
+<script src="uc-theme.js"></script>
+<style>
+  body { margin: 0; background: var(--brand-blue-900); font-family: "Wix Madefor Text", sans-serif; color: var(--text-on-inverse); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, p { hyphens: manual; -webkit-hyphens: manual; }
+  h1 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+</style>
+</helmet>
+
+<div style="min-height:100svh;display:flex;flex-direction:column;background:var(--brand-blue-900)">
+  <header style="width:100%;max-width:1360px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="Home.dc.html" style="display:inline-flex;align-items:baseline;gap:8px;font-family:'Wix Madefor Display',sans-serif;font-size:19px;letter-spacing:-0.02em;color:#FFFFFF" style-hover="color:var(--alpha-dark-64)">
+      <span style="font-weight:700">#trstd</span>
+      <span style="font-weight:400;color:var(--alpha-dark-64)">for people</span>
+    </a>
+    <a href="{{ backHref }}" onClick="{{ goBack }}" aria-label="Close" data-ripple="" style="display:flex;align-items:center;justify-content:center;width:var(--size-48);height:var(--size-48);margin-right:-12px;border-radius:var(--radius-full);color:#FFFFFF" style-hover="background:var(--alpha-dark-12)">
+      <span class="material-symbols-rounded" style="font-size:24px">close</span>
+    </a>
+  </header>
+
+  <main id="main" tabindex="-1" style="width:100%;max-width:1360px;margin:0 auto;padding:0 24px 28px;display:flex;justify-content:center">
+    <div style="width:100%;max-width:460px;border-radius:var(--radius-24);overflow:hidden;align-self:flex-start;box-shadow:var(--elevation-2)">
+      <div style="background:var(--surface-default);padding:32px;display:flex;flex-direction:column;gap:18px">
+      <h1 style="margin:0;font-family:'Wix Madefor Display',sans-serif;font-size:26px;font-weight:600;line-height:1.22;letter-spacing:-0.02em;color:var(--text-display)"><span style="font-weight: normal;">Get the </span>#trstd App<span style="font-weight: normal;">
+It's free.</span></h1>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary);max-width:min(46ch,460px);text-wrap:pretty">Higher Buyer Protection for larger purchases at shops awarded the Trusted Shops Trustmark is optional.</p>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary);max-width:min(46ch,460px);text-wrap:pretty">{{ helpText }}</p>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:6px 0 2px">
+        <img src="assets/qr-app-login.svg" alt="QR code to install the #trstd App" style="display:{{ qrDisplay }};width:150px;height:150px;background:#FFFFFF">
+        <div style="display:flex;flex-direction:{{ badgeOrder }};gap:14px">
+          <a href="https://apps.apple.com/de/app/trstd-by-trusted-shops/id6480125768" target="_blank" rel="noopener" style="display:block;line-height:0" style-hover="opacity:0.86">
+            <img src="assets/badge-app-store.svg" alt="Download on the App Store" style="display:block;width:136px;height:41px">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.trstd.consumer_account&amp;hl=de" target="_blank" rel="noopener" style="display:block;line-height:0" style-hover="opacity:0.86">
+            <img src="assets/badge-google-play.svg" alt="Get it on Google Play" style="display:block;width:136px;height:41px">
+          </a>
+        </div>
+      </div>
+
+      <a href="https://my.trstd.com/" style="font-size:16px;align-self:flex-start">Join #trstd in your browser instead.</a>
+
+      </div>
+
+      <div style="background:var(--primary-main);color:#FFFFFF;padding:24px 32px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+        <div style="font-family:'Wix Madefor Display',sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.01em;color:#FFFFFF">Managing a Brand or AI&nbsp;agents?</div>
+        <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;height:var(--size-40);padding:0 var(--space-20);border-radius:var(--radius-full);border:1px solid var(--alpha-dark-48);font-family:inherit;font-size:var(--type-button-sm-font-size);font-weight:var(--type-button-sm-font-weight);letter-spacing:var(--type-button-sm-letter-spacing);color:#FFFFFF;background:transparent" style-hover="background:var(--alpha-dark-12);border-color:#FFFFFF;color:#FFFFFF">Sign in or up here</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="width:100%;max-width:1360px;margin:0 auto;padding:0 24px 32px;margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" fill="var(--alpha-dark-48)" style="display:block"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 24C0 10.7445 10.7445 0 24 0C37.2555 0 48 10.7445 48 24C48 37.2555 37.2555 48 24 48C10.7445 48 0 37.2555 0 24ZM24 39.12C32.3505 39.12 39.12 32.3505 39.12 24C39.12 15.6495 32.3505 8.88 24 8.88C15.6495 8.88 8.88 15.6495 8.88 24C8.88 32.3505 15.6495 39.12 24 39.12ZM30.375 28.671C28.176 31.926 25.095 34.911 21.006 34.911C16.6575 34.911 14.1225 32.184 14.1225 27.7875C14.1225 20.664 19.4025 13.6845 26.7945 13.6845C29.2815 13.6605 32.6415 14.664 32.6415 17.6775C32.6415 23.0775 24.1785 24.8775 20.0175 25.9485C19.86 26.7525 19.7565 27.693 19.7295 28.6515C19.7295 30.5385 20.7315 32.2605 22.7865 32.2605C25.4655 32.2605 27.615 29.6775 29.1945 27.768L30.375 28.671ZM28.08 17.055C28.08 15.9555 27.4605 15.096 26.313 15.096C22.872 15.096 21.1005 21.7875 20.433 24.417C23.6295 23.4615 28.08 20.8335 28.08 17.055Z"></path></svg>
+      <div style="font-size:15px;color:var(--alpha-dark-80)">Trusted Shops SE</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+      <sc-for list="{{ legalLinks }}" as="l" hint-placeholder-count="4">
+        <a href="{{ l.href }}" onClick="{{ l.onClick }}" style="font-size:14px;color:var(--alpha-dark-64)" style-hover="color:#FFFFFF">{{ l.label }}</a>
+      </sc-for>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  _openConsent = (e) => {
+    const ui = window.UC_UI;
+    if (ui && ui.showSecondLayer) { if (e) e.preventDefault(); ui.showSecondLayer(); }
+  };
+
+  // Swap in the real QR after mount: a {{ hole }} in src is fetched literally
+  // before it resolves, which costs a failed request on every load.
+  osName() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  isApple() {
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    return /Mac|iPhone|iPad|iPod/i.test(plat) || /Macintosh|iPhone|iPad|iPod/i.test(ua);
+  }
+
+  renderVals() {
+    const desktop = this.osName() === "desktop";
+    return {
+      // Apple platforms lead with the App Store badge, everything else with Play
+      badgeOrder: this.isApple() ? "column" : "column-reverse",
+      qrDisplay: desktop ? "block" : "none",
+      helpText: desktop
+        ? "Scan the QR code to install the #trstd App and create your account."
+        : "Install the #trstd App to create your account.",
+      backHref: "People.dc.html",
+      goBack: (e) => {
+        const ref = document.referrer;
+        if (ref && new URL(ref, location.href).origin === location.origin && history.length > 1) {
+          if (e) e.preventDefault();
+          history.back();
+        }
+      },
+      legalLinks: (window.TrstdRoutes ? window.TrstdRoutes.legal : () => [])().map(l => ({ ...l, onClick: l.cookie ? this._openConsent : undefined })),
+      openConsent: (e) => {
+        const ui = window.UC_UI;
+        if (ui && ui.showSecondLayer) { if (e) e.preventDefault(); ui.showSecondLayer(); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

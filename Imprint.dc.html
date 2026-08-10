@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="routes.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  h1, h2, h3 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.15; }
+  h1 strong, h2 strong, h3 strong { font-weight: 700; }
+  p, li { font-size: 16px; line-height: 1.65; color: var(--text-secondary); margin: 0; text-wrap: pretty; }
+  p strong { color: var(--text-primary); font-weight: 600; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <nav aria-label="Legal pages" style="position:sticky;top:73px;z-index:150;background:var(--surface-default);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;overflow-x:auto">
+      <sc-for list="{{ legalTabs }}" as="t" hint-placeholder-count="4">
+        <a href="{{ t.href }}" onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;height:52px;font-size:15px;font-weight:400;color:{{ t.color }};border-bottom:2px solid {{ t.border }};white-space:nowrap;transition:color 200ms ease,border-color 200ms ease" style-hover="color:var(--primary-main);border-bottom-color:var(--divider-default)">{{ t.tab }}</a>
+      </sc-for>
+    </div>
+  </nav>
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h1 style="font-size:clamp(36px,4.4vw,64px);letter-spacing:-0.02em;max-width:900px">Legal notice &amp; <strong><span style="font-weight: normal;">Privacy</span></strong></h1>
+      
+      
+    </div>
+  </section>
+
+  <section id="imprint" style="max-width:1360px;margin:0 auto;padding:72px 24px 24px;scroll-margin-top:136px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:min(75ch,760px)">
+      <h2 style="font-size:clamp(26px,2.8vw,40px)">Imprint</h2>
+      <p>Person responsible for <a href="https://www.trstd.com">https://www.trstd.com</a></p>
+      <p><strong>Trusted Shops SE</strong><br>Colonius Carré<br>Subbelrather Straße 15c<br>50823 Cologne, Germany</p>
+      <p>Tel.: +49 (0)221 – 77 53 66<br>E-mail: <a href="mailto:info@trustedshops.com">info@trustedshops.com</a></p>
+      <p>Executive Board with power of representation:<br>Jean-Marc Noël (Chairman), Michael Burdack</p>
+      <p>Chairman of the Supervisory Board:<br>Ulrich Hafenbradl</p>
+      <p>Registered at: Amtsgericht Cologne, HRB 120336</p>
+      <p>VAT ID No.: DE812947877</p>
+      <p>Business identification number (W-IdNr.): DE812947877-00001</p>
+      <p>Representative for minor protection, pursuant to Article 7 JMStV: Frieder Schelle, <a href="mailto:jugendschutz@trustedshops.de">jugendschutz@trustedshops.de</a></p>
+      <p>Responsible for Content: Hannah Eckhardt, Global Website Lead, c/o Trusted Shops SE, Subbelrather Straße 15c, 50823 Cologne, Germany</p>
+      <p>Trusted Shops SE is registered in the Brokers’ Register under Register Number [D-B6MZ-QKA67-38] as a licensed insurance agent pursuant to section 34d subsection 1 GewO (German Industrial Code) (<a href="http://www.vermittlerregister.info/">www.vermittlerregister.info</a>). The competent licensing and supervisory authority is the Cologne Chamber of Industry and Commerce, Unter Sachsenhausen 10-26, 50667 Cologne (<a href="https://ihk-koeln.de/">https://ihk-koeln.de/</a>). Trusted Shops SE is a member the Cologne Chamber of Industry and Commerce.</p>
+      <p>Professional regulations governing insurance brokerage:<br>– section 34d Gewerbeordnung (GewO): German Industrial Code<br>– sections 59 – 68 Versicherungsvertragsgesetz (VVG): German Insurance Contract Act<br>– Versicherungsvermittlungsverordnung (VersVermV): German Insurance Brokerage Ordinance</p>
+      <p>The professional regulations can be viewed and downloaded from <a href="http://www.gesetze-im-internet.de/">www.gesetze-im-internet.de</a>, the homepage operated by the German Federal Ministry of Justice together with juris GmbH.</p>
+      <p><strong>Information on resolving disputes</strong></p>
+      <p>We are ready to participate in extra-judicial dispute settlement proceedings before a consumer dispute resolution body.</p>
+      <p><strong>Information on the resolution of disputes pursuant to section 214 VVG in conjunction with the VVG Regulation governing Conciliation Bodies</strong></p>
+      <p>As insurance brokers, Trusted Shops SE are obliged by section 214 of the German Insurance Contract Act (VVG) in conjunction with the VVG Regulation governing Conciliation Bodies to participate in dispute resolution procedures. The competent body is as follows:</p>
+      <p>Versicherungsombudsmann e.V.,<br>Postfach 080632, 10006 Berlin (Germany)<br><a href="https://www.versicherungsombudsmann.de/">https://www.versicherungsombudsmann.de/</a></p>
+      <h3 style="font-size:20px;font-weight:700;margin-top:12px">Digital Services Act Information</h3>
+      <p><strong>Single Point of Contact for Member States’ Authorities, the European Commission</strong></p>
+      <p>For authorities of the Member States, the European Commission, and the Board referred to in Art. 61 DSA, the following single point of contact is designated for electronic communication: <a href="mailto:reviewservice@trustedshops.com">reviewservice@trustedshops.com</a>.</p>
+      <p>Authorities of the Member States, the European Commission, and the Board pursuant to Art. 61 DSA may contact us in the following languages:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>German</li><li>English</li></ul>
+      <p><strong>Single Point of Contact for Recipients</strong></p>
+      <p>Recipients of our service can reach us directly by email at <a href="mailto:reviewservice@trustedshops.com">reviewservice@trustedshops.com</a>.</p>
+      <p><strong>Transparency Reports</strong></p>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+        <a href="https://www.trstd.com/hubfs/legal-documents/transparency-report/2024/Transparenzbericht%202024.ods">Transparency Report 2024</a>
+        <a href="https://www.trstd.com/hubfs/legal-documents/transparency-report/2025/Transparenzbericht%202025.ods">Transparency Report 2025</a>
+      </div>
+      <p>Active Recipients</p>
+      <p>31.182.646 active recipients pursuant to the Digital Services Act (DSA)</p>
+      <p>© Copyright {{ year }} – All contents, in particular texts, photographs and graphics are protected by copyright. All rights, including reproduction, publication, editing and translation, are reserved by Trusted Shops SE.</p>
+    </div>
+  </section>
+
+  <section id="data-protection" ref="{{ dpRef }}" style="max-width:1360px;margin:0 auto;padding:48px 24px 112px;scroll-margin-top:136px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:min(75ch,760px)">
+      <h2 style="font-size:clamp(26px,2.8vw,40px)">User Privacy Notice</h2>
+      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6;color:var(--text-secondary)">
+        <li><a href="#communication-via-email-or-contact-form">Communication via Email or contact form</a></li>
+        <li><a href="#access-data-and-hosting">Access data and hosting</a></li>
+        <li><a href="#data-collection-and-use">Data collection and Use in the Context of the Trusted Shops products</a></li>
+        <li><a href="#recipients-of-personal-data">Recipients of Personal Data</a></li>
+        <li><a href="#e-mail-newsletter-and-postal-advertising">E-mail Newsletter and Postal Advertising</a></li>
+        <li><a href="#third-country-transfer">Third Country Transfer</a></li>
+        <li><a href="#cookies-and-web-analytics">Cookies and Web Analytics</a></li>
+        <li><a href="#our-presence-on-social-media-platforms">Our presence on Social Media Platforms</a></li>
+        <li><a href="#contact-possibilities-and-your-rights">Contact possibilities and your rights</a></li>
+        <li><a href="#right-of-objection">Right of objection</a></li>
+      </ol>
+      <p>Thank you for your interest in our website. Below we inform you in detail about the handling of your data.</p>
+
+      <h3 id="communication-via-email-or-contact-form" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">1. Communication via Email or contact form</h3>
+      <p>We collect personal data if you voluntarily provide it when contacting us (e.g. via contact form or e-mail). Mandatory fields are marked as such since in these cases we require the data for processing your message or for creating a customer account, and you cannot send the message without this information. The specific data that is collected is listed on the respective contact forms. We use the data provided by you to process your enquiries. The legal basis for the data processing is Art. 6 (1) (b) GDPR, insofar as your message is related to an existing or upcoming contract with you. If this is not the case, the legal basis is Art. 6 (1) (f) GDPR, as the processing is necessary to fulfil our legitimate interest in the proper processing of contact requests. In order to be able to properly allocate enquiries, the provision of personal data is necessary.</p>
+      <p>We have engaged service providers for the technical processing of your communication with us on our behalf. These service providers are based in the USA. Please refer to the information in the section <a href="#third-country-transfer">Third Country Transfer</a> regarding the associated risks.</p>
+      <p>After complete processing of the communication, your data will be restricted for further processing and deleted after expiry of the applicable retention periods under tax and commercial law, unless you have explicitly consented to further use of your data, or we have reserved the right to do so, where permissible by law, in which case we shall inform you thereof in this privacy policy.</p>
+
+      <h3 id="access-data-and-hosting" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">2. Access data and hosting</h3>
+      <p>You can visit our website without providing any personal information. Every time you visit our website, the web server automatically saves a so-called server logfile which contains data like the name of the requested file, your IP address, date and time of the request, the amount of data transmitted and the requesting provider (all together “access data”), and documents your visit. For the purpose of a shorter loading time, we also use a Content Delivery Network (“CDN”) service provider as a data processor by providing our web assets via the web servers of that CDN provider. Access data is also collected accordingly on the provider’s web servers. We use a CDN provider located in the USA, but processing usually takes place in a region that is close to the access location. Therefore, when accessing from Europe, the data processing usually takes place in Europe.</p>
+      <p>The access data is evaluated exclusively for the purpose of ensuring the error-free functioning of the site and of improving our services. This is necessary for the protection of our legitimate interests in the proper presentation of our offer which are overriding in the process of balancing of interests pursuant to Art. 6 (1) (f) GDPR. All access data will be deleted no later than seven days after the end of your visit to the site.</p>
+      <p>This site is hosted on our behalf by our processor Amazon Web Services (AWS), 410 Terry Avenue North, Seattle WA 98109-5210, USA. In order to provide appropriate safeguards, AWS and we have agreed on <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32010D0087">standard data protection clauses</a> issued by the EU Commission in accordance with Art. 46 (2) (c) GDPR. Please also refer to the section on <a href="#third-country-transfer">Third Country Transfer</a>.</p>
+      <p>All data collected via the use of these websites or through the forms provided for the purposes described below is processed on the servers of the respective service provider. Processing on other servers only takes place as described within this privacy policy.</p>
+
+      <h3 id="data-collection-and-use" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">3. Data collection and Use in the Context of the Trusted Shops products</h3>
+      <p><strong>Registration for Trusted Shops Basic or PLUS for buyers</strong></p>
+      <p>Only persons acting in their professional capacity as a business or a self-employed professional may apply for a Trusted Information on the processing of personal data in the context of the use of our various services is available when you register for the services, for example as an <a href="https://www.trustedshops.com/tsdocument/BUYER_AUTO_PROTECTION_TERMS_en.pdf">appendix to the terms of use.</a></p>
+      <p><strong>Registration for Trusted Shops membership for online shops</strong></p>
+      <p>Information on the processing of personal data in connection with the Trusted Shops membership for online shops can be found in the data protection information <a href="https://business.www.trstd.com/en-gb/imprint">here.</a></p>
+      <p><strong>Application for a position with Trusted Shops</strong></p>
+      <p>Information on the processing of personal data in the context of applying for a job with Trusted Shops is linked in the job advertisement.</p>
+
+      <h3 id="recipients-of-personal-data" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">4. Recipients of Personal Data</h3>
+      <p><strong>Postal/parcel delivery</strong></p>
+      <p>If you have ordered goods which must be sent to you or are to receive a letter from us per post, we will transfer the data required for the fulfilment of the contract to the shipping company commissioned with the delivery in accordance with Art. 6 (1) (b) GDPR if this is necessary for the delivery. Depending on which payment service provider you select in the order process, we may transfer the payment data which was collected for the purpose of processing the payment to the credit institution commissioned with the payment and, if applicable, to payment service providers commissioned by us, or to the selected payment service. Some of the payment service providers also collect this data on their own, e.g. if you create an account there. In this case, you must log in to the respective service provider’s platform with your access data during the ordering process. In this context, the privacy policy of the respective provider applies.</p>
+      <p>We use a payment service provider based in a country outside the European Union. The transfer of personal data to this company only takes place as far as necessary for fulfilling the contract.</p>
+      <p><strong>Use of payment service providers</strong><br>For the processing of payments, we use the following service providers who act as separate data controllers:</p>
+      <p>– Payment by direct debit: Direct debit payments are processed by GoCardless Ltd, Sutton Yard, 65 Goswell Road, London, EC1V 7EN, United Kingdom, with processing taking place exclusively at the GoCardless SAS, 23-25 Avenue Mac-Mahon, Paris, 75017, France. You can find information on data protection at GoCardless <a href="https://gocardless.com/privacy/">here</a>.</p>
+      <p>– Payment by credit card: Credit card payments are processed by Stripe Payments Europe, Ltd, One Building, 1 Grand Canal Street Lower, Dublin 2, Ireland. This may also involve the transfer of personal data to the USA. To ensure an appropriate level of data protection, Stripe uses standard data protection clauses. You can find more information on data protection at Stripe <a href="https://stripe.com/de/privacy">here</a>.</p>
+      <p>– Payment via PayPal: If you are registered with PayPal, you can also make the payment via PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal L-2449, Luxembourg. The agreements between you and PayPal apply. More information on data protection at PayPal can be found <a href="https://www.paypal.com/de/webapps/mpp/ua/privacy-full?locale.x=en_DE">here</a>.</p>
+      <p><strong>Use of processors</strong></p>
+      <p>In order to display our website and to provide our services, we use various service providers as data processors. They process personal data on our behalf as instructed. We have concluded a contract with all service providers in accordance with Art. 28 GDPR. In particular, we use processors in the areas of hosting, email and newsletter dispatch as well as ticket management, customer relation management, subscription management and payment management.</p>
+      <p><strong>Use of Legal Service Providers</strong></p>
+      <p>If you fail to meet your payment obligations under a contract with us or in case of any other imminent legal dispute, we may engage legal service providers (lawyers, debt collection services, etc.). In this case, the transfer of personal data is necessary for the fulfilment of the contract and is also based on our legitimate interest in asserting our claims under civil law in accordance with Art. 6 (1) (f) GDPR. If and insofar as this constitutes a change of purpose, it falls under Section 24 (1) (2) of the German Federal Data Protection Act (BDSG).</p>
+
+      <h3 id="e-mail-newsletter-and-postal-advertising" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">5. E-mail Newsletter and Postal Advertising</h3>
+      <p><strong>E-mail Advertising and Newsletter Registration</strong><br>If you register for one of our newsletters or provide your data in order to download a document from our website free of charge, or our Facebook or LinkedIn pages, we use this data, or data separately provided by you, for regularly sending you our email newsletter with your consent pursuant to Art. 6 (1) (a) GDPR.</p>
+      <p>The newsletter is sent on our behalf by service providers to whom we transfer your email address for this purpose.<br>You can unsubscribe from the newsletter at any time either by sending a message to the contact described below or via the respective link provided in each newsletter mail. After you have unsubscribed, we will delete your email address unless you have explicitly consented to further use of your data, or we have reserved the right to do so, where permissible by law, in which case we shall inform you thereof in this privacy policy.</p>
+      <p><strong>Email Advertising and Registration for the Personalised Newsletter</strong></p>
+      <p>If you register for one of our personalised newsletters, we use your data, or data separately provided by you, for regularly sending you our personalised email newsletter with your consent pursuant to Art. 6 (1) (a) GDPR. The newsletter with tips &amp; tricks from the world of ecommerce, events, competitions and our products, members and partners is aimed at your specific interests and provides you with relevant information on the respective topics.</p>
+      <p>By registering to receive the personalised newsletter, you also agree that we can track and evaluate your click behaviour (which links you click and open) within the newsletter. This is done by linking the information about your click behaviour with your personal user profile in our internal customer administration system. This link makes it possible to evaluate the aforementioned information precisely in relation to your person and your presumed interests in order to improve the personalisation of the newsletter. We evaluate this information with your consent pursuant to Art. 6 (1) (a) GDPR.</p>
+      <p>You can unsubscribe from the newsletter at any time either by sending a message to the contact described below or via the respective link provided in each newsletter mail. After you have unsubscribed, we will delete your email address unless you have explicitly consented to further use of your data, or we have reserved the right to do so, where permissible by law, in which case we shall inform you thereof in this privacy policy.</p>
+      <p><strong>Email Advertising without Newsletter Registration and Your Right to object</strong></p>
+      <p>If we receive your email address in connection with the sale of a product or service and you have not objected to this, we reserve the right to regularly send you offers for other products from our range similar to those you have already purchased by email in accordance with Section 7 (3) of the German Fair Competition Act (UWG). This serves the protection of our legitimate interests in the promotional communication with our customers that are overriding in the process of balancing of interests pursuant to Art. 6 (1) (f) GDPR.</p>
+      <p>The newsletter is sent on our behalf by service providers to whom we transfer your email address for this purpose.</p>
+      <p>You can object to this use of your email address at any time by sending a message to the contact described below or via the respective link provided in each newsletter mail.</p>
+      <p><strong>Postal Advertising and Your Right to object</strong></p>
+      <p>Furthermore, we reserve the right to use your first and last name as well as your postal address for our own advertising purposes, e.g. to send interesting offers and information about our products by post. This serves the protection of our legitimate interest in the promotional communication with our customers that are overriding in the process of balancing of interests pursuant to Art. 6 (1) (f) GDPR.</p>
+      <p>Such promotional mailing is processed on our behalf by a service provider to whom we transfer your data.</p>
+      <p>You can object to the storage and use of your data for this purpose at any time by sending a message to the contact described below or via the respective link provided in each newsletter mail.</p>
+
+      <h3 id="third-country-transfer" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">6. Third Country Transfer</h3>
+      <p>In this section, we inform you about the processing of personal data related to you in third countries for which there is no adequacy decision adopted by the EU Commission.</p>
+      <p>Trusted Shops uses a variety of service providers. Many of them use servers in third countries, i.e. outside the EU or the EEA. This also includes the USA. The transfer of personal data associated with this must be carried out in accordance with Art. 44 et seq. GDPR. For the U.S., an adequacy decision applies to all companies registered for the EU-U.S. Data Privacy Framework (DPF). In this case, the transfer of data is possible without further guarantees. If processing takes place in a third country without an adequacy decision or at a U.S. company that is not registered for the DPF, we agree on Standard Contractual Clauses with the data recipient to ensure an appropriate level of data protection. Where possible and necessary, we also agree on additional measures. If the level of data protection is not sufficient despite the agreed Standard Contractual Clauses and any additional measures taken, we will ask for your consent.</p>
+      <p>By clicking on “Cookie settings” in the footer of this website, you can open the Cookie Manager and find detailed information about all the service providers from third countries that we use, such as the exact countries of residence of the individual service providers, the specific legal basis and the purpose of the data transfer, the duration of the data storage, etc.</p>
+
+      <h3 id="cookies-and-web-analytics" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">7. Cookies and Web Analytics</h3>
+      <p>In order to make the user experience on our website attractive and to enable the use of certain functions, as well as to display suitable products or for market research, we use so-called cookies and other tools on various pages via which information is stored on, or retrieved from, your terminal device (hereinafter uniformly referred to as “cookies”).</p>
+      <p><strong>Cookies:</strong></p>
+      <p>Cookies are small text files that are stored on your terminal device. We always use some cookies to be able to guarantee the basic functionality of our pages and the optimal presentation of our offers (essential/necessary cookies). Some of the cookies we use are deleted at the end of the browser session, i.e. after you close your browser (so-called session cookies). Other cookies remain on your device and enable us to recognise your browser on your next visit of our website (persistent cookies). We use both cookies of our own and some by third-party providers (so-called third-party cookies).</p>
+      <p><strong>Consent Manager:</strong></p>
+      <p>A detailed overview of the cookies and other tools and service providers we use, their purposes and storage periods, the legal basis for cookie use, and additional information can be found in our Consent Manager which you can also access by clicking on “Cookie settings” in the footer.</p>
+      <p>You can separately accept or reject individual or all cookies with the Consent Manager during your first visit to our website and at any time thereafter by placing a green check mark / cross next to the respective cookie, or respectively by removing it and saving the settings. These settings are saved in the local storage of your computer or mobile device. Therefore, settings must be made and saved anew in case the local storage of your device is deleted, or if you use a different device or browser. Please note that you may have to manually delete cookies that have already been set if you revoke your consent. Rejecting cookies might limit the functionality of our website.</p>
+      <p><strong>Other Cookie Setting Options:</strong></p>
+      <p>Alternatively, you can set your browser to inform you about the use of cookies on websites and let you accept them individually or refuse them for certain cases or in general. Each browser manages cookie settings differently. This is described in more detail in the help menu of each browser which also explains how you can change your cookie settings. You can find this menu for each browser at the following links:</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li>Microsoft Edge™ – <a href="https://support.microsoft.com/de-de/help/4027947/microsoft-edge-delete-cookies">support.microsoft.com</a></li>
+        <li>Safari™ – <a href="https://support.apple.com/de-de/guide/safari/sfri11471/12.0/mac/10.14">support.apple.com</a></li>
+        <li>Chrome™ – <a href="https://support.google.com/chrome/answer/95647?hl=de&amp;hlrm=en">support.google.com</a></li>
+        <li>Firefox™ – <a href="https://support.mozilla.org/de/products/firefox/protect-your-privacy/cookies">support.mozilla.org</a></li>
+        <li>Opera™ – <a href="https://help.opera.com/de/latest/web-preferences/#cookies">help.opera.com</a></li>
+      </ul>
+      <p>In addition to deselecting cookies in the Cookie Manager, you can revoke any consent which you have given us to the use of cookies in accordance with Art. 6 (1) (a) GDPR at any time by sending a message to the contact indicated in our privacy policy.</p>
+      <p>Please note that disabling cookies may limit your access to some features of our website.</p>
+
+      <h3 id="our-presence-on-social-media-platforms" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">8. Our presence on Social Media Platforms</h3>
+      <p>Our presence on social networks and platforms serves to improve active communication with our customers and other interested parties. There we provide information on our products and ongoing special promotions.</p>
+      <p>When visiting our social media channels, your data may be automatically collected and stored for market research and advertising purposes. By using pseudonyms, so-called usage profiles are created from this data. These can be used, for example, to place advertisements within and outside the platforms that presumably correspond to your interests. Generally, cookies on your end device are used for this purpose. Visitor behaviour and user interests are stored in these cookies. This serves the protection of our legitimate interest in the optimal presentation of our offers and the communication with customers and other interested parties which is overriding in the process of balancing of interests pursuant to Art. 6 (1) (f) GDPR. If you are asked for your consent (to agree) to data processing, for example via a checkbox, on the respective social media platform for consent, the legal basis for the data processing is Art. 6 (1) (a) GDPR.</p>
+      <p>In terms of certain data processing activities on our social media profiles on Facebook, we act as joint controllers alongside the platform operator in the sense of Art. 26 GDPR. The essential information on the agreement concluded between us and Facebook, and your associated rights can be found <a href="https://de-de.facebook.com/legal/terms/page_controller_addendum">here</a>.</p>
+      <p>In the case where certain social media platforms are headquartered in the U.S., an adequate level of data protection is ensured by an adequacy decision of the EU Commission, which can be accessed <a href="https://commission.europa.eu/system/files/2023-07/Adequacy%20decision%20EU-US%20Data%20Privacy%20Framework_en.pdf">here</a> for the USA.</p>
+      <p>Please refer to the privacy policies of the individual social media providers linked below for detailed information on the processing and use of data by these providers on their pages, as well as on contact options, your rights as a data subject, and privacy settings or options, in particular opt-out options. Should you still require assistance in this regard, feel free to contact us.</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li><a href="https://www.facebook.com/about/privacy/">Facebook</a></li>
+        <li><a href="https://policies.google.com/privacy?hl=en">Google/ YouTube</a></li>
+        <li><a href="https://twitter.com/en/privacy">Twitter</a></li>
+        <li><a href="https://help.instagram.com/519522125107875">Instagram</a></li>
+        <li><a href="https://about.pinterest.com/en/privacy-policy">Pinterest</a></li>
+        <li><a href="https://www.linkedin.com/legal/privacy-policy">LinkedIn</a></li>
+        <li><a href="https://privacy.xing.com/en">Xing</a></li>
+      </ul>
+      <p><strong>Objection (Opt-Out) Settings:</strong></p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+        <li><a href="https://www.facebook.com/settings?tab=ads">Facebook</a></li>
+        <li><a href="https://policies.google.com/privacy?hl=en-US#infochoices">Google/ YouTube</a></li>
+        <li><a href="https://twitter.com/personalization">Twitter</a></li>
+        <li><a href="https://help.instagram.com/519522125107875">Instagram</a></li>
+        <li><a href="https://help.pinterest.com/en-gb/topics/privacy-safety-and-legal">Pinterest</a></li>
+        <li><a href="https://www.linkedin.com/psettings/guest-controls/retargeting-opt-out">LinkedIn</a></li>
+        <li><a href="https://privacy.xing.com/en/privacy-policy/what-rights-can-you-assert/right-to-object">Xing</a></li>
+      </ul>
+
+      <h3 id="contact-possibilities-and-your-rights" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">9. Contact possibilities and your rights</h3>
+      <p>As a data subject, you have the following rights:</p>
+      <p>in accordance with art. 15 GDPR, you have the right to request information about your personal data processed by us to the extent described therein;</p>
+      <p>in accordance with art. 16 GDPR, you have the right to demand the immediate correction of incorrect or complete personal data stored by us;</p>
+      <p>in accordance with art. 17 GDPR, the right to request the deletion of your personal data stored with us, unless further processing</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li>to exercise freedom of expression and information;</li>
+        <li>for the fulfilment of a legal obligation;</li>
+        <li>for reasons of public interest; or</li>
+        <li>for asserting, exercising or defending legal claims</li>
+      </ul>
+      <p>is required;</p>
+      <p>in accordance with art. 18 GDPR, the right to request the restriction of the processing of your personal data, insofar as</p>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li>the correctness of the data is denied by you;</li>
+        <li>the processing is unlawful, but you refuse to delete it;</li>
+        <li>we no longer need the data, but you do need it to assert, exercise or defend legal claims, or</li>
+        <li>you have lodged an objection to the processing pursuant to art. 21 GDPR;</li>
+      </ul>
+      <p>In accordance with art. 20 GDPR, you have the right to receive your personal data that you have provided to us in a structured, current and machine-readable format or to request its transfer to another person responsible;</p>
+      <p>the right to complain to a supervisory authority pursuant to art. 77 GDPR. You can also contact the supervisory authority at your usual place of residence or workplace or at our company headquarters.</p>
+      <p>If you have any questions regarding the collection, processing or use of your personal data, information, correction, restriction of processing or deletion of data as well as revocation of any consent given or objection to a specific use of data, please contact our data protection team at <a href="mailto:privacy@trustedshops.com">privacy@trustedshops.com</a>.</p>
+      <p>You can contact our company data protection officer as follows:</p>
+      <p>Data Protection Officer<br>Subbelrather Str. 15c<br>50823 Cologne<br><a href="mailto:dpo@trustedshops.com">dpo@trustedshops.com</a></p>
+
+      <h3 id="right-of-objection" style="font-size:22px;font-weight:700;margin-top:16px;scroll-margin-top:136px">Right of objection</h3>
+      <p><strong>Insofar as we process personal data as described above in order to protect our legitimate interests that are overriding in the process of balancing of interests, you can object to this processing with effect for the future. If the data is processed for direct marketing purposes, you can exercise this right at any time as described above. If the processing takes place for other purposes, you are only entitled to a right of objection if there are reasons arising from your particular situation.</strong></p>
+      <p><strong>After exercising your right of objection, we will not process your personal data further for these purposes, unless we can prove compelling reasons worthy of protection for the processing, which outweigh your interests, rights and freedoms, or if the processing serves to assert, exercise or defend legal claims.</strong></p>
+      <p><strong>This does not apply if the processing is for direct marketing purposes. Then we will not process your personal data for this purpose.</strong></p>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" page-key="imprint" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: "imprint" };
+  _openConsent = (e) => {
+    const ui = window.UC_UI;
+    if (ui && ui.showSecondLayer) { if (e) e.preventDefault(); ui.showSecondLayer(); }
+  };
+  dpRef = React.createRef();
+
+  componentDidMount() {
+    this._sync = () => {
+      const el = this.dpRef.current;
+      if (!el) return;
+      const tab = el.getBoundingClientRect().top <= 160 ? "data" : "imprint";
+      if (tab !== this.state.tab) this.setState({ tab });
+    };
+    window.addEventListener("scroll", this._sync, { passive: true });
+    window.addEventListener("hashchange", this._sync);
+    setTimeout(this._sync, 0);
+  }
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._sync);
+    window.removeEventListener("hashchange", this._sync);
+  }
+
+  renderVals() {
+    const on = this.state.tab;
+    return {
+      dpRef: this.dpRef,
+      year: new Date().getFullYear(),
+      // Tab bar renders from the route table (routes.js) — see i18n.md.
+      legalTabs: (window.TrstdRoutes ? window.TrstdRoutes.legal : () => [])({
+        currentKey: "imprint",
+        active: on === "data" ? "data-protection" : "imprint"
+      }).map(t => ({
+        ...t,
+        color: t.active ? "var(--primary-main)" : "var(--text-secondary)",
+        border: t.active ? "var(--primary-main)" : "transparent",
+        onClick: t.cookie ? this._openConsent : undefined
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<style>
+  @media print { [data-sandbox-only] { display: none !important; } }
+</style>
+</helmet>
+
+<sc-if value="{{ visible }}" hint-placeholder-val="{{ true }}">
+  <div data-sandbox-only="" data-export-ignore="true" style="position:fixed;right:24px;top:66%;z-index:900;display:flex;align-items:center;gap:12px;height:44px;padding:0 8px 0 18px;border:1px solid var(--divider-default);border-radius:var(--radius-full);background:var(--surface-default);box-shadow:0 6px 20px rgba(1,33,105,0.14)">
+    <span style="font-family:'Wix Madefor Text',sans-serif;font-size:15px;color:var(--text-primary)">Admin</span>
+    <button onClick="{{ off }}" role="switch" aria-checked="true" aria-label="Admin mode" style="display:inline-flex;align-items:center;width:44px;height:26px;padding:3px;border:none;border-radius:var(--radius-full);background:var(--primary-main);cursor:pointer">
+      <span style="width:20px;height:20px;border-radius:50%;background:#FFFFFF;transform:translateX(18px);transition:transform 200ms cubic-bezier(0.2,0,0,1)"></span>
+    </button>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:320,&quot;height&quot;:120}}">
+/* Prototype-only furniture. Two independent safeguards:
+   1. It lives in its own file. Deleting the single <dc-import> line — or this
+      file — removes it from a page entirely, markup and logic together.
+   2. Even while the import is in place it renders nothing outside the
+      prototype: file://, localhost and sandbox hosts only. On a QA or
+      production domain the element never enters the DOM.
+   Neither is a substitute for stripping it at build time before handover. */
+class Component extends DCLogic {
+  state = { on: true };
+
+  isSandbox() {
+    if (location.protocol === "file:") return true;
+    const h = location.hostname;
+    return h === "localhost" || h === "127.0.0.1" || h === "" ||
+      /\.local$/.test(h) || /(^|\.)(sandbox|preview|claude|anthropic)/.test(h);
+  }
+
+  renderVals() {
+    return {
+      visible: this.state.on && this.isSandbox(),
+      off: () => this.setState({ on: false })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

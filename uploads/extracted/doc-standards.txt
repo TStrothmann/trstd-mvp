@@ -1,0 +1,294 @@
+Standards for #trstd
+Standards should be the adoption engine for #trstd. #trstd should not invent another proprietary AI-agent identity mechanism. It should accept the dominant authentication and interaction standards, use them to bind behavioural trails to a persistent agent, and add what those standards do not provide: behavioural reputation, trust levels, ecosystem protection and remediation.
+The key distinction is:
+Standards establish who acted and what happened. #trstd establishes whether that actor has behaved trustworthily over time.
+1. The standards-based #trstd architecture
+Layer
+Relevant standards
+Role
+Request authentication
+Web Bot Auth, HTTP Message Signatures
+Prove which agent/operator sent an HTTP request
+Agent identity
+HTTPS identifiers, DID
+Provide persistent identity and key discovery
+Credentials
+W3C Verifiable Credentials
+Carry verified claims about the agent and operator
+Authorisation
+OAuth/OIDC and TSAI
+Prove what the agent is permitted to do
+Agent communication
+A2A
+Capture agent-to-agent tasks and outcomes
+Tool interaction
+MCP
+Capture agent access to tools and data
+Behavioural evidence
+New #trstd Trust Evidence standard
+Record signed actions, outcomes and incidents
+Reputation
+#trstd Trust Level
+Convert accumulated evidence into portable trust
+
+2. Web Bot Auth: the most direct source of behavioural trails
+Web Bot Auth uses HTTP Message Signatures to let automated clients cryptographically sign requests. Its current architecture is an IETF work in progress led by authors from Cloudflare and Google. It builds on the established HTTP Message Signatures standard, RFC 9421. The draft explicitly aims to replace unreliable identification through User-Agent strings and IP address lists with signed requests. IETF Web Bot Auth architecture, RFC 9421
+A Web Bot Auth request can provide #trstd with:
+Signature-Agent: location of the agent/operator’s key directory
+keyid: signing-key fingerprint
+created and expires: validity window
+nonce: replay-protection value
+Signed HTTP authority or target URI
+Signed headers and request components
+Signature-validity result
+Whether the agent responded correctly to a signature challenge
+Whether it reused a nonce
+Whether it continued using an expired or revoked key
+Whether it changed identity after being rejected
+This solves a fundamental problem: today, website logs cannot reliably distinguish a genuine agent from an impersonator. Once requests are signed, behavioural events can be attributed to a cryptographic identity.
+What Web Bot Auth does not prove
+Web Bot Auth proves control of a signing key. By itself, it does not prove:
+The legal identity of the operator
+Which specific agent product or version acted
+That the user authorised the action
+That the action respected the mandate
+That previous actions had good outcomes
+That the agent is trustworthy
+Therefore, #trstd should bind the Web Bot Auth key to a verified agent/operator record and its behavioural history.
+3. DID: portable agent identity
+A W3C Decentralized Identifier can provide an agent with a persistent identifier independent of a specific service provider. A DID document can identify controllers, verification methods and service endpoints. W3C DID Core
+For example:
+did:web:operator.example:agents:shopping-agent-42
+The DID could resolve to:
+{
+  "id": "did:web:operator.example:agents:shopping-agent-42",
+  "controller": "did:web:operator.example",
+  "verificationMethod": [{
+    "id": "did:web:operator.example:agents:shopping-agent-42#web-bot-key",
+    "type": "JsonWebKey2020",
+    "controller": "did:web:operator.example",
+    "publicKeyJwk": {}
+  }],
+  "service": [{
+    "id": "#trstd-profile",
+    "type": "TrustProfile",
+    "serviceEndpoint": "https://trstd.com/agents/agent-42"
+  }]
+}
+This creates a chain:
+Signed request
+→ Web Bot Auth key
+→ Agent DID
+→ Operator identity
+→ #trstd behavioural history
+Recommendation for #trstd
+DID should be supported, but not mandatory.
+The canonical #trstd agent identifier should accept:
+A Web Bot Auth Signature-Agent identity
+An HTTPS URL
+A DID
+An A2A Agent Card identifier
+An operator-issued workload identity
+#trstd should maintain verified mappings between these identifiers. Requiring every operator to implement DID from day one would increase friction without necessarily improving trust.
+DID is an identifier and key-resolution framework—not proof that the identified agent is trustworthy. It also does not inherently require a blockchain.
+4. Verifiable Credentials: portable assertions
+W3C Verifiable Credentials 2.0 provides a standard way to issue cryptographically verifiable claims with issuer, subject, validity, status and evidence. It also supports more specific credential types and credential-status mechanisms. W3C Verifiable Credentials 2.0
+#trstd could define interoperable credential profiles:
+AgentOperatorCredential
+Operator legal identity
+Verified domain
+KYB level
+Jurisdiction
+Accountable contact
+Credential validity and status
+AgentIdentityCredential
+Agent identifier
+Operator identifier
+Agent type
+Agent version
+Web Bot Auth keys
+A2A Agent Card
+Supported capabilities
+AgentAssuranceCredential
+Security assessment
+Privacy assessment
+Governance controls
+TSAI credential tier
+Independent certification
+AgentTrustCredential
+Current #trstd trust level
+Evidence-confidence band
+Assessment period
+Permitted risk tier
+Current state: active, restricted, suspended
+Credential expiry
+Status and revocation reference
+The portable credential should contain the trust result, but not the underlying behavioural dataset.
+5. A2A: agent-to-agent behaviour
+A2A has reached version 1.0 and defines Agent Cards, skills, capabilities, tasks, messages, task states, artefacts, security schemes and signed Agent Cards. Its specification supports OAuth, OpenID Connect and mutual TLS. A2A Protocol specification
+#trstd can use A2A trails such as:
+Agent Card ID and signature
+Declared provider and capabilities
+Skill requested
+Task ID and context ID
+Task accepted or rejected
+Task state transitions
+Artefact delivered
+Cancellation
+Authentication method
+Error and retry behaviour
+Delegation to another agent
+Final task outcome
+Time to completion
+Policy or capability mismatch
+An A2A extension could carry:
+{
+  "uri": "https://trstd.com/extensions/trust/v1",
+  "required": false,
+  "params": {
+    "agent_id": "did:web:operator.example:agents:42",
+    "trust_credential": "https://trstd.com/credentials/abc",
+    "evidence_receipts": true
+  }
+}
+This would allow any A2A participant to request or present #trstd trust without changing the core A2A protocol.
+6. MCP and OAuth: tool-use behaviour
+MCP describes how agents interact with tools and data. Its authorisation specification uses established OAuth mechanisms rather than introducing a new authentication system. MCP authorisation specification
+MCP and OAuth trails can provide:
+Agent/client identifier
+MCP server and tool identifier
+Resource requested
+Scopes granted
+Scopes refused
+Tool called
+Sensitive-data category accessed
+Authorisation challenge
+Token validity
+Request within or outside granted scope
+Repeated attempts after rejection
+Privilege-escalation attempts
+Tool execution result
+Error, cancellation or reversal
+However, OAuth typically authenticates a client and authorises access; it does not necessarily identify the individual AI-agent instance. #trstd should therefore bind OAuth client credentials and tokens to the authenticated agent identity wherever technically possible.
+7. The missing standard: a Trust Evidence Receipt
+Authentication standards make behavioural attribution possible, but no widely adopted standard yet turns agent interactions into portable trust evidence.
+This is where #trstd should lead.
+A service provider should be able to issue a minimal, signed Trust Evidence Receipt after an interaction:
+{
+  "type": "AgentTrustEvidenceReceipt",
+  "version": "1.0",
+
+  "event_id": "evt_9183",
+  "interaction_id": "int_4217",
+  "timestamp": "2026-07-13T10:30:00Z",
+
+  "agent_id": "did:web:operator.example:agents:42",
+  "authentication_method": "web-bot-auth",
+  "key_id": "key_thumbprint",
+  "signature_verified": true,
+
+  "counterparty_id": "did:web:merchant.example",
+  "action": "purchase",
+  "risk_class": "financial",
+  "value_band": "EUR_50_100",
+
+  "policy_result": "allowed",
+  "confirmation_evidence": "valid",
+  "request_result": "successful",
+  "outcome": "completed",
+
+  "retries_after_rejection": 0,
+  "complaint": false,
+  "dispute": false,
+  "incident_severity": "none",
+
+  "issuer": "https://merchant.example",
+  "proof": {}
+}
+The receipt could be:
+Signed as an HTTP response using RFC 9421
+Expressed as a W3C Verifiable Credential
+Returned as an A2A task artefact
+Generated by an MCP server after a tool call
+Submitted directly to #trstd by a participating service provider
+This creates dual-sided evidence:
+The agent signs the request.
+The service provider signs the observed action and outcome.
+#trstd verifies both and links them through interaction_id.
+Neither party can unilaterally rewrite the interaction history.
+8. Standardised behavioural vocabulary
+The highest-value #trstd standard may not be another authentication protocol, but a common vocabulary for agent behaviour.
+Action classes
+discover
+search
+read
+compare
+recommend
+negotiate
+reserve
+purchase
+pay
+cancel
+return
+refund
+review
+delegate
+Policy results
+allowed
+allowed_with_confirmation
+restricted
+challenged
+blocked
+Outcomes
+completed
+partially_completed
+failed
+rejected
+cancelled
+reversed
+disputed
+unknown
+Negative behaviours
+invalid_identity
+replay_attempt
+scope_violation
+control_circumvention
+excessive_data_access
+duplicate_action
+undisclosed_delegation
+policy_violation
+manipulation
+fraud
+security_incident
+Remediation events
+error_detected
+action_stopped
+cancellation_requested
+refund_initiated
+harm_compensated
+incident_resolved
+credential_rotated
+If merchants, agent operators, platforms and protection providers use the same vocabulary, #trstd can aggregate comparable behavioural evidence across the ecosystem.
+9. How standards fuel the #trstd flywheel
+
+The benefits are:
+Agent operators integrate once instead of separately with every merchant.
+Service providers can recognise agents without proprietary allowlists.
+Existing infrastructure—CDNs, API gateways and identity providers—can generate evidence.
+Trust credentials become portable across providers.
+#trstd gains behavioural data without controlling the transaction.
+Good agents receive faster access, higher limits and fewer challenges.
+Unknown or risky agents face confirmation, restrictions or protection requirements.
+10. Strategic position for #trstd
+#trstd should adopt a standards-first, protocol-neutral position:
+Authenticate with any recognised standard. Build trust through #trstd.
+Concretely:
+Adopt Web Bot Auth early, while treating it as an evolving IETF draft rather than a final standard.
+Use RFC 9421 directly as the stable cryptographic foundation.
+Support DID, especially did:web, but do not require it.
+Issue trust and operator attestations as W3C Verifiable Credentials.
+Publish lightweight A2A and MCP extensions.
+Open-source the Trust Evidence Receipt schema and behavioural vocabulary.
+Keep the trust calculation, fraud detection, protection and resolution services as #trstd’s differentiating capabilities.
+Participate in IETF, W3C, Linux Foundation/A2A and relevant MCP working groups so #trstd influences the standards instead of merely reacting to them.
+The important strategic boundary is that authentication will likely become commoditised. #trstd should welcome that development. The defensible value lies one level above it: the largest cross-provider behavioural trust dataset, a recognised agent reputation, and protection when trust fails.

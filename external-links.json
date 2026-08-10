@@ -1,0 +1,657 @@
+{
+  "$notes": "Outbound links found in the .dc.html sources: every <a href> pointing at a host other than the site itself. Generated, not hand-kept — regenerate after link changes.",
+  "generated": "2026-08-07",
+  "total": 82,
+  "domains": [
+    {
+      "host": "about.pinterest.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://about.pinterest.com/en/privacy-policy",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Pinterest"
+        },
+        {
+          "url": "https://about.pinterest.com/en/privacy-policy",
+          "page": "Imprint.dc.html",
+          "label": "Pinterest"
+        }
+      ]
+    },
+    {
+      "host": "apps.apple.com",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://apps.apple.com/de/app/trstd-by-trusted-shops/id6480125768",
+          "page": "JoinPeople.dc.html",
+          "label": "(image link)"
+        }
+      ]
+    },
+    {
+      "host": "business.trustedshops.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://business.trustedshops.com/products/trstd-insights",
+          "page": "Brands.dc.html",
+          "label": "Explore #trstd Insights"
+        },
+        {
+          "url": "https://business.trustedshops.com/",
+          "page": "Brands.dc.html",
+          "label": "Explore Trusted Shops"
+        }
+      ]
+    },
+    {
+      "host": "business.www.trstd.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://business.www.trstd.com/en-gb/imprint",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here."
+        },
+        {
+          "url": "https://business.www.trstd.com/en-gb/imprint",
+          "page": "Imprint.dc.html",
+          "label": "here."
+        }
+      ]
+    },
+    {
+      "host": "cc.consumerconnect.be",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://cc.consumerconnect.be/csp?id=report_form&lang=fr",
+          "page": "Accessibility.dc.html",
+          "label": "ConsumerConnect"
+        }
+      ]
+    },
+    {
+      "host": "commission.europa.eu",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://commission.europa.eu/system/files/2023-07/Adequacy%20decision%20EU-US%20Data%20Privacy%20Framework_en.pdf",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here"
+        },
+        {
+          "url": "https://commission.europa.eu/system/files/2023-07/Adequacy%20decision%20EU-US%20Data%20Privacy%20Framework_en.pdf",
+          "page": "Imprint.dc.html",
+          "label": "here"
+        }
+      ]
+    },
+    {
+      "host": "de-de.facebook.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://de-de.facebook.com/legal/terms/page_controller_addendum",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here"
+        },
+        {
+          "url": "https://de-de.facebook.com/legal/terms/page_controller_addendum",
+          "page": "Imprint.dc.html",
+          "label": "here"
+        }
+      ]
+    },
+    {
+      "host": "eur-lex.europa.eu",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32010D0087",
+          "page": "Imprint-standalone.dc.html",
+          "label": "standard data protection clauses"
+        },
+        {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32010D0087",
+          "page": "Imprint.dc.html",
+          "label": "standard data protection clauses"
+        }
+      ]
+    },
+    {
+      "host": "gocardless.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://gocardless.com/privacy/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here"
+        },
+        {
+          "url": "https://gocardless.com/privacy/",
+          "page": "Imprint.dc.html",
+          "label": "here"
+        }
+      ]
+    },
+    {
+      "host": "help.instagram.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://help.instagram.com/519522125107875",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Instagram"
+        },
+        {
+          "url": "https://help.instagram.com/519522125107875",
+          "page": "Imprint.dc.html",
+          "label": "Instagram"
+        }
+      ]
+    },
+    {
+      "host": "help.opera.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://help.opera.com/de/latest/web-preferences/#cookies",
+          "page": "Imprint-standalone.dc.html",
+          "label": "help.opera.com"
+        },
+        {
+          "url": "https://help.opera.com/de/latest/web-preferences/#cookies",
+          "page": "Imprint.dc.html",
+          "label": "help.opera.com"
+        }
+      ]
+    },
+    {
+      "host": "help.pinterest.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://help.pinterest.com/en-gb/topics/privacy-safety-and-legal",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Pinterest"
+        },
+        {
+          "url": "https://help.pinterest.com/en-gb/topics/privacy-safety-and-legal",
+          "page": "Imprint.dc.html",
+          "label": "Pinterest"
+        }
+      ]
+    },
+    {
+      "host": "ihk-koeln.de",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://ihk-koeln.de/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "https://ihk-koeln.de/"
+        },
+        {
+          "url": "https://ihk-koeln.de/",
+          "page": "Imprint.dc.html",
+          "label": "https://ihk-koeln.de/"
+        }
+      ]
+    },
+    {
+      "host": "my.trstd.com",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://my.trstd.com/",
+          "page": "JoinPeople.dc.html",
+          "label": "Join #trstd in your browser instead."
+        }
+      ]
+    },
+    {
+      "host": "play.google.com",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.trstd.consumer_account&hl=de",
+          "page": "JoinPeople.dc.html",
+          "label": "(image link)"
+        }
+      ]
+    },
+    {
+      "host": "policies.google.com",
+      "count": 4,
+      "links": [
+        {
+          "url": "https://policies.google.com/privacy?hl=en",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Google/ YouTube"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=en-US#infochoices",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Google/ YouTube"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=en",
+          "page": "Imprint.dc.html",
+          "label": "Google/ YouTube"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=en-US#infochoices",
+          "page": "Imprint.dc.html",
+          "label": "Google/ YouTube"
+        }
+      ]
+    },
+    {
+      "host": "privacy.xing.com",
+      "count": 4,
+      "links": [
+        {
+          "url": "https://privacy.xing.com/en",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Xing"
+        },
+        {
+          "url": "https://privacy.xing.com/en/privacy-policy/what-rights-can-you-assert/right-to-object",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Xing"
+        },
+        {
+          "url": "https://privacy.xing.com/en",
+          "page": "Imprint.dc.html",
+          "label": "Xing"
+        },
+        {
+          "url": "https://privacy.xing.com/en/privacy-policy/what-rights-can-you-assert/right-to-object",
+          "page": "Imprint.dc.html",
+          "label": "Xing"
+        }
+      ]
+    },
+    {
+      "host": "signal.conso.gouv.fr",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://signal.conso.gouv.fr/",
+          "page": "Accessibility.dc.html",
+          "label": "https://signal.conso.gouv.fr/"
+        }
+      ]
+    },
+    {
+      "host": "stripe.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://stripe.com/de/privacy",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here"
+        },
+        {
+          "url": "https://stripe.com/de/privacy",
+          "page": "Imprint.dc.html",
+          "label": "here"
+        }
+      ]
+    },
+    {
+      "host": "support.apple.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://support.apple.com/de-de/guide/safari/sfri11471/12.0/mac/10.14",
+          "page": "Imprint-standalone.dc.html",
+          "label": "support.apple.com"
+        },
+        {
+          "url": "https://support.apple.com/de-de/guide/safari/sfri11471/12.0/mac/10.14",
+          "page": "Imprint.dc.html",
+          "label": "support.apple.com"
+        }
+      ]
+    },
+    {
+      "host": "support.google.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://support.google.com/chrome/answer/95647?hl=de&hlrm=en",
+          "page": "Imprint-standalone.dc.html",
+          "label": "support.google.com"
+        },
+        {
+          "url": "https://support.google.com/chrome/answer/95647?hl=de&hlrm=en",
+          "page": "Imprint.dc.html",
+          "label": "support.google.com"
+        }
+      ]
+    },
+    {
+      "host": "support.microsoft.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://support.microsoft.com/de-de/help/4027947/microsoft-edge-delete-cookies",
+          "page": "Imprint-standalone.dc.html",
+          "label": "support.microsoft.com"
+        },
+        {
+          "url": "https://support.microsoft.com/de-de/help/4027947/microsoft-edge-delete-cookies",
+          "page": "Imprint.dc.html",
+          "label": "support.microsoft.com"
+        }
+      ]
+    },
+    {
+      "host": "support.mozilla.org",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://support.mozilla.org/de/products/firefox/protect-your-privacy/cookies",
+          "page": "Imprint-standalone.dc.html",
+          "label": "support.mozilla.org"
+        },
+        {
+          "url": "https://support.mozilla.org/de/products/firefox/protect-your-privacy/cookies",
+          "page": "Imprint.dc.html",
+          "label": "support.mozilla.org"
+        }
+      ]
+    },
+    {
+      "host": "twitter.com",
+      "count": 4,
+      "links": [
+        {
+          "url": "https://twitter.com/en/privacy",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Twitter"
+        },
+        {
+          "url": "https://twitter.com/personalization",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Twitter"
+        },
+        {
+          "url": "https://twitter.com/en/privacy",
+          "page": "Imprint.dc.html",
+          "label": "Twitter"
+        },
+        {
+          "url": "https://twitter.com/personalization",
+          "page": "Imprint.dc.html",
+          "label": "Twitter"
+        }
+      ]
+    },
+    {
+      "host": "uke.gov.pl",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://uke.gov.pl/kontakt/",
+          "page": "Accessibility.dc.html",
+          "label": "https://uke.gov.pl/kontakt/"
+        }
+      ]
+    },
+    {
+      "host": "www.acm.nl",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.acm.nl/en",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.acm.nl/en"
+        }
+      ]
+    },
+    {
+      "host": "www.agid.gov.it",
+      "count": 1,
+      "links": [
+        {
+          "url": "http://www.agid.gov.it",
+          "page": "Accessibility.dc.html",
+          "label": "www.agid.gov.it"
+        }
+      ]
+    },
+    {
+      "host": "www.dsca.gob.es",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.dsca.gob.es/es/derechos-sociales/discapacidad/unidad-tecnica-apoyo-coordinacion-autoridades-vigilancia-materia",
+          "page": "Accessibility.dc.html",
+          "label": "Unidad técnica de apoyo y coordinación de las autoridades de vigilancia en mater"
+        }
+      ]
+    },
+    {
+      "host": "www.economie.gouv.fr",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.economie.gouv.fr/dgccrf",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.economie.gouv.fr/dgccrf"
+        }
+      ]
+    },
+    {
+      "host": "www.facebook.com",
+      "count": 4,
+      "links": [
+        {
+          "url": "https://www.facebook.com/about/privacy/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Facebook"
+        },
+        {
+          "url": "https://www.facebook.com/settings?tab=ads",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Facebook"
+        },
+        {
+          "url": "https://www.facebook.com/about/privacy/",
+          "page": "Imprint.dc.html",
+          "label": "Facebook"
+        },
+        {
+          "url": "https://www.facebook.com/settings?tab=ads",
+          "page": "Imprint.dc.html",
+          "label": "Facebook"
+        }
+      ]
+    },
+    {
+      "host": "www.gesetze-im-internet.de",
+      "count": 2,
+      "links": [
+        {
+          "url": "http://www.gesetze-im-internet.de/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "www.gesetze-im-internet.de"
+        },
+        {
+          "url": "http://www.gesetze-im-internet.de/",
+          "page": "Imprint.dc.html",
+          "label": "www.gesetze-im-internet.de"
+        }
+      ]
+    },
+    {
+      "host": "www.gov.pl",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.gov.pl/web/cyfryzacja",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.gov.pl/web/cyfryzacja"
+        }
+      ]
+    },
+    {
+      "host": "www.linkedin.com",
+      "count": 4,
+      "links": [
+        {
+          "url": "https://www.linkedin.com/legal/privacy-policy",
+          "page": "Imprint-standalone.dc.html",
+          "label": "LinkedIn"
+        },
+        {
+          "url": "https://www.linkedin.com/psettings/guest-controls/retargeting-opt-out",
+          "page": "Imprint-standalone.dc.html",
+          "label": "LinkedIn"
+        },
+        {
+          "url": "https://www.linkedin.com/legal/privacy-policy",
+          "page": "Imprint.dc.html",
+          "label": "LinkedIn"
+        },
+        {
+          "url": "https://www.linkedin.com/psettings/guest-controls/retargeting-opt-out",
+          "page": "Imprint.dc.html",
+          "label": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "host": "www.paypal.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://www.paypal.com/de/webapps/mpp/ua/privacy-full?locale.x=en_DE",
+          "page": "Imprint-standalone.dc.html",
+          "label": "here"
+        },
+        {
+          "url": "https://www.paypal.com/de/webapps/mpp/ua/privacy-full?locale.x=en_DE",
+          "page": "Imprint.dc.html",
+          "label": "here"
+        }
+      ]
+    },
+    {
+      "host": "www.pfron.org.pl",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.pfron.org.pl/kontakt/",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.pfron.org.pl/kontakt/"
+        }
+      ]
+    },
+    {
+      "host": "www.sozialministeriumservice.at",
+      "count": 1,
+      "links": [
+        {
+          "url": "https://www.sozialministeriumservice.at/",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.sozialministeriumservice.at/"
+        }
+      ]
+    },
+    {
+      "host": "www.trstd.com",
+      "count": 7,
+      "links": [
+        {
+          "url": "https://www.trstd.com",
+          "page": "Accessibility.dc.html",
+          "label": "https://www.trstd.com"
+        },
+        {
+          "url": "https://www.trstd.com",
+          "page": "Imprint-standalone.dc.html",
+          "label": "https://www.trstd.com"
+        },
+        {
+          "url": "https://www.trstd.com/hubfs/legal-documents/transparency-report/2024/Transparenzbericht%202024.ods",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Transparency Report 2024"
+        },
+        {
+          "url": "https://www.trstd.com/hubfs/legal-documents/transparency-report/2025/Transparenzbericht%202025.ods",
+          "page": "Imprint-standalone.dc.html",
+          "label": "Transparency Report 2025"
+        },
+        {
+          "url": "https://www.trstd.com",
+          "page": "Imprint.dc.html",
+          "label": "https://www.trstd.com"
+        },
+        {
+          "url": "https://www.trstd.com/hubfs/legal-documents/transparency-report/2024/Transparenzbericht%202024.ods",
+          "page": "Imprint.dc.html",
+          "label": "Transparency Report 2024"
+        },
+        {
+          "url": "https://www.trstd.com/hubfs/legal-documents/transparency-report/2025/Transparenzbericht%202025.ods",
+          "page": "Imprint.dc.html",
+          "label": "Transparency Report 2025"
+        }
+      ]
+    },
+    {
+      "host": "www.trustedshops.com",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://www.trustedshops.com/tsdocument/BUYER_AUTO_PROTECTION_TERMS_en.pdf",
+          "page": "Imprint-standalone.dc.html",
+          "label": "appendix to the terms of use."
+        },
+        {
+          "url": "https://www.trustedshops.com/tsdocument/BUYER_AUTO_PROTECTION_TERMS_en.pdf",
+          "page": "Imprint.dc.html",
+          "label": "appendix to the terms of use."
+        }
+      ]
+    },
+    {
+      "host": "www.vermittlerregister.info",
+      "count": 2,
+      "links": [
+        {
+          "url": "http://www.vermittlerregister.info/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "www.vermittlerregister.info"
+        },
+        {
+          "url": "http://www.vermittlerregister.info/",
+          "page": "Imprint.dc.html",
+          "label": "www.vermittlerregister.info"
+        }
+      ]
+    },
+    {
+      "host": "www.versicherungsombudsmann.de",
+      "count": 2,
+      "links": [
+        {
+          "url": "https://www.versicherungsombudsmann.de/",
+          "page": "Imprint-standalone.dc.html",
+          "label": "https://www.versicherungsombudsmann.de/"
+        },
+        {
+          "url": "https://www.versicherungsombudsmann.de/",
+          "page": "Imprint.dc.html",
+          "label": "https://www.versicherungsombudsmann.de/"
+        }
+      ]
+    }
+  ]
+}

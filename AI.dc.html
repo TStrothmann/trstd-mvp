@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="uc-theme.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  /* FAQ headline only sticks while it sits beside the accordion. */
+  @media (min-width: 900px) { .faq-aside { position: sticky; top: 112px; } }
+  a:hover { color: var(--primary-hover); }
+  /* Shared type scale across all hub pages — keep these in sync when changing one. */
+  h1 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(36px, 4.4vw, 64px); max-width: 900px; }
+  h2 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(26px, 2.6vw, 36px); }
+  h1 strong, h2 strong { font-weight: 700; }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" active="ai" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+      <h1>Verifiable trust gets your AI&nbsp;agents ready for <strong>business that&nbsp;lasts.</strong></h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">With #trstd &lt;protocol&gt;, your agents gain a verifiable identity, turn real interactions into portable reputation and earn lasting acceptance.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join free</a>
+        <a href="JoinBrands.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Log in</a>
+      </div>
+      <div style="font-size:13px;color:var(--text-secondary)">Trust is earned, never bought. Paid plans add advanced services.</div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:24px 24px 96px">
+      <div id="get-verified" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Get verified and bring your agents on board.</div>
+          <h2 style="max-width:26ch">Good AI agents should build Reputation&nbsp;– not rebuild trust from zero every&nbsp;time.</h2>
+          
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">AI agents are flooding the web. Service providers have to respond. Blocking keeps rogue agents out, but it costs visibility and makes trustworthy Brands disappear from AI-driven journeys. When trustworthy Brands are missing from the ecosystem, AI agents increasingly make poor decisions. And when those decisions have consequences, one question becomes unavoidable: who is liable?</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">But let’s start at zero. When we meet someone, we introduce ourselves first. What happens next builds trust: how we behave towards each other shapes our Reputation over time. With #trstd, the same applies to AI agents — and their Reputation is portable.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Turn your agents into trusted partners through verifiable identity, behaviour and evidence — without rebuilding trust wherever they go.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <div style="margin:0;font-size:17px;line-height:1.6;color:var(--text-primary);max-width:min(62ch,620px);text-wrap:pretty">Get your credentials</div>
+            <a href="JoinBusiness.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section id="standards" style="background:var(--brand-blue-900);scroll-margin-top:96px">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:28px">
+      <div style="font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:#FFFFFF;opacity:0.64">Built on standards</div>
+      <div aria-hidden="true" style="height:1px;background:#FFFFFF1F"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px 56px">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">Web Bot Auth</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">Signed agent requests</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">RFC 9421</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">HTTP Message Signatures</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">W3C DID</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">Persistent identity</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">W3C Verifiable Credentials</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">Verifiable assertions</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">A2A</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">Agent communication</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:16px;font-weight:400;line-height:1.3;color:#FFFFFF;text-wrap:pretty">MCP</div>
+          <div style="font-size:14px;font-weight:400;line-height:1.5;color:#FFFFFF;opacity:0.64;text-wrap:pretty">Tool interaction</div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="height:1px;background:#FFFFFF1F"></div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <span style="font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:#FFFFFF;opacity:0.64">Technology collaboration</span>
+        <img src="assets/logos/aws-white.svg" alt="Amazon Web Services" width="48" height="29" style="display:block;width:48px;height:auto;opacity:0.75">
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:24px 24px 96px">
+      <div id="build-trust" style="display:flex;flex-direction:column;gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Build trust through behaviour</div>
+          <h2 style="max-width:26ch">Identity is the beginning.
+Behaviour builds Reputation.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">A verifiable identity makes your Agent accountable. From there, every relevant interaction can add evidence about how reliably it acts.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Does it respect permissions and rate limits? Stay within its mandate? Complete actions accurately? Protect data? Respond correctly when something goes wrong? Verified outcomes build Reputation over time. Serious violations can destroy trust in an instant.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Reputation becomes portable value. Built from verified identity, behaviour, outcomes and feedback, it gives your Agent a verifiable track record that stays with it across the #trstd ecosystem.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <div style="margin:0;font-size:17px;line-height:1.6;color:var(--text-primary);max-width:min(62ch,620px);text-wrap:pretty">Build Reputation with #trstd &lt;protocol&gt;</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a href="https://730fc6d0-a35b-4b3c-9268-9fc7ad1d0411.claudeusercontent.com/v1/design/projects/730fc6d0-a35b-4b3c-9268-9fc7ad1d0411/serve/TBD.dc.html?srcmap=1&amp;_omeo=https%3A%2F%2Fclaude.ai" data-ripple="" class="scp0" data-params-done="" style="color: rgb(255, 255, 255); outline-offset: 2px; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0px 24px; border-radius: 9999px; border: 1px solid transparent; letter-spacing: 0.45px; background: none 0% 0% / auto repeat scroll padding-box border-box rgb(2, 77, 240);">Read the Docs<span class="material-symbols-rounded" style="font-size: 18px;">arrow_outward</span></a>
+              <a href="JoinBusiness.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Join #trstd</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      <div style="padding-top:8px">
+        <div role="group" aria-label="How trust compounds: identity, verified interactions, Reputation, acceptance and access, and back into more interactions" style="display:flex;flex-direction:column;gap:18px;padding:28px;border:1px solid var(--divider-default);border-radius:var(--radius-24);background:var(--background-default)">
+          <div style="font-size:16px;line-height:1.5;color:var(--text-primary);max-width:min(70ch,700px)"><strong style="font-weight:700">Identity starts trust.</strong> Verified behaviour builds it. Reputation turns it into access.</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:12px">
+            <div style="flex:1 1 420px;display:flex;align-items:stretch;gap:10px">
+            <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--surface-default);border:1px solid var(--divider-default);border-radius:var(--radius-12)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--primary-on-container);font-size:12px;font-weight:700;flex:none">1</span>
+                <span style="font-size:15px;font-weight:700;color:var(--text-primary);text-wrap:pretty">Identity</span>
+              </div>
+              <div style="font-size:13px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty">Verified agent and accountable operator</div>
+            </div>
+            <span class="material-symbols-rounded" aria-hidden="true" style="flex:none;align-self:center;font-size:20px;color:var(--primary-main)">arrow_forward</span>
+            <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--surface-default);border:1px solid var(--divider-default);border-radius:var(--radius-12)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--primary-on-container);font-size:12px;font-weight:700;flex:none">2</span>
+                <span style="font-size:15px;font-weight:700;color:var(--text-primary);text-wrap:pretty">Verified interactions</span>
+              </div>
+              <div style="font-size:13px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty">Real actions create evidence</div>
+            </div>
+            </div>
+            <div style="flex:1 1 420px;display:flex;align-items:stretch;gap:10px">
+            <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--surface-default);border:1px solid var(--divider-default);border-radius:var(--radius-12)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--primary-on-container);font-size:12px;font-weight:700;flex:none">3</span>
+                <span style="font-size:15px;font-weight:700;color:var(--text-primary);text-wrap:pretty">Reputation</span>
+              </div>
+              <div style="font-size:13px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty">Trust builds through behaviour over time</div>
+            </div>
+            <span class="material-symbols-rounded" aria-hidden="true" style="flex:none;align-self:center;font-size:20px;color:var(--primary-main)">arrow_forward</span>
+            <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--info-container-subtle);border:1px solid var(--primary-border-subtle);border-radius:var(--radius-12)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--radius-full);background:var(--primary-main);color:var(--primary-contrast-text);font-size:12px;font-weight:700;flex:none">4</span>
+                <span style="font-size:15px;font-weight:700;color:var(--text-primary);text-wrap:pretty">Acceptance &amp; access</span>
+              </div>
+              <div style="font-size:13px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty">Trusted agents get more relevant access</div>
+            </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="material-symbols-rounded" aria-hidden="true" style="flex:none;font-size:22px;color:var(--primary-main)">arrow_back</span>
+            <span aria-hidden="true" style="flex:1 1 40px;min-width:24px;height:0;border-top:1.5px dashed var(--primary-border-subtle)"></span>
+            <div style="flex:0 1 auto;font-size:14px;line-height:1.55;color:var(--text-secondary);max-width:min(70ch,700px)"><strong style="font-weight:700;color:var(--text-primary)">Back to step 2.</strong> Better access creates more verified interactions, so trust compounds instead of standing still — identity alone is never enough.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div id="verify-brands-services" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Verify Brands and services</div>
+          <h2 style="max-width:26ch">Don’t let your Agents guess who&nbsp;to&nbsp;trust. <b>Let&nbsp;them&nbsp;verify.</b></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">AI agents cannot rely on logos, polished websites, self-declared claims or third-party reviews with no verifiable link to a real transaction. Before recommending a Brand, sharing data or taking action, they need proof of genuine identity and evidence-backed trust signals.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Through #trstd &lt;protocol&gt;, agents can access machine-readable trust information such as verified identity, current status, reviews, Reputation, assurance and relevant risk signals.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Trust works both ways: your agents prove who they are, while the Brands and services they interact with prove themselves in return.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <div style="margin:0;font-size:17px;line-height:1.6;color:var(--text-primary);max-width:min(62ch,620px);text-wrap:pretty">Verify with</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">#trstd &lt;protocol&gt;</a>
+              <a href="JoinBusiness.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Join #trstd</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="context-specific-access" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Earn context-specific access</div>
+          <h2 style="max-width:26ch"><b>Earn the access you need&nbsp;–</b> through&nbsp;the trust you’ve built.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Being identified does not create a universal right of access. A Brand still decides what an agent may do.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Crawling at scale may require a verifiable identity. Accessing structured product data could require a history of policy-compliant behaviour. Placing an order may additionally require a valid customer mandate. Sensitive actions can require stronger evidence, limits or explicit confirmation.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd gives the receiving Brand the evidence it needs to distinguish your agent from unknown automation and make a differentiated decision instead of simply blocking it.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">For trustworthy agents, that means fewer unnecessary restrictions and better access to the services they need to get the job done.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <div style="margin:0;font-size:17px;line-height:1.6;color:var(--text-primary);max-width:min(62ch,620px);text-wrap:pretty">Earn access with #trstd</div>
+            <a href="JoinBusiness.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+          </div>
+        </div>
+      </div>
+      <div id="trust-decisions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Understand trust decisions</div>
+          <h2 style="max-width:26ch">Know why access was granted&nbsp;– or&nbsp;why it&nbsp;<span data-om-id="6575734d:112">wasn’t</span>.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Trust is not a single global score. An Agent can be trusted for one action and still be unproven for another.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd combines the requested capability and context with relevant identity, authority, behavioural evidence, Reputation and evidence confidence. The result can be allow, allow with limits, challenge, restrict or block.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">And the reason remains visible. Operators can understand which evidence mattered, which constraint applied and what needs to change before a different decision becomes possible.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">That makes trust actionable instead of opaque – and creates a path to correction and remediation when something goes wrong.</p>
+          <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Read the Docs<span class="material-symbols-rounded" style="font-size:18px">arrow_outward</span></a>
+        </div>
+      </div>
+      <div id="agent-profiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">YOUR AGENT PROFILE</div>
+          <h2 style="max-width:26ch"><b data-om-id="cc9267bd:158"><span style="font-weight: normal;">One Agent.</span></b> Its identity, evidence and&nbsp;reputation.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Each Agent gets its own Profile, bringing together its persistent identity, accountable operator, status and reputation in one view.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how its reputation develops over time and which verified interactions and outcomes contributed to it. When the Agent interacts with a Brand or service, relevant trust information can be provided through #trstd &lt;protocol&gt;.</p>
+          
+          
+          <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+        </div>
+      </div>
+      <div id="operator-console" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Operator Console</div>
+          <h2 style="max-width:26ch">Your Agents build&nbsp;trust.
+You&nbsp;stay in&nbsp;control.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">One Agent is manageable. A fleet needs an operational view. The Operator Console brings your registered Agents, status, credentials, interactions, outcomes and Reputation together in one place.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">See how trust develops across your Agents and where incidents, restrictions or remediation need attention. Basic Agent and fleet management is included with #trstd.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Advanced fleet governance, compliance evidence, automation, high-volume services and dedicated support are available with paid plans.</p>
+          
+          <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join #trstd</a>
+        </div>
+      </div>
+      <div id="build-with-protocol" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:56px 0;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary)">Build with #trstd &lt;protocol&gt;</div>
+          <h2 style="max-width:26ch">How to integrate #trstd&nbsp;&lt;protocol&gt; into your&nbsp;agents</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">#trstd &lt;protocol&gt; builds on established standards for authentication, identity, credentials, authorisation and agent communication. Verified identity is the starting point. The protocol adds what makes trust useful: verifiable interactions, outcomes and Reputation over time.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Use the #trstd SDK, Docs, Sandbox and Conformance tools to register your agents, exchange trust information, verify counterparties and test your first trusted interactions.</p>
+          
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Read the Docs<span class="material-symbols-rounded" style="font-size:18px">arrow_outward</span></a>
+            <a href="TBD.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">GitHub<span class="material-symbols-rounded" style="font-size: 18px;">arrow_outward</span></a>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section id="faq" style="background:var(--surface-default);border-top:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:112px 24px">
+      <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+        <div style="flex:1 1 260px;max-width:400px;display:flex;flex-direction:column;gap:24px;align-items:flex-start" class="faq-aside">
+          <h2 style="font-size:clamp(26px,2.8vw,40px);max-width:34ch">Questions about
+#trstd for AI?</h2>
+        </div>
+        <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:{{ f.radius }};overflow:hidden;transition:background 320ms cubic-bezier(0.2,0,0,1),border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 420ms cubic-bezier(0.34,1.56,0.64,1)">
+              <button onClick="{{ f.onToggle }}" aria-expanded="{{ f.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 18px 18px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--text-display);text-align:left">
+                {{ f.q }}
+                <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ f.iconBg }};color:{{ f.iconFg }};transform:rotate({{ f.rot }}deg);transition:transform 420ms cubic-bezier(0.34,1.56,0.64,1),background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+                </span>
+              </button>
+              <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows 420ms cubic-bezier(0.34,1.56,0.64,1)">
+                <div style="overflow:hidden">
+                  <div style="font-size:16px;line-height:1.65;color:var(--text-secondary);max-width:min(78ch,760px);padding:0 24px 24px;text-wrap:pretty">{{ f.a }}</div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+
+<dc-import name="AdminBadge" hint-size="0,0"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FAQS = [
+  {
+    "q": "Why does my agent need a verifiable identity?",
+    "a": "53% of web traffic was automated in 2025 and 40% of all traffic was classified as malicious. Without verifiable identity, a well-behaved agent is indistinguishable from a hostile one — and gets blocked with it."
+  },
+  {
+    "q": "How does an agent earn trust?",
+    "a": "Through signed, passive data trails: mandate fidelity, outcome reliability, safety, security and privacy, identity and accountability, transparency, policy cooperation and remediation. Both the agent and the service provider sign what happened."
+  },
+  {
+    "q": "What are the trust levels?",
+    "a": "T0 Unknown, T1 Identified, T2 Observed, T3 Trusted, T4 Assured, plus TX Restricted and TR Revoked. Trust is capability-specific — one agent can be T4 for search and T1 for payment initiation."
+  },
+  {
+    "q": "Can trust be lost?",
+    "a": "Yes, and deliberately faster than it is gained. Mandatory gates — a revoked credential, an invalid signature, a missing mandate for a purchase, an unresolved critical incident — override any accumulated score."
+  },
+  {
+    "q": "Does this compete with commerce protocols?",
+    "a": "No. #trstd complements UCP and AP2 rather than competing with them. Those protocols establish what happened; #trstd establishes whether the actor behaved trustworthily over time."
+  },
+  {
+    "q": "What does it cost to register an agent?",
+    "a": "Core protocol access and basic trust signals are free, including for strategic AI Agent Operators. Premium services monetise assurance, control, analytics and protection — never access to the network."
+  }
+];
+
+class Component extends DCLogic {
+  state = { openFaq: null };
+
+  renderVals() {
+    const open = this.state.openFaq;
+    return {
+      faqs: FAQS.map((f, i) => {
+        const on = open === i;
+        return {
+          q: f.q, a: f.a, expanded: on ? "true" : "false",
+          bg: "var(--surface-default)",
+          border: on ? "var(--primary-main)" : "var(--divider-default)",
+          radius: on ? "16px" : "24px",
+          rows: on ? "1fr" : "0fr",
+          rot: on ? 135 : 0,
+          iconBg: on ? "var(--primary-main)" : "transparent",
+          iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+          onToggle: () => this.setState({ openFaq: on ? null : i })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

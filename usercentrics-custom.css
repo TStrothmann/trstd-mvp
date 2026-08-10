@@ -1,0 +1,717 @@
+/* ============================================================================
+   #trstd — Usercentrics Consent Management, custom CSS
+   ----------------------------------------------------------------------------
+   Written against the real markup of the trstd.com CMP instance, read from the
+   live shadow root: styled-components class names are randomised, so every
+   selector here uses Usercentrics' stable data-testid hooks only. No selector
+   from the surrounding website is used.
+
+   NOTE ON THE SHADOW DOM
+   The banner renders inside #usercentrics-root's open shadow root, so a plain
+   <link> on the page does NOT reach it. Two ways this file is used:
+
+   1. Injected by us today — uc-theme.js fetches this file and adopts it into
+      the shadow root, re-applying it whenever Usercentrics re-renders.
+   2. Handed to Legal — pasted 1:1 into Usercentrics Admin → Appearance →
+      Custom CSS, where Usercentrics itself injects it inside the shadow root.
+      Then uc-theme.js and the <link> can be removed.
+
+   Tokens are declared on :host AND :root so both paths resolve.
+
+   Design system: trstd Core. Material 3, and where Material 3 Expressive
+   defines a treatment it wins: pill actions that morph shape on press, state
+   layers, 52×32 switches with an icon in the handle, 3px rounded tab
+   indicators. Fonts and icons self-hosted.
+   ========================================================================= */
+
+/* -------------------------------------------------------- 0. Self-hosted type */
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/wix-madefor-text-latin-wght-normal.woff2") format("woff2-variations"),
+       url("https://www.trstd.com/fonts/wix-madefor-text-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("fonts/wix-madefor-display-latin-wght-normal.woff2") format("woff2-variations"),
+       url("https://www.trstd.com/fonts/wix-madefor-display-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url("fonts/material-symbols-rounded.woff2") format("woff2-variations"),
+       url("https://www.trstd.com/fonts/material-symbols-rounded.woff2") format("woff2-variations");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---------------------------------------------------------------- 1. Tokens */
+:host,
+:root {
+  /* Brand */
+  --trstd-primary: #024DF0;
+  --trstd-primary-hover: #002F9C;
+  --trstd-on-primary: #FFFFFF;
+  --trstd-primary-container: #E6EDFE;
+  --trstd-on-primary-container: #002F9C;
+
+  /* State layers — M3: 8% hover, 12% pressed */
+  --trstd-state-hover: rgba(2, 77, 240, 0.08);
+  --trstd-state-pressed: rgba(2, 77, 240, 0.12);
+
+  /* Surfaces */
+  --trstd-surface: #FFFFFF;
+  --trstd-surface-muted: #F6F8FA;
+  --trstd-surface-disabled: #EEF1F4;
+  --trstd-scrim: rgba(20, 21, 24, 0.48);
+
+  /* Text */
+  --trstd-text-display: #000000;
+  --trstd-text-primary: #33363B;
+  --trstd-text-secondary: #6A7079;
+  --trstd-text-disabled: #9CA2A9;
+
+  /* Lines */
+  --trstd-divider: #EAEDEF;
+  --trstd-outline: #BAC0C7;
+
+  /* Shape — M3 Expressive */
+  --trstd-radius-card: 24px;
+  --trstd-radius-field: 12px;
+  --trstd-radius-pill: 9999px;
+  --trstd-radius-pressed: 14px;
+  --trstd-radius-8: 8px;
+
+  /* Type */
+  --trstd-font-display: "Wix Madefor Display", "Wix Madefor Text", system-ui, sans-serif;
+  --trstd-font-text: "Wix Madefor Text", system-ui, sans-serif;
+  --trstd-font-icon: "Material Symbols Rounded", sans-serif;
+
+  /* Elevation */
+  --trstd-shadow-card: 0 8px 32px rgba(20, 21, 24, 0.16), 0 2px 8px rgba(20, 21, 24, 0.08);
+  --trstd-shadow-1: 0 1px 3px rgba(20, 21, 24, 0.18);
+  --trstd-shadow-2: 0 3px 8px rgba(20, 21, 24, 0.20);
+
+  /* Motion */
+  --trstd-easing: cubic-bezier(0.2, 0, 0, 1);
+  --trstd-easing-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --trstd-duration: 280ms;
+  --trstd-duration-fast: 180ms;
+
+  /* Metrics */
+  --trstd-control-height: 48px;
+  /* Action buttons follow the top navigation, not the 48px icon/control size. */
+  --trstd-button-height: 36px;
+  --trstd-button-padding: 16px;
+  --trstd-focus-ring: 2px;
+
+  /* Switch — M3 spec */
+  --trstd-switch-w: 52px;
+  --trstd-switch-h: 32px;
+  --trstd-switch-thumb-off: 16px;
+  --trstd-switch-thumb-on: 24px;
+}
+
+/* ------------------------------------------------------- 2. Base container */
+[data-testid="uc-app-container"],
+[data-testid="uc-container"] {
+  font-family: var(--trstd-font-text) !important;
+  color: var(--trstd-text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-testid="uc-container"],
+[data-testid="uc-default-settings"] {
+  border-radius: var(--trstd-radius-card) !important;
+  overflow: hidden !important;
+}
+[data-testid="uc-default-settings"] {
+  background: var(--trstd-surface) !important;
+  box-shadow: var(--trstd-shadow-card) !important;
+}
+[data-testid="uc-container"] { box-shadow: none !important; }
+
+[data-testid="uc-container"] * {
+  font-family: var(--trstd-font-text);
+}
+
+/* --------------------------------------------------- 3. Header, footer, type */
+[data-testid="uc-heading-title"],
+[data-testid="uc-heading-title"] * {
+  font-family: var(--trstd-font-display) !important;
+  font-weight: 400 !important;
+  font-size: 28px !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--trstd-text-display) !important;
+  white-space: pre-wrap;
+  hyphens: manual;
+}
+[data-testid="uc-heading-title"] strong { font-weight: 700 !important; }
+
+[data-testid="uc-message-container"],
+[data-testid="uc-message-container"] * {
+  font-family: var(--trstd-font-text) !important;
+  font-size: 15px !important;
+  line-height: 1.49 !important;
+  color: var(--trstd-text-secondary) !important;
+  text-wrap: pretty;
+}
+[data-testid="uc-message-container"] { max-width: 75ch; }
+
+[data-testid="uc-footer"] {
+  background: var(--trstd-surface) !important;
+  border-top: 1px solid var(--trstd-divider) !important;
+  box-shadow: none !important;
+}
+/* UC adds its own hairline above the footer — keep exactly one */
+[data-testid="uc-vertical-scroller"],
+[data-testid="uc-tab-content-container"] {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-testid="uc-buttons-container"] {
+  gap: 12px !important;
+  /* Buttons match the top navigation (36px), so three of them fit on one row.
+     The reclaimed height goes into breathing room above the divider. */
+  padding-top: 8px !important;
+}
+
+/* --------------------------------------------------------------- 4. Links */
+[data-testid="uc-anchor-link"],
+[data-testid="uc-anchors"] a,
+[data-testid="uc-message-container"] a {
+  display: inline !important;
+  font-family: var(--trstd-font-text) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--trstd-primary) !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  text-decoration: none !important;
+  transition: color var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-anchor-link"]:hover,
+[data-testid="uc-anchors"] a:hover,
+[data-testid="uc-message-container"] a:hover {
+  color: var(--trstd-primary-hover) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+/* The anchor row is a run of text links, not a tab bar */
+[data-testid="uc-anchors"] {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+[data-testid="uc-anchors"]::after { display: none !important; }
+/* No rule between the link row and the tabs — the tab bar carries its own */
+[data-testid="uc-anchors"],
+[data-testid="uc-header"],
+[data-testid="uc-header-wrapper"] {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------- 5. Buttons */
+[data-testid="uc-accept-all-button"],
+[data-testid="uc-deny-all-button"],
+[data-testid="uc-save-button"],
+[data-testid="uc-customize-button"],
+[data-testid="uc-more-button"] {
+  font-family: var(--trstd-font-text) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  min-height: var(--trstd-button-height) !important;
+  height: var(--trstd-button-height) !important;
+  padding: 0 var(--trstd-button-padding) !important;
+  border-radius: var(--trstd-radius-pill) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color var(--trstd-duration) var(--trstd-easing),
+              color var(--trstd-duration) var(--trstd-easing),
+              border-color var(--trstd-duration) var(--trstd-easing),
+              box-shadow var(--trstd-duration) var(--trstd-easing),
+              border-radius var(--trstd-duration-fast) var(--trstd-easing-spring);
+}
+
+[data-testid="uc-accept-all-button"]:active,
+[data-testid="uc-deny-all-button"]:active,
+[data-testid="uc-save-button"]:active {
+  border-radius: var(--trstd-radius-pressed) !important;
+}
+
+/* Filled — Accept */
+[data-testid="uc-accept-all-button"] {
+  background: var(--trstd-primary) !important;
+  color: var(--trstd-on-primary) !important;
+}
+[data-testid="uc-accept-all-button"]:hover {
+  background: var(--trstd-primary-hover) !important;
+  box-shadow: var(--trstd-shadow-1) !important;
+}
+
+/* Outlined — Save Consents / Deny all.
+   Equal weight to Accept: not grey, not disabled-looking. No dark pattern. */
+[data-testid="uc-save-button"],
+[data-testid="uc-deny-all-button"] {
+  background: transparent !important;
+  color: var(--trstd-primary) !important;
+  border-color: var(--trstd-outline) !important;
+}
+[data-testid="uc-save-button"]:hover,
+[data-testid="uc-deny-all-button"]:hover {
+  background: var(--trstd-state-hover) !important;
+  border-color: var(--trstd-primary) !important;
+}
+[data-testid="uc-save-button"]:active,
+[data-testid="uc-deny-all-button"]:active {
+  background: var(--trstd-state-pressed) !important;
+}
+
+/* Text — More information / Settings */
+[data-testid="uc-customize-button"],
+[data-testid="uc-more-button"] {
+  background: transparent !important;
+  color: var(--trstd-primary) !important;
+  border-color: transparent !important;
+  padding: 0 12px !important;
+}
+[data-testid="uc-customize-button"]:hover,
+[data-testid="uc-more-button"]:hover {
+  background: var(--trstd-state-hover) !important;
+}
+
+/* Focus — WCAG 2.4.11 */
+[data-testid="uc-container"] :focus-visible {
+  outline: var(--trstd-focus-ring) solid var(--trstd-primary) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--trstd-radius-field);
+}
+
+/* ---------------------------------------------------------------- 6. Tabs */
+[data-testid="uc-tab-categories"],
+[data-testid="uc-tab-services"] {
+  position: relative;
+  font-family: var(--trstd-font-text) !important;
+  /* Weight stays 400 in both states so the label never changes width */
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  min-height: var(--trstd-control-height) !important;
+  color: var(--trstd-text-secondary) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  transition: color var(--trstd-duration) var(--trstd-easing),
+              background-color var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-tab-categories"]:hover,
+[data-testid="uc-tab-services"]:hover {
+  color: var(--trstd-primary) !important;
+  background: var(--trstd-state-hover) !important;
+}
+
+/* M3 indicator: 3px, rounded top corners, grows from the centre */
+[data-testid="uc-tab-categories"]::after,
+[data-testid="uc-tab-services"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--trstd-primary);
+  opacity: 0;
+  transition: left var(--trstd-duration) var(--trstd-easing),
+              right var(--trstd-duration) var(--trstd-easing),
+              opacity var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-tab-categories"][aria-selected="true"],
+[data-testid="uc-tab-services"][aria-selected="true"] {
+  color: var(--trstd-primary) !important;
+}
+[data-testid="uc-tab-categories"][aria-selected="true"]::after,
+[data-testid="uc-tab-services"][aria-selected="true"]::after {
+  left: 0;
+  right: 0;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- 7. Cards */
+[data-testid="uc-expandable-card"] {
+  background: var(--trstd-surface) !important;
+  border: 1px solid var(--trstd-divider) !important;
+  border-radius: var(--trstd-radius-field) !important;
+  box-shadow: none !important;
+  /* UC's own inner padding is asymmetric once the switch and chevron sit on the
+     right — even it out so the text block is optically centred in the card. */
+  padding: 4px 8px 4px 12px !important;
+  transition: border-color var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-expandable-card"]:hover {
+  border-color: var(--trstd-outline) !important;
+}
+
+[data-testid$="-id"] {
+  font-family: var(--trstd-font-display) !important;
+  font-weight: 400 !important;
+  font-size: 19px !important;
+  letter-spacing: -0.01em !important;
+  color: var(--trstd-text-primary) !important;
+}
+
+/* The description inside a category/service card carries no stable testid in all
+   UC versions — match the card's own paragraph text so the leading always lands. */
+/* UC gives the card's description element an `id` (e.g. marketing-description-id)
+   but not always a matching data-testid — match both, plus the button that wraps
+   it, since UC sets line-height:inherit there. */
+[data-testid="uc-expandable-card"] button,
+[id$="-description-id"],
+[id$="-description-id"] *,
+[data-testid$="-description-id"],
+[data-testid$="-description-id"] * {
+  font-family: var(--trstd-font-text) !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  /* Same rhythm and ink as the intro copy under the heading. */
+  line-height: 1.49 !important;
+  color: var(--trstd-text-secondary) !important;
+  letter-spacing: 0 !important;
+}
+
+/* Re-assert the card title after the description block above — the description
+   selectors are broad enough to otherwise catch the heading too. */
+[id$="-description-id"] ~ *,
+[data-testid="uc-expandable-card"] [data-testid$="-id"]:not([data-testid$="-description-id"]),
+[data-testid="uc-expandable-card"] [id$="-id"]:not([id$="-description-id"]):not([id*="description"]) {
+  font-family: var(--trstd-font-display) !important;
+  font-weight: 400 !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--trstd-text-primary) !important;
+}
+
+/* --------------------------------------------- 8. Switches — M3, redrawn */
+/* Usercentrics ships the switch as an inline SVG. It is hidden and replaced
+   with a 52×32 M3 switch built from the button's own pseudo-elements, driven
+   by aria-checked / aria-disabled. */
+[role="switch"] {
+  position: relative !important;
+  width: var(--trstd-switch-w) !important;
+  height: var(--trstd-switch-h) !important;
+  min-width: var(--trstd-switch-w) !important;
+  flex: 0 0 var(--trstd-switch-w) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+[role="switch"] svg,
+[role="switch"] i { display: none !important; }
+
+/* Track */
+[role="switch"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--trstd-radius-pill);
+  background: var(--trstd-surface-muted);
+  border: 2px solid var(--trstd-outline);
+  box-sizing: border-box;
+  transition: background-color var(--trstd-duration) var(--trstd-easing),
+              border-color var(--trstd-duration) var(--trstd-easing);
+}
+
+/* Handle */
+[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: var(--trstd-switch-thumb-off);
+  height: var(--trstd-switch-thumb-off);
+  margin-top: calc(var(--trstd-switch-thumb-off) / -2);
+  border-radius: 50%;
+  background: var(--trstd-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--trstd-font-icon);
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--trstd-primary);
+  transition: left var(--trstd-duration) var(--trstd-easing-spring),
+              width var(--trstd-duration) var(--trstd-easing-spring),
+              height var(--trstd-duration) var(--trstd-easing-spring),
+              margin-top var(--trstd-duration) var(--trstd-easing-spring),
+              background-color var(--trstd-duration) var(--trstd-easing);
+}
+
+/* Selected */
+[role="switch"][aria-checked="true"]::before {
+  background: var(--trstd-primary);
+  border-color: var(--trstd-primary);
+}
+[role="switch"][aria-checked="true"]::after {
+  content: "\e5ca";
+  left: 24px;
+  width: var(--trstd-switch-thumb-on);
+  height: var(--trstd-switch-thumb-on);
+  margin-top: calc(var(--trstd-switch-thumb-on) / -2);
+  background: var(--trstd-on-primary);
+  box-shadow: var(--trstd-shadow-1);
+}
+
+/* Locked (Essential) */
+[role="switch"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+[role="switch"][aria-disabled="true"]::before {
+  background: var(--trstd-surface-disabled);
+  border-color: var(--trstd-divider);
+}
+[role="switch"][aria-disabled="true"]::after {
+  background: var(--trstd-text-disabled);
+  color: var(--trstd-surface-disabled);
+  box-shadow: none;
+}
+
+/* -------------------------------------------------- 8b. Filter chips — M3 */
+/* Service filters ("All", "Data Transfer to Third Countries") as M3 filter
+   chips: 32px, 8px radius, outlined when off, primary-container fill with a
+   leading checkmark when on. */
+[data-testid^="service-filter-"] {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  height: 32px !important;
+  padding: 0 16px !important;
+  border-radius: var(--trstd-radius-pill) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: var(--trstd-primary-container) !important;
+  color: var(--trstd-on-primary-container) !important;
+  font-family: var(--trstd-font-text) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  transition: background-color var(--trstd-duration) var(--trstd-easing),
+              border-color var(--trstd-duration) var(--trstd-easing),
+              color var(--trstd-duration) var(--trstd-easing),
+              padding var(--trstd-duration-fast) var(--trstd-easing);
+}
+[data-testid^="service-filter-"]:hover {
+  background: #D0DEFC !important;
+}
+
+/* Selected — solid primary, white label, leading check */
+[data-testid^="service-filter-"][aria-checked="true"] {
+  background: var(--trstd-primary) !important;
+  color: var(--trstd-on-primary) !important;
+  padding: 0 16px 0 10px !important;
+}
+[data-testid^="service-filter-"][aria-checked="true"]::before {
+  content: "\e5ca";
+  font-family: var(--trstd-font-icon);
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+  font-size: 18px;
+  line-height: 1;
+  color: currentColor;
+}
+[data-testid^="service-filter-"]:focus-visible {
+  outline: var(--trstd-focus-ring) solid var(--trstd-primary) !important;
+  outline-offset: 2px !important;
+}
+[data-testid^="service-filter-"][aria-checked="true"]:hover {
+  background: var(--trstd-primary-hover) !important;
+  color: var(--trstd-on-primary) !important;
+}
+
+/* --------------------------------------------------------------- 9. Icons */
+[data-testid="uc-close-button"],
+[data-testid="uc-language-button"],
+[data-testid^="uc-expandable-button-"] {
+  width: var(--trstd-control-height) !important;
+  height: var(--trstd-control-height) !important;
+  border-radius: var(--trstd-radius-pill) !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--trstd-text-primary) !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-close-button"]:hover,
+[data-testid="uc-language-button"]:hover,
+[data-testid^="uc-expandable-button-"]:hover {
+  background: var(--trstd-state-hover) !important;
+}
+
+/* The expand control keeps a visible resting container (M3 tonal icon button)
+   and deepens on hover; close and language stay transparent. */
+[data-testid^="uc-expandable-button-"] {
+  width: 40px !important;
+  height: 40px !important;
+  background: var(--trstd-surface-muted) !important;
+  color: var(--trstd-primary) !important;
+}
+[data-testid^="uc-expandable-button-"]:hover {
+  background: var(--trstd-primary-container) !important;
+}
+[data-testid^="uc-expandable-button-"][aria-expanded="true"] {
+  background: var(--trstd-primary) !important;
+  color: var(--trstd-on-primary) !important;
+}
+[data-testid^="uc-expandable-button-"][aria-expanded="true"]:hover {
+  background: var(--trstd-primary-hover) !important;
+}
+
+[data-testid="uc-close-button"] svg,
+[data-testid="uc-close-button"] i,
+[data-testid="uc-language-button"] svg,
+[data-testid="uc-language-button"] i,
+[data-testid^="uc-expandable-button-"] svg,
+[data-testid^="uc-expandable-button-"] i,
+[data-testid^="uc-expandable-button-"] > div { display: none !important; }
+
+[data-testid="uc-close-button"]::before,
+[data-testid="uc-language-button"]::before,
+[data-testid^="uc-expandable-button-"]::before {
+  font-family: var(--trstd-font-icon) !important;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40;
+  font-size: 24px;
+  line-height: 1;
+  color: currentColor;
+  /* UC uppercases button labels and adds tracking — both break the ligature. */
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-feature-settings: 'liga' 1;
+  font-variant-ligatures: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+[data-testid="uc-close-button"]::before { content: "\e5cd"; }
+[data-testid="uc-language-button"]::before { content: "\e894"; }
+[data-testid^="uc-expandable-button-"]::before {
+  /* The close glyph turned 45° reads as a plus; releasing the rotation snaps it
+     back to an × — same gesture as the FAQ accordion, one guaranteed glyph. */
+  content: "\e5cd";
+  transform: rotate(45deg);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-testid^="uc-expandable-button-"][aria-expanded="true"]::before {
+  transform: rotate(0deg);
+}
+
+/* ----------------------------------------------- 10. Privacy button (corner) */
+[data-testid="uc-privacy-button"] {
+  border-radius: var(--trstd-radius-pill) !important;
+  box-shadow: var(--trstd-shadow-1) !important;
+  transition: box-shadow var(--trstd-duration) var(--trstd-easing);
+}
+[data-testid="uc-privacy-button"]:hover {
+  box-shadow: var(--trstd-shadow-2) !important;
+}
+
+/* --------------------------------------------------------- 11. Small screens */
+@media (max-width: 600px) {
+  [data-testid="uc-container"] { border-radius: 20px 20px 0 0 !important; }
+  [data-testid="uc-accept-all-button"],
+  [data-testid="uc-deny-all-button"],
+  [data-testid="uc-save-button"] { width: 100% !important; }
+  [data-testid="uc-heading-title"] { font-size: 22px !important; }
+}
+
+/* -------------------------------------------- 12. Reduced motion / contrast */
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="uc-container"] * {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :host, :root {
+    --trstd-outline: #33363B;
+    --trstd-text-secondary: #33363B;
+  }
+}
+
+
+/* -------------------------------------------------------------- 13. Backdrop */
+/* Usercentrics ships no overlay in this configuration, so uc-theme.js inserts
+   #trstd-uc-backdrop into the shadow root while a layer is open. It dims and
+   blurs the page, blocks clicks on links underneath, and closes the CMP when
+   clicked — the same action as the X in the header. */
+#trstd-uc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: var(--trstd-scrim);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--trstd-duration) var(--trstd-easing);
+}
+#trstd-uc-backdrop[data-visible="true"] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #trstd-uc-backdrop { transition-duration: 1ms; }
+}
+
+
+/* ------------------------------------------------- 14. Entrance — M3 Expressive */
+/* Spatial spring: the card overshoots slightly in scale and rises past its
+   resting position before settling. The backdrop fades in underneath. */
+@keyframes trstd-uc-enter {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.97); }
+  55%  { opacity: 1; transform: translateY(-2px) scale(1.006); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes trstd-uc-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+[data-testid="uc-default-settings"] {
+  animation: trstd-uc-enter 340ms cubic-bezier(0.2, 0, 0, 1) both;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+}
+
+#trstd-uc-backdrop {
+  animation: trstd-uc-fade 220ms var(--trstd-easing) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="uc-default-settings"],
+  #trstd-uc-backdrop {
+    animation: trstd-uc-fade 1ms linear both;
+  }
+}

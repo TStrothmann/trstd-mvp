@@ -1,0 +1,493 @@
+#trstd Commercial Model
+Core Principle
+The primary objective is to become the global trust infrastructure for People, Brands and AI. The mission of #trstd is not to maximize short-term revenue.
+This requires achieving critical mass as quickly as possible. Therefore, every participant in the ecosystem should receive immediate value for free. Core protocol access and basic trust signals remain free, including for strategic AI Agent Operators. Premium services monetize additional assurance, control, risk reduction, analytics, protection and operational service levels—not access to the trust network itself.
+The free services (i.e. the “basic #trstd membership”) to access the trust network are designed as highly automated self-services to enable scaling. Dedicated or extended support will be available on paid plans (“Plus membership”).
+
+Commercial Thesis
+Revenue follows measurable value and risk—not the market power of a participant. 
+Primary revenue: Brands and Service Providers pay for control over AI access, advanced analytics, assurance, automation and protection.
+Platform revenue: Marketplaces and enterprise platforms pay for seller and agent governance, policy enforcement, continuous monitoring and integration.
+Transaction revenue: Brands, marketplaces, payment providers and insurers pay for risk reduction, guarantees and protection.
+Selective enterprise revenue: AI Agent Operators pay only for differentiated operational services such as fleet governance, compliance evidence, SLAs, private integrations or dedicated support.
+Consumer revenue: AI Agent Users pay for continuous protection, monitoring, control and assistance when AI agents act on their behalf, with optional financial coverage for qualifying actions.
+The conservative revenue case must not depend on large LLM providers paying for basic access. Their primary economic contribution is distribution, interaction volume, behavioural data and acceleration of the network effect. Strategic operators may receive Plus services through partnership, reciprocity or co-investment models.
+AI Agent Users create an additional scalable revenue stream. The existing consumer reach can distribute a recurring AI Agent Protection Program that combines prevention, monitoring, assistance and optional financial coverage. Protection should be designed as a membership program—not only as an insurance product.
+
+Overview Basic & Plus Services
+Core principle: Basic maximises adoption and Trust Graph participation. Plus monetises additional control, assurance, intelligence, protection and service levels—not access to the ecosystem itself.
+Ecosystem actor
+Basic — free
+Plus — paid
+People / AI Agent Users
+Website and brand authenticity checks; AI agent verification; personal #trstd identity; basic Trust Dashboard; protection eligibility check; incident reporting
+Advanced identity and privacy controls; continuous agent monitoring and alerts; priority incident assistance; AI Agent Protection Program with optional financial coverage; protected-transaction services
+Brands / Service Providers
+Public Brand Profile; verified identity and basic Trust Signals; AI discoverability; reviews and reputation; basic delivery-performance signals (*); basic AI traffic insights; publication of AI access expectations
+AI traffic analytics and agent classification; access policies and enforcement; real-time risk and revocation alerts; audit evidence; advanced Trust Intelligence; delivery-reliability analytics (*); Seller protection and claims automation; APIs, SLA and support
+AI Agents
+Agent registration and identity; dynamic Trust Level; public Trust Profile; behaviour monitoring; Trust History; access to verified brand signals; status and revocation checks
+Enhanced identity assurance and attestations; compliance and certification evidence; advanced reputation monitoring; access to protected services—normally purchased and managed by the Agent Operator
+AI Agent Operators
+Free protocol integration; basic agent and fleet management; Trust Dashboard; basic Trust APIs; reputation building; verified brand information
+Fleet governance; delegated administration; compliance reports and audit exports; high-volume APIs; revocation feeds and webhooks; private policy integrations; dedicated support and SLAs; strategic partnership models
+Commerce and Agent Marketplaces
+Marketplace identity and profile; basic seller and agent Trust Signals; status and revocation validation; open protocol integration
+Seller and agent ranking by verified reliability; continuous monitoring; policy enforcement; audit and incident workflows; embedded Trust APIs; marketplace and seller protection; enterprise reporting
+Trust Infrastructure Partners
+Open integration for payment providers, wallets, TEE, observability, gateways and firewalls; contribution and consumption of basic trust, attestation and revocation signals
+Trust-signal fusion; provider orchestration; advanced APIs and historical data; real-time enforcement and monitoring; private datasets; SLAs; co-selling, embedded distribution and revenue-sharing models
+
+(*) To be confirmed
+Cross-ecosystem paid modules include:
+KYC/KYB: initially sourced from third parties and sold cost-plus; selectively internalised later.
+Trust Intelligence API: basic access free; scale, enrichment, history, webhooks and SLA paid.
+Protection: membership, risk premiums and optional transaction fees.
+Verification and attestations: usage-based or embedded in enterprise plans.
+
+#trstd Free Services (Basic)
+The free offering is the foundation of the #trstd ecosystem. It is designed to maximize adoption by delivering immediate value to every participant—People, Brands, AI Agents, and AI Agent Operators. Every free interaction contributes to the Trust Graph, generating Data Trails that improve trust assessments for the entire network.
+
+1. #trstd for People
+Target users
+Consumers
+Internet users
+AI users
+AI-assisted shoppers
+Free services
+Website Authenticity Verification
+Verify instantly whether a website is authentic before sharing personal information or making a purchase.
+Brand Trust Information
+See verified information about a brand, including:
+Identity verification
+Merchant verification
+Reviews
+Trust Level
+Reputation
+AI Agent Verification
+Check whether an AI agent is known and trusted by #trstd before allowing it to act on your behalf.
+Personal #trstd Identity
+A verified digital identity that helps prove authenticity and reduce phishing attacks.
+Personal Trust Dashboard
+A simple overview of trusted brands, trusted AI agents and personal trust interactions.
+Protection Readiness
+Check whether an AI agent and its operator are known, meet minimum Trust Levels and may qualify for the AI Agent Protection Program. Users can report incidents and preserve relevant interaction evidence.
+Value
+Consumers gain confidence that they are interacting with legitimate websites and trustworthy AI agents—without paying anything.
+
+2. #trstd for Brands
+Target users
+Online merchants
+Retailers
+Service providers
+Marketplaces
+Enterprises
+Free services
+#trstd Brand Profile
+A publicly accessible trust profile including:
+Verified identity
+Trust Level
+Reputation
+Public trust information
+AI Discoverability
+Machine-readable trust information that allows AI agents to recognise the brand as verified.
+Basic Trust Signals
+Free publication of:
+Verification status
+Reviews
+Trust credentials
+Delivery Performance Signal
+Feasibility and effort to be checked: Where shipment data is available and legally permissible, publish observed delivery speed and delivery reliability rather than relying only on merchant-declared delivery windows.
+AI Control Readiness
+Allow Brands to publish basic policies for how identified AI agents may access and interact with their services.
+Trust Insights (Basic)
+Basic visibility into trust interactions and AI traffic.
+Value
+Brands become verifiable to AI and stay in control when AI arrives. They gain basic visibility into AI traffic, can publish access expectations and build a trusted operating history at no cost.
+
+3. #trstd for AI Agents
+Target users
+Individual AI agents
+Shopping agents
+Personal assistants
+Autonomous commerce agents
+Free services
+Agent Registration
+Receive a unique #trstd identity.
+Trust Level
+A dynamic Trust Level based on observed behaviour rather than self-declaration.
+Public Trust Profile
+Brands and users can see:
+Trust Level
+Identity
+Verification status
+Reputation
+Behaviour Monitoring
+Continuous assessment based on actions such as:
+Respecting robots.txt
+Responsible crawling
+Transparent identification
+Compliance with protocol rules
+Trust History
+Track how trust evolves over time.
+Dynamic Status and Revocation
+Trust can increase, decrease, be suspended or be revoked based on verified behaviour. Remediation and recovery follow defined governance rules.
+Value
+AI agents earn trust through responsible behaviour, making them more likely to be accepted by brands and consumers. Good behaviour becomes a competitive advantage.
+
+4. #trstd for AI Agent Operators
+Target users
+AI companies
+LLM providers
+Agent platform providers
+Enterprise AI vendors
+Developers
+Free services
+Free Integration
+Integrate the #trstd Protocol without licence fees.
+Basic Agent Management
+Manage registered AI agents.
+Basic Trust Dashboard
+Monitor Trust Levels across the agent fleet.
+Trust APIs
+Access basic APIs to verify brands and trust information.
+Reputation Building
+Allow AI agents to establish trust over time through observable behaviour.
+Value
+Operators can improve the credibility of their AI agents, reduce friction when interacting with Brands and access verified trust information without an upfront financial commitment. Core participation, trust lookup and reputation building remain free.
+Commercial Principle
+Paid services require measurable incremental enterprise value. Large strategic operators may receive advanced services through lighthouse partnerships, reciprocal data contribution, co-development or revenue-sharing arrangements.
+
+5. #trstd for Trust Infrastructure Partners
+Target users
+Trusted Execution Environment and hardware-attestation providers
+Observability and agent-monitoring solutions
+Firewalls, gateways and policy-enforcement platforms
+Agent marketplaces and commerce marketplaces
+Payment providers, agent wallets and insurers
+Free services
+Open Ecosystem Integration
+Integrate with the #trstd Protocol and contribute or consume basic trust, attestation, behaviour and revocation signals.
+Status and Revocation Validation
+Validate whether a participant or credential is currently trusted, restricted, suspended or revoked.
+Value
+Infrastructure partners strengthen trust by contributing evidence, enforcing policies, distributing trusted agents and brands, or adding financial accountability. In return, they gain a common trust framework and access to a broader ecosystem.
+
+Role Convergence
+An organisation may hold several roles at the same time. A marketplace can be a Service Provider, operate AI agents and distribute third-party agents. An AI Agent Operator becomes a Service Provider when it exposes its own APIs or services to other agents.
+Membership rights, obligations and pricing therefore attach to the role and value received—not only to the legal entity. The same organisation can use free core services in one role and purchase premium control, protection or operational services in another.
+
+Why These Services Are Free
+Each participant receives immediate value, but each interaction also strengthens the network.
+Target audience
+Receives
+Contributes
+People
+Safer online experiences
+Feedback and trust interactions
+Brands
+AI visibility, control and credibility
+Verified business information and transaction data
+AI Agents
+Earned trust and reputation
+Behavioural Data Trails
+AI Agent Operators
+A common trust framework
+Agent identity, telemetry and compliance data
+Marketplaces & Trust Infrastructure Partners
+Common trust signals, governance and distribution
+Attestation, enforcement, payment, observability and interaction data
+Every interaction enriches the Trust Graph, making trust assessments more accurate for everyone.
+
+The Strategic Role of Free Services
+The free tier is not a marketing tactic—it is the engine of the ecosystem.
+Public Adoption Infrastructure
+Public protocol documentation, a developer sandbox, machine-readable definitions, reference integrations and structured content on trstd.com remain free. They enable developers, companies and AI systems themselves to understand and adopt #trstd.
+Each new participant increases the value of the network by generating Data Trails, which improve behavioural analysis, Trust Levels and fraud detection. As the quality of trust assessments improves, premium services such as Seller Protection, AI Agent Protection, Trust Intelligence and advanced analytics become more valuable.
+In this way, free adoption fuels the Trust Graph, the Trust Graph powers premium services, and premium revenues fund further improvements to the free ecosystem. This creates a self-reinforcing flywheel that strengthens trust for everyone while establishing #trstd as the trust infrastructure for the AI economy.
+
+Dynamic Trust, Feedback and Revocation
+Static verification answers whether an identity was valid at one point in time. #trstd continuously incorporates verified interaction outcomes and can update, restrict, suspend or revoke trust status.
+Basic status and revocation checks remain free. Premium value is created through real-time alerts, evidence packages, automated policy enforcement, incident workflows, historical analysis and guaranteed service levels. The feedback-and-revocation loop is a core differentiator of #trstd.
+
+Premium Services
+1. #trstd Plus (People)
+Target customerConsumers who want a higher level of protection while interacting with AI and online merchants.
+Value proposition
+Use AI agents with confidence and remain protected when they act on your behalf.
+AI Agent Protection Program
+Verification of the AI agent and its operator
+Continuous risk monitoring and behaviour alerts
+Permissions, spending and transaction alerts where technically supported
+Priority incident assistance and digital recovery support
+Eligibility for optional financial protection for qualifying agents and actions
+Advanced identity verification
+Enhanced reputation of their personal AI agents
+Protection Program status and coverage overview
+Priority trust notifications
+Advanced privacy controls
+Personal Trust Dashboard
+Pricing
+Subscription
+Typical range:
+€20–100 per year for membership services, excluding optional financial coverage
+
+2. Brand #trstd Plus
+Target customer
+Online merchants, brands and enterprises.
+Value proposition
+Become verifiable to AI—and stay in control when AI arrives.
+AI Access and Risk Control
+AI traffic analytics and agent classification
+Access policies and automated enforcement
+Real-time status, anomaly and revocation alerts
+Audit-ready evidence of AI interactions
+Operational Trust Intelligence
+Observed delivery speed and delivery reliability
+Fulfilment anomalies and reputation trends
+Proactive protection and claims automation using shipment data
+Advanced Analytics and Assurance
+AI visibility insights
+Trust Intelligence reports
+Brand reputation monitoring
+AI traffic analytics
+Competitive benchmarking
+API access
+Trust score optimisation
+Pricing
+Annual SaaS subscription
+Typical range:
+€500–10,000+ per year
+depending on company size and transaction volume.
+
+3. AI Operator #trstd Plus
+Target customer
+Companies operating AI agents.
+Examples:
+AI shopping assistants
+Enterprise AI
+Autonomous commerce agents
+Agent platforms
+Value proposition
+Optional enterprise capabilities for operators that require operational control, compliance evidence or guaranteed service levels. Plus is not a condition for network participation.
+Enterprise Capabilities
+Fleet governance and delegated administration
+Compliance evidence, audit exports and incident history
+High-volume APIs, revocation feeds and webhooks
+Private policy integrations, dedicated support and SLAs
+Fleet management
+Agent Trust Dashboard
+Behaviour analytics
+Compliance reporting
+Reputation monitoring
+Trust Level management
+API integration
+Pricing
+Annual enterprise subscription or strategic partnership
+Indicative paid range:
+€5,000–100,000+ per year
+depending on fleet size, service levels and integration scope. Lighthouse partners may receive equivalent services through co-development, reciprocal data contribution or revenue sharing.
+
+4. Trust Ecosystem & Marketplace Enterprise
+Target customer
+Commerce marketplaces, agent marketplaces, payment providers, agent wallets, browsers, gateways, observability platforms and attestation providers.
+Value proposition
+Rank and monitor sellers and agents by verified reliability—not only by price
+Continuous seller, agent and credential monitoring with revocation
+Trust policy enforcement, audit evidence and incident workflows
+Fusion of #trstd signals with payment, attestation and observability data
+Embedded APIs, marketplace protection and partner reporting
+Pricing
+Annual enterprise licence combined with usage- or transaction-based pricing. Commercial models may include platform fees, API volume, number of sellers or agents, GMV, protection volume, co-selling or revenue sharing.
+
+5. Seller Protection (for Brands/Service Providers)
+Target customer
+Brands selling products or services to AI agents.
+Value proposition
+When a trusted AI agent places an order, #trstd guarantees payment if the merchant follows the required verification process.
+Verified shipment, tracking and delivery-status data can automate eligibility checks, evidence collection and parts of the claims process. This reduces operational cost and improves risk pricing.
+Coverage includes:
+Fraud
+Payment default
+Agent misuse
+Identity fraud
+Chargeback-related losses
+Pricing model
+Transaction fee
+Premium depends on:
+Trust Level of AI agent
+Merchant risk
+Product category
+Historical fraud rates
+Typical pricing
+0.2–0.8% for low-risk portfolios
+0.8–2.0% for average portfolios
+2–5% for high-risk segments
+This is analogous to credit insurance for AI-driven commerce.
+
+6. AI Agent Protection Program (for People)
+Target customer
+Consumers using autonomous AI agents.
+Value proposition
+A membership-based protection program combining prevention, continuous monitoring, incident support and optional financial coverage for losses caused by qualifying AI agent actions.
+Program Components
+Verification and continuous Trust Level monitoring of the agent and operator
+Protection Dashboard, behavioural alerts and evidence preservation
+Priority incident response, issue resolution and digital recovery
+Optional guarantee or regulated insurance cover through qualified partners
+Coverage may include:
+Unauthorized purchases
+Prompt injection attacks
+Identity theft
+Account takeover
+Financial losses
+Legal expenses
+Digital restoration
+Incident response
+Pricing
+Annual membership, protection premium or bundled Plus tier
+Typical range
+€20–300 per year
+depending on:
+AI Agent Trust Level
+Coverage amount
+User risk profile
+Only AI agents and actions that meet defined Trust Level, identity and risk requirements qualify for financial coverage. The program can be sold standalone or bundled into #trstd Plus.
+Monetization model
+Recurring membership fee for monitoring, alerts and assistance
+Risk-based annual premium or guarantee fee for financial coverage
+Optional transaction fee for protected high-value or autonomous actions
+Partner revenue from insurers, payment providers, wallets and agent platforms
+The free #trstd App and Login form the acquisition layer. As users delegate more actions to AI, protection creates a recurring direct relationship and generates permissioned trust, behaviour and incident data that strengthen the Trust Graph.
+Commercial Economics
+Revenue potential should be modelled as active AI Agent Users × conversion into protection × annual net ARPU. Net contribution equals membership fees, risk premiums, transaction fees and partner commissions minus claims, risk-transfer, distribution and service costs.
+Key metrics
+Activation and conversion from free AI Agent User to Protection member
+Protection attach rate per connected or active AI agent
+Annual gross and net ARPU
+Renewal rate, churn and engagement
+Incident frequency, loss ratio and cost per resolved incident
+
+7. KYC / KYB Verification
+Target customer
+AI Agent Operators, Brands, marketplaces and participating trust-infrastructure providers.
+Value proposition
+Identity verification increases the trustworthiness of operators and their AI agents.
+Go-to-Market Delivery Model
+In the first phase, KYC and KYB verification is purchased from one or more specialised third-party providers through an API integration. This accelerates time to market, provides jurisdictional coverage and reduces the initial compliance and operational burden.
+The verification provider performs document, identity, business-register, liveness, AML or sanctions checks as contracted.
+#trstd owns the customer relationship, verification journey, trust policies, provider orchestration and resulting Trust Status.
+Provider evidence is incorporated into the Trust Graph according to #trstd governance, retention and privacy requirements.
+Path to Internal Capability
+At a later stage, #trstd can selectively build verification capabilities internally where volume, unit economics, data advantage, service quality or strategic control justify the investment. Commodity data sources and jurisdiction-specific checks may continue to be sourced from partners in a hybrid model.
+Internalisation is therefore a staged business decision rather than a prerequisite for launch. The first capabilities to internalise should be orchestration, policy logic, evidence governance, fraud detection and the translation of verification results into dynamic Trust Levels.
+Verified operators receive higher reputation signals and can unlock additional trust services.
+Pricing
+Cost-plus per verification
+Standard KYC
+Indicative third-party cost: €0.50–2
+KYC + AML
+Indicative third-party cost: €1–3
+KYB
+Indicative third-party cost: €5–50
+The customer price is the verified third-party cost plus a #trstd orchestration and service margin. Enterprise customers may additionally pay a platform fee for workflows, policy configuration, audit evidence, provider routing, monitoring, support and SLAs. Supplier costs and margins must be validated before launch.
+
+8. Trust Intelligence API
+Target customer
+AI platforms, LLM providers, browsers, marketplaces and enterprise software vendors.
+Value proposition
+Machine-readable trust information.
+Examples:
+Merchant Trust Score
+Agent Trust Score
+Reputation
+Verification status
+Historical behaviour
+Fraud indicators
+Pricing
+Core trust lookup and basic protocol access remain free under published fair-use limits.
+Premium API Value
+High-volume and low-latency access with SLA
+Enriched and historical trust signals
+Bulk monitoring, revocation webhooks and incident feeds
+Private datasets, custom policies and dedicated support
+Enterprise usage, annual licence or strategic-partner model
+Possible models
+Per API call
+Per 1,000 requests
+Annual enterprise licence
+
+Revenue Priorities
+The commercial model should be planned in the following order:
+1. Brand #trstd Plus: recurring revenue for AI control, analytics, assurance and operational trust intelligence.
+2. Marketplace and platform enterprise services: recurring and usage-based revenue for governance, integration and policy enforcement.
+3. Seller Protection and other transaction services: risk- and volume-based revenue tied to protected commerce.
+4. AI Agent Protection Program: recurring B2C membership, risk premiums and optional transaction revenue for protected AI actions.
+5. Verification and attestation: initially cost-plus revenue using third-party KYC/KYB providers, with selective internalisation as scale and strategic value justify it.
+6. Premium Trust Intelligence: enterprise revenue for scale, enrichment, history and SLAs.
+7. AI Operator Plus: strategic upside, but not a required assumption in the conservative base case.
+
+Ecosystem and Distribution Strategy
+#trstd should complement—not compete with—commerce protocols such as UCP. Product, cart and payment protocols enable transactions; #trstd supplies the independent trust, feedback and revocation layer that protects Brands, People and platforms.
+The market should be built through a coalition of AWS, leading European Brands and marketplaces, payment providers, insurers and infrastructure partners. A relevant US anchor partner is required to participate in agentic-commerce dynamics early and to accelerate global adoption.
+Partner models include free pilots, reference integrations, joint market development, reciprocal data contribution, co-selling, embedded distribution and revenue sharing.
+
+Why Freemium Matters
+The success of #trstd depends on network effects.
+Trust cannot be created in isolation. It becomes more accurate as more participants contribute data and interact with one another.
+The objective of the free tier is therefore to remove every barrier to adoption.
+People receive immediate protection.
+Brands gain immediate visibility and verifiable trust.
+AI agents can immediately establish a reputation.
+AI operators can integrate the protocol at no cost.
+Without a large ecosystem, there is no meaningful Trust Graph.
+
+The #trstd Flywheel
+Free services
+        │
+        ▼
+More People
+More Brands
+More AI Agents
+More AI Operators
+More Marketplaces and Trust Infrastructure Partners
+        │
+        ▼
+More Trust Interactions
+        │
+        ▼
+More Data Trails
+        │
+        ▼
+Better Behaviour Analysis
+        │
+        ▼
+More Accurate Trust Levels
+        │
+        ▼
+Higher Trust
+Lower Fraud
+Lower Risk
+        │
+        ▼
+Premium Trust Services
+(Seller Protection,
+AI Protection,
+Trust Intelligence,
+KYC/KYB)
+        │
+        ▼
+Revenue
+        │
+        ▼
+Investment into better Trust Infrastructure
+        │
+        └──────────────────────────────┐
+                                       │
+                                       ▼
+                          Better free services
+                          attracting even more users
+The Strategic Insight
+The most valuable asset of #trstd is not the software, the protocol, or the insurance products. It is the continuously growing Trust Graph built from real-world interactions between people, brands, and AI agents.
+Every interaction generates a Data Trail. These Data Trails enable dynamic Trust Levels that evolve over time based on observed behaviour. Trust is not a static certificate but an earned and continuously updated reputation.
+The flywheel converts free participation into stronger Trust Intelligence and premium revenue that funds the ecosystem.

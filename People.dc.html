@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<script src="uc-theme.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface-default); font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  /* Shared type scale across all hub pages — keep these in sync when changing one. */
+  h1 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(36px, 4.4vw, 64px); max-width: 900px; }
+  h2 { font-family: "Wix Madefor Display", sans-serif; font-weight: 400; margin: 0; color: var(--text-display); letter-spacing: -0.015em; line-height: 1.18; font-size: clamp(26px, 2.6vw, 36px); }
+  h1 strong, h2 strong { font-weight: 700; }
+  @keyframes trstd-secret-flip {
+    0%   { filter: blur(0px);   transform: scale(1); }
+    25%  { filter: blur(6px);   transform: scale(0.96); }
+    50%  { filter: blur(6px);   transform: scale(0.92); }
+    75%  { filter: blur(6px);   transform: scale(0.96); }
+    100% { filter: blur(0px);   transform: scale(1); }
+  }
+</style>
+</helmet>
+
+<dc-import name="SiteNav" style="position:fixed;left:0;right:0;top:0;z-index:200" active="people" hint-size="100%,72px"></dc-import>
+
+<main id="main" tabindex="-1" style="padding-top:73px">
+  <section style="position:relative;overflow:hidden;background:linear-gradient(180deg,var(--brand-blue-25) 0%,var(--surface-default) 100%);border-bottom:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:64px 24px 0;display:grid;grid-template-columns:{{ heroCols }};gap:40px;align-items:end">
+    <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start;align-self:start;padding-bottom:72px">
+      <h1>We&nbsp;protect you from&nbsp;fakes.</h1>
+      <p style="margin:0;font-size:20px;line-height:1.55;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Know what’s real. #trstd</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <a href="JoinPeople.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join free</a>
+        <a href="JoinPeople.dc.html" data-ripple="" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid var(--primary-main);font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:transparent;color:var(--primary-main)" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Log in</a>
+      </div>
+      <div style="font-size:13px;color:var(--text-secondary)">Higher Buyer Protection for larger purchases is optional.</div>
+      </div>
+      <div style="display:{{ phoneDisplay }};justify-content:center;align-self:end;padding:0 26px;min-width:0">
+        <div style="position:relative;width:320px;max-width:100%;aspect-ratio:421/840;padding:8px;border-radius:{{ phoneRadius }};background:#101113;box-shadow:0 18px 40px -18px rgba(16,24,40,0.45);margin-bottom:-120px">
+          <div style="position:relative;width:100%;height:100%;border-radius:{{ screenRadius }};overflow:hidden;background:#024DF0">
+            <img src="uploads/people-app-screen.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
+            <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:{{ statusPad }};font-size:11px;font-weight:600;color:#FFFFFF;letter-spacing:0.01em">
+              <span>{{ clock }}</span>
+              <span style="display:flex;align-items:center;gap:{{ statusGap }}">
+                <sc-for list="{{ statusIcons }}" as="ic" hint-placeholder-count="3">
+                  <span class="material-symbols-rounded" style="font-size:12px">{{ ic }}</span>
+                </sc-for>
+              </span>
+            </div>
+            <div style="display:{{ islandDisplay }};position:absolute;left:50%;top:0;transform:translateX(-50%);width:45%;height:20px;border-radius:0 0 12px 12px;background:#101113"></div>
+            <div style="display:{{ holeDisplay }};position:absolute;left:50%;top:8px;transform:translateX(-50%);width:10px;height:10px;border-radius:var(--radius-full);background:#101113"></div>
+          </div>
+          <div style="position:absolute;left:-26px;right:-26px;top:64px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(246,248,252,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -10px rgba(16,24,40,0.35)">
+            <img src="assets/trstd-app-icon.svg" alt="" style="width:36px;height:36px;flex:none;border-radius:9px">
+            <div style="display:flex;flex-direction:column;gap:1px;min-width:0;flex:1">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                <span style="font-size:12px;font-weight:700;color:#101113">#trstd Login</span>
+                <span style="font-size:10px;color:var(--text-secondary)">now</span>
+              </div>
+              <div style="font-size:12px;line-height:1.35;color:#101113;white-space:nowrap">✅ This website is verified.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1360px;margin:0 auto;padding:24px 24px 96px">
+      <div id="know-whats-real" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch;white-space:pre-wrap">Looks can be copied.
+<strong>Your #trstd Secret can’t.</strong></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start;padding-top:8px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Logos, websites, reviews and trust signals can be copied. #trstd Login gives a genuine website something a fake cannot simply reproduce: the ability to show your personal #trstd Secret.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Ask the website to prove itself before you share personal information, log in or make a payment. If the Secret shown matches yours, you know the website is verified.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Your Secret is not a password and you never enter it on a website. The website does not know it. #trstd provides it securely when you ask the website to prove itself.</p>
+          </div>
+        </div>
+        <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:20px;width:100%;padding-top:16px">
+          <h3 style="margin:0;font-size:15px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-primary)">Get started in three steps</h3>
+          <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin:0;padding:0;list-style:none">
+            <sc-for list="{{ startSteps }}" as="s" hint-placeholder-count="3">
+              <li style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:2px solid var(--primary-main)">
+                <span style="font-size:14px;font-weight:700;color:var(--primary-main)">{{ s.n }}</span>
+                <span style="font-size:17px;color:var(--text-primary)">{{ s.title }}</span>
+                <span style="font-size:15px;line-height:1.55;color:var(--text-secondary);text-wrap:pretty">{{ s.body }}</span>
+                <div style="padding-top:4px">{{ s.flip }}</div>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+      </div>
+      <div id="the-app" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch;white-space:pre-wrap"><span data-om-id="be214e23:60">Your trust.</span>
+In&nbsp;your&nbsp;hands. <b>The&nbsp;#trstd&nbsp;App.</b></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start;padding-top:8px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The #trstd App brings your personal trust tools together in one place: your #trstd Secret and identity, notifications and Buyer Protections.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Check whether a website is genuine, keep trusted interactions in view and manage your account wherever you are.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Find trustworthy shops for your needs and, when in doubt, check domains with Fake Radar.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The App makes #trstd easier in everyday use: get notified when you return to a participating website and sign in with a passkey using face recognition, fingerprint or your device PIN instead of an email PIN.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+            <h3 style="margin:0;font-size:15px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-primary)">Get the #trstd App</h3>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Open the App to create your #trstd account or log in.</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:6px 0 2px">
+              <img src="assets/qr-app-login.svg" alt="QR code to install the #trstd App" style="display:{{ qrDisplay }};width:150px;height:150px;background:#FFFFFF">
+              <div style="display:flex;flex-direction:{{ badgeOrder }};gap:14px">
+                <a href="https://apps.apple.com/de/app/trstd-by-trusted-shops/id6480125768" target="_blank" rel="noopener" style="display:{{ appleBadge }};line-height:0" style-hover="opacity:0.86">
+                  <img src="assets/badge-app-store.svg" alt="Download on the App Store" style="display:block;width:136px;height:41px">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.trstd.consumer_account&amp;hl=de" target="_blank" rel="noopener" style="display:{{ playBadge }};line-height:0" style-hover="opacity:0.86">
+                  <img src="assets/badge-google-play.svg" alt="Get it on Google Play" style="display:block;width:136px;height:41px">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:40px;padding-top:24px;border-top:1px solid var(--divider-default)">
+          <sc-for list="{{ appFeatures }}" as="f" hint-placeholder-count="6">
+            <div style="display:flex;gap:16px;padding:24px 0">
+              <span style="flex:none;display:{{ f.iconDisplay }};font-size:26px;color:var(--primary-main)" class="material-symbols-rounded">{{ f.icon }}</span>
+              <img src="assets/trustmark.svg" alt="" style="display:{{ f.markDisplay }};flex:none;width:30px;height:30px;margin:-2px 0">
+              <svg viewBox="0 0 64 64" width="27" height="27" aria-hidden="true" style="display:{{ f.starDisplay }};flex:none;margin-top:1px"><path d="M63.0302 22.7744C64.202 26.381 62.2286 30.2549 58.622 31.4268L42.7939 36.5693L52.5752 50.0332C54.8042 53.1012 54.1245 57.395 51.0566 59.624C47.9888 61.8529 43.6949 61.1731 41.4658 58.1055L31.6836 44.6406L21.9013 58.1045C19.6723 61.1725 15.3785 61.853 12.3105 59.624C9.24266 57.3951 8.56235 53.1012 10.791 50.0332L20.5732 36.5693L4.74606 31.4268C1.13947 30.2548 -0.834007 26.381 0.337852 22.7744C1.50981 19.1679 5.38361 17.1944 8.9902 18.3662L24.8173 23.5088V6.86621C24.8175 3.07408 27.8924 6.63043e-07 31.6845 0C35.4766 0.000156014 38.5506 3.07418 38.5507 6.86621V23.5078L54.3779 18.3652C57.9845 17.1934 61.8584 19.1678 63.0302 22.7744Z" fill="#C24E00" stroke="var(--neutral-silver-400)" stroke-width="2"></path></svg>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+                  <span style="font-size:17px;font-weight:700;color:var(--text-primary)">{{ f.title }}</span>
+                  <sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:var(--radius-full);background:var(--neutral-container);font-size:12px;letter-spacing:0.04em;color:var(--neutral-silver-500)">Coming soon</span>
+                  </sc-if>
+                </div>
+                <p style="margin:0;font-size:15px;line-height:1.55;color:var(--text-secondary);max-width:38ch;text-wrap:pretty">{{ f.body }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div id="behaviour" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch;white-space:pre-wrap"><strong>Identity <span style="font-weight: normal;">tells you who.</span>
+Behaviour <span style="font-weight: normal;">tells you whether to&nbsp;trust.</span></strong></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-top:8px">
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">At #trstd, trust starts with identity. Knowing that a website is genuine is a good beginning, but it isn’t enough. Trust grows through behaviour and the evidence created by real interactions.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">The trust information you see on #trstd is backed by verifiable evidence. Reviews are based on genuine experiences. Shops awarded the Trusted Shops Trustmark are verified and certified and offer Buyer Protection with a Money-Back Guarantee.</p>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">And when #trstd Login shows your personal #trstd Secret, you know you’re interacting with the genuine website behind that trust information.</p>
+        </div>
+      </div>
+      <div id="verified-providers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px;padding:56px 0;border-bottom:1px solid var(--divider-default);scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch">Find what you need.
+From <b>real, verified websites</b>.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start;padding-top:8px">
+          
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Looking for a product or service? Find it on genuine and verified websites.</p>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Explore Brands that match your needs and see their #trstd Profile with reviews, reputation and other available trust information before you decide.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;width:100%;max-width:620px">
+            <label for="vp-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">What are you looking for?</label>
+            <input id="vp-q" type="search" value="{{ query }}" onInput="{{ onQuery }}" onKeyDown="{{ onKey }}" placeholder="What are you looking for?" style="flex:1 1 260px;min-width:0;height:var(--size-50);padding:0 18px;border:1px solid var(--divider-default);border-radius:var(--radius-full);background:var(--surface-default);font-family:'Wix Madefor Text',sans-serif;font-size:17px;color:var(--text-primary)">
+            <button onClick="{{ onSearch }}" data-ripple="" style="--ripple-ink:var(--primary-contrast-text);display:inline-flex;align-items:center;height:var(--size-50);padding:0 var(--space-24);border:none;border-radius:var(--radius-full);background:var(--primary-main);font-family:'Wix Madefor Text',sans-serif;font-size:16px;color:var(--primary-contrast-text);cursor:pointer" style-hover="background:var(--primary-hover)">Search</button>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary)"><b>Take the search with you. It’s in the #trstd App.</b></p>
+        </div>
+      </div>
+      <div id="fake-radar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px 64px;padding:56px 0;scroll-margin-top:96px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="max-width:20ch;white-space:pre-wrap">Interested in a website, but can’t find #trstd Login?</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:8px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <p style="margin:0;font-size:17px;line-height:1.6;color:var(--text-secondary);max-width:min(62ch,620px);text-wrap:pretty">Still want to go ahead? At least check whether we know of any warnings.</p>
+            
+          </div>
+          <a href="{{ fakeRadarHref }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-size:17px;color:var(--primary-main);text-decoration:none" style-hover="color:var(--primary-hover)">Check for warnings<span class="material-symbols-rounded" style="font-size:20px">arrow_outward</span></a>
+        </div>
+      </div>
+      
+      
+      
+  </section>
+
+  <section id="faq" style="background:var(--surface-default);border-top:1px solid var(--divider-default)">
+    <div style="max-width:1360px;margin:0 auto;padding:clamp(56px,7vw,112px) 24px">
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start">
+        <div style="flex:1 1 260px;max-width:400px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;position:{{ faqHeadPos }};top:112px">
+          <h2 style="font-size:clamp(26px,2.8vw,40px);max-width:34ch">Questions about
+#trstd for People?</h2>
+        </div>
+        <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="background:{{ f.bg }};border:1px solid {{ f.border }};border-radius:{{ f.radius }};overflow:hidden;transition:background 320ms cubic-bezier(0.2,0,0,1),border-color 320ms cubic-bezier(0.2,0,0,1),border-radius 420ms cubic-bezier(0.34,1.56,0.64,1)">
+              <button onClick="{{ f.onToggle }}" aria-expanded="{{ f.expanded }}" data-ripple="" style="--ripple-ink:var(--primary-main);width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 18px 18px 24px;background:none;border:none;cursor:pointer;font-family:'Wix Madefor Display',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--text-display);text-align:left">
+                {{ f.q }}
+                <span style="flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-full);background:{{ f.iconBg }};color:{{ f.iconFg }};transform:rotate({{ f.rot }}deg);transition:transform 420ms cubic-bezier(0.34,1.56,0.64,1),background 320ms cubic-bezier(0.2,0,0,1),color 320ms ease">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+                </span>
+              </button>
+              <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows 420ms cubic-bezier(0.34,1.56,0.64,1)">
+                <div style="overflow:hidden">
+                  <div style="font-size:16px;line-height:1.65;color:var(--text-secondary);max-width:min(78ch,760px);padding:0 24px 24px;text-wrap:pretty">{{ f.a }}</div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,900px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FAQS = [
+  {
+    "q": "What does #trstd cost me?",
+    "a": "Nothing. A basic membership is free. Paid plans add advanced services — trust itself is earned, never bought. A PLUS membership adds a higher buyer protection in ecommerce, for example for German shoppers from €100 each purchase up to €20,000."
+  },
+  {
+    "q": "What is the #trstd Secret?",
+    "a": "A personal combination of your first name, a date that matters to you and a favourite colour. When a site is asked to show it and does so correctly, you know the site is genuine."
+  },
+  {
+    "q": "How does that protect me from fake shops?",
+    "a": "A lookalike site cannot reproduce your authenticated proof. One click is enough to check — no technical knowledge needed."
+  },
+  {
+    "q": "What happens to my data?",
+    "a": "#trstd shares the decision and the proof, not the dossier. Evidence is handled as categories and value bands rather than raw personal data."
+  },
+  {
+    "q": "Do I need the app?",
+    "a": "The #trstd App is the easiest way to carry your Secret and your profile with you, but the Login works in the browser too."
+  }
+];
+
+/* Identity pill. Ten people, ten locales, ten date formats — the varied
+   formats are the point: the Secret is personal, not a template. The content
+   swaps at 270° while the pill is fully blurred, so a new identity emerges
+   rather than a card flipping over. */
+const IDENTITIES = [
+  { hi: "Bonjour,", name: "Marie",  date: "11/03/1990", c: "#00A096" },
+  { hi: "Hola,",    name: "María",  date: "25/07/1985", c: "#D80000" },
+  { hi: "Hallo,",   name: "Max",    date: "03.12.1992", c: "#2F8C31" },
+  { hi: "Hello,",   name: "James",  date: "18/09/1988", c: "#213BBD" },
+  { hi: "Ciao,",    name: "Sofia",  date: "07/04/1995", c: "#8918E2" },
+  { hi: "Hej,",     name: "Erik",   date: "1991-01-22", c: "#EC6300" },
+  { hi: "Olá,",     name: "Pedro",  date: "14/06/1987", c: "#D000BA" },
+  { hi: "Dag,",     name: "Jan",    date: "30-11-1993", c: "#D4B00D" },
+  { hi: "Hei,",     name: "Ingrid", date: "09.08.1996", c: "#D9005E" },
+  { hi: "Salut,",   name: "Luc",    date: "16.02.1989", c: "#1BC600" }
+];
+const D = { hold: 1500, grey: 0, decay: 440, shrink: 0, swap: 30, grow: 560, datein: 220 };
+const GREY = "var(--neutral-silver-400)";
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#@%&$*!?/\\<>+=";
+const scr = (str, k) => str.slice(0, k) + (k < str.length ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : "");
+
+function TrstdSecretFlip() {
+  const [i, setI] = React.useState(0);
+  const [phase, setPhase] = React.useState("hold");
+  const [text, setText] = React.useState(IDENTITIES[0].hi + " " + IDENTITIES[0].name);
+  const [metrics, setMetrics] = React.useState({ widths: [], h: 34, inner: 0 });
+  const pill = React.useRef(null), ruler = React.useRef(null);
+
+  /* Every date is measured once, hidden. Knowing all widths up front lets the
+     badge animate its real width — scaling it would squash the rounded caps
+     and the collapsed state would never be a true circle. */
+  React.useLayoutEffect(() => {
+    if (!ruler.current || !pill.current) return;
+    const spans = Array.prototype.slice.call(ruler.current.children);
+    const widths = spans.map(el => el.offsetWidth);
+    const h = spans.length ? spans[0].offsetHeight : 34;
+    const inner = pill.current.clientWidth - 6;
+    if (widths.length && (widths[0] !== metrics.widths[0] || inner !== metrics.inner || h !== metrics.h)) {
+      setMetrics({ widths: widths, h: h, inner: inner });
+    }
+  });
+
+  React.useEffect(() => {
+    const p = IDENTITIES[i], full = p.hi + " " + p.name;
+    let id;
+    if (phase === "decay") {
+      // The letters clear in the first half of the move, so nothing is left
+      // behind the badge as it slides across.
+      let k = full.length;
+      const tick = setInterval(() => {
+        k -= 1;
+        if (k <= 0) { clearInterval(tick); setText(""); }
+        else setText(scr(full, k));
+      }, Math.max(8, (D.decay * 0.45) / Math.max(full.length, 1)));
+      const done = setTimeout(() => setPhase("shrink"), D.decay);
+      return () => { clearInterval(tick); clearTimeout(done); };
+    }
+    if (phase === "grow") {
+      let k = 0;
+      id = setInterval(() => {
+        k += 1;
+        if (k >= full.length) { clearInterval(id); setText(full); setPhase("datein"); }
+        else setText(scr(full, k));
+      }, Math.max(14, D.grow / Math.max(full.length, 1)));
+      return () => clearInterval(id);
+    }
+    const next = { hold: "grey", grey: "decay", shrink: "swap", swap: "grow", datein: "hold" }[phase];
+    id = setTimeout(() => {
+      if (phase === "shrink") setI(v => (v + 1) % IDENTITIES.length);
+      setPhase(next);
+    }, D[phase]);
+    return () => clearTimeout(id);
+  }, [phase, i]);
+
+  const p = IDENTITIES[i];
+  const shifted = phase === "decay" || phase === "shrink" || phase === "swap";
+  // The badge narrows to a circle on the same move that carries it left.
+  const collapsed = phase === "decay" || phase === "shrink" || phase === "swap";
+  const natural = metrics.widths[i] || 0;
+  const width = collapsed ? metrics.h : natural;
+  const travel = Math.max(0, metrics.inner - width - 3);
+  const grey = phase === "grey" || phase === "decay" || phase === "shrink" || phase === "swap";
+  const colour = grey ? GREY : p.c;
+  // The date fades and the badge starts travelling on the same beat as the
+  // colour drain — nothing waits on the greying.
+  const dateOn = phase === "hold" || phase === "datein";
+  const EASE = {
+    hold: "240ms ease", grey: "280ms ease", decay: "380ms cubic-bezier(0.4,0,0.2,1)",
+    shrink: "260ms ease-in-out", swap: "0ms linear", grow: "560ms cubic-bezier(0.2,0.8,0.2,1)",
+    datein: "220ms ease"
+  }[phase];
+  const el = React.createElement;
+
+  return el("div", { style: { width: "100%", maxWidth: 780, userSelect: "none" }, "aria-hidden": "true" },
+    el("div", {
+      ref: pill,
+      style: {
+        position: "relative", display: "flex", alignItems: "center", width: "100%", overflow: "hidden",
+        border: "3px solid " + colour, borderRadius: 9999, background: "var(--surface-default)",
+        transition: "border-color " + EASE
+      }
+    },
+      el("div", {
+        style: {
+          flex: "1 1 auto", minWidth: 0, padding: "8px 8px 8px 14px",
+          font: "600 clamp(14px,1.5vw,18px)/1.15 'Wix Madefor Display', sans-serif",
+          color: colour, whiteSpace: "nowrap", overflow: "hidden",
+          transition: "color " + EASE
+        }
+      }, text || "\u00a0"),
+      el("div", {
+        style: {
+          flex: "none", margin: "3px 3px 3px 0", height: metrics.h, width: width || undefined,
+          display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
+          borderRadius: 9999, background: colour, color: "#FFFFFF",
+          font: "600 clamp(13px,1.3vw,16px)/1.15 'Wix Madefor Display', sans-serif",
+          whiteSpace: "nowrap",
+          transform: "translateX(" + (shifted ? -travel : 0) + "px)",
+          transition: "transform " + EASE + ", width " + EASE + ", background " + EASE
+        }
+      }, el("span", {
+        style: { opacity: dateOn ? 1 : 0, transition: "opacity " + EASE }
+      }, p.date)),
+      el("div", {
+        ref: ruler, "aria-hidden": "true",
+        style: {
+          position: "absolute", visibility: "hidden", pointerEvents: "none", top: 0, left: 0,
+          display: "flex", gap: 0
+        }
+      }, IDENTITIES.map((x, n) => el("span", {
+        key: n,
+        style: {
+          padding: "8px 14px", whiteSpace: "nowrap",
+          font: "600 clamp(13px,1.3vw,16px)/1.15 'Wix Madefor Display', sans-serif"
+        }
+      }, x.date)))
+    )
+  );
+}
+
+/* #trstd Login badge, animated. Same artwork as the one in the top navigation,
+   scaled to the height of the Secret pill: the knob slides across, the track
+   fills, the e-mark inverts. On with ease-in-out, off snapping back fast. */
+const LOGIN_E = "M13.4688 12.5199C12.5502 13.8811 11.2642 15.1253 9.5607 15.1253C7.74864 15.1253 6.68817 13.9897 6.68817 12.1525C6.68817 9.17976 8.89268 6.2654 11.9824 6.2654C13.0178 6.25705 14.4208 6.67457 14.4208 7.9355C14.4208 10.1901 10.8884 10.9417 9.15153 11.3926C9.08473 11.7266 9.04306 12.1191 9.03471 12.5199C9.03471 13.3049 9.45216 14.0231 10.3123 14.0231C11.4312 14.0231 12.3248 12.9458 12.9845 12.1442L13.4688 12.5199ZM12.5085 7.66833C12.5085 7.20905 12.2496 6.84999 11.7736 6.84999C10.3373 6.84999 9.59417 9.64734 9.3186 10.7413C10.6547 10.3404 12.5085 9.24657 12.5085 7.66833Z";
+const ON_MS = 620, HOLD_ON = 1800, OFF_MS = 180, HOLD_OFF = 1000;
+
+function TrstdLoginToggle() {
+  const [on, setOn] = React.useState(false);
+  const timers = React.useRef([]);
+
+  React.useEffect(() => {
+    const t = setTimeout(() => setOn(v => !v), on ? ON_MS + HOLD_ON : OFF_MS + HOLD_OFF);
+    timers.current.push(t);
+    return () => clearTimeout(t);
+  }, [on]);
+
+  const el = React.createElement;
+  const ms = on ? ON_MS : OFF_MS;
+  const ease = on ? "cubic-bezier(0.4,0,0.2,1)" : "cubic-bezier(0.16,1,0.3,1)";
+  const t = "all " + ms + "ms " + ease;
+  return el("svg", {
+    viewBox: "0 0 33 21", height: 44, width: 69, role: "img",
+    "aria-label": on ? "#trstd Login active" : "#trstd Login not active",
+    style: { display: "block", overflow: "visible" }
+  },
+    el("rect", {
+      x: 0.7, y: 0.7, width: 31.08, height: 19.48, rx: 9.74, strokeWidth: 1.4,
+      style: { fill: on ? "#024DF0" : "transparent", stroke: on ? "#024DF0" : "#000000", transition: t }
+    }),
+    el("g", { style: { transform: on ? "translateX(11.3976px)" : "translateX(0px)", transition: t } },
+      el("circle", {
+        cx: 10.6398, cy: 10.44, r: 9.5, strokeWidth: 1.4,
+        style: { fill: on ? "#FFFFFF" : "transparent", stroke: on ? "transparent" : "#000000", transition: t }
+      }),
+      // Active state: the white knob carries a blue ring on the inside, the
+      // same weight as the outline it replaces.
+      el("circle", {
+        cx: 10.6398, cy: 10.44, r: 8.8, fill: "none", strokeWidth: 1.4,
+        style: { stroke: "#024DF0", opacity: on ? 1 : 0, transition: t }
+      }),
+      el("path", { d: LOGIN_E, style: { fill: on ? "#024DF0" : "#000000", transition: t } })
+    )
+  );
+}
+
+class Component extends DCLogic {
+  state = { query: "", openFaq: null, w: typeof window !== "undefined" ? window.innerWidth : 1440 };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener("resize", this._onResize);
+  }
+  componentWillUnmount() { window.removeEventListener("resize", this._onResize); }
+
+  osName() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  isApple() {
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    if (/Android/i.test(ua)) return false;
+    return /Mac/i.test(plat) || /Macintosh/i.test(ua);
+  }
+
+  phoneVals() {
+    const apple = this.isApple();
+    const d = new Date();
+    return {
+      phoneDisplay: this.state.w >= 1024 ? "flex" : "none",
+      heroCols: this.state.w >= 1024 ? "minmax(0,1fr) 372px" : "minmax(0,1fr)",
+      faqHeadPos: this.state.w >= 1024 ? "sticky" : "static",
+      phoneRadius: apple ? "38px" : "30px",
+      screenRadius: apple ? "30px" : "23px",
+      statusPad: apple ? "12px 20px 0" : "8px 14px 0",
+      statusGap: apple ? "5px" : "4px",
+      islandDisplay: apple ? "block" : "none",
+      holeDisplay: apple ? "none" : "block",
+      clock: d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      statusIcons: apple
+        ? ["signal_cellular_alt", "wifi", "battery_full"]
+        : ["network_cell", "wifi", "battery_android_full"]
+    };
+  }
+
+  /* The shop search lives on trustedshops.*, split by top-level domain. The
+     section only collects the term; routes.js picks the domain for the page
+     language and .eu stands in wherever a market has no own domain. */
+  runSearch() {
+    const term = this.state.query.trim();
+    if (!term) { const el = document.getElementById("vp-q"); if (el) el.focus(); return; }
+    const R = window.TrstdRoutes;
+    const url = R && R.shopSearch
+      ? R.shopSearch(term)
+      : "https://www.trustedshops.eu/shops/?q=" + encodeURIComponent(term);
+    window.open(url, "_blank", "noopener");
+  }
+
+  renderVals() {
+    const open = this.state.openFaq;
+    const os = this.osName();
+    return {
+      appFeatures: [
+        { mark: "trustmark", title: "Buyer Protections", body: "Keep track of your Money-Back Guarantees from purchases at shops awarded the Trusted Shops Trustmark.", soon: false },
+        { mark: "star", title: "Your Reviews", body: "See replies to your Reviews and how helpful others found them.", soon: false },
+        { icon: "badge", title: "Your #trstd Identity", body: "Manage your #trstd Secret and identity, and set up convenient sign-in options such as passkeys.", soon: false },
+        { icon: "notifications", title: "Notifications", body: "Know when you return to participating websites and when something needs your attention.", soon: false },
+        { icon: "storefront", title: "Shop finder", body: "Find what you need on real, verified websites.", soon: false },
+        { icon: "smart_toy", title: "AI agents to support you", body: "Let trusted agents support you and keep their activity in view.", soon: true }
+      ].map(f => ({
+        ...f,
+        icon: f.icon || "",
+        iconDisplay: f.mark ? "none" : "block",
+        markDisplay: f.mark === "trustmark" ? "block" : "none",
+        starDisplay: f.mark === "star" ? "block" : "none"
+      })),
+      query: this.state.query,
+      fakeRadarHref: (window.TrstdRoutes && window.TrstdRoutes.fakeRadar)
+        ? window.TrstdRoutes.fakeRadar()
+        : "https://www.trustedshops.eu/fake-shops/",
+      onQuery: e => this.setState({ query: e.target.value }),
+      onKey: e => { if (e.key === "Enter") this.runSearch(); },
+      onSearch: () => this.runSearch(),
+      // Apple platforms lead with the App Store badge, everything else with Play.
+      // On a phone only the store that device can actually install from is shown;
+      // the QR is for desktop, where scanning is the point.
+      qrDisplay: os === "ios" || os === "android" ? "none" : "block",
+      badgeOrder: this.isApple() ? "column" : "column-reverse",
+      appleBadge: os === "android" ? "none" : "block",
+      playBadge: os === "ios" ? "none" : "block",
+      startSteps: [
+        { n: "1", title: "Create your #trstd Account", body: "Free. In the App or browser." },
+        { n: "2", title: "Set your #trstd Secret", body: "Your personal signal only genuine websites can show.", flip: React.createElement(TrstdSecretFlip) },
+        { n: "3", title: "Check in with #trstd Login", body: "Let a website prove it’s real before you trust it.", flip: React.createElement(TrstdLoginToggle) }
+      ],
+      ...this.phoneVals(),
+      faqs: FAQS.map((f, i) => {
+        const on = open === i;
+        return {
+          q: f.q, a: f.a, expanded: on ? "true" : "false",
+          bg: "var(--surface-default)",
+          border: on ? "var(--primary-main)" : "var(--divider-default)",
+          radius: on ? "16px" : "24px",
+          rows: on ? "1fr" : "0fr",
+          rot: on ? 135 : 0,
+          iconBg: on ? "var(--primary-main)" : "transparent",
+          iconFg: on ? "var(--primary-contrast-text)" : "var(--primary-main)",
+          onToggle: () => this.setState({ openFaq: on ? null : i })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
