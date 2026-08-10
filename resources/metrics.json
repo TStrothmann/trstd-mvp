@@ -1,0 +1,56 @@
+{
+  "$schema": "Trust metrics for #trstd. One entry per metric, keyed by a stable id.",
+  "$notes": "value is language-independent. label is keyed by locale; en is the default and the fallback for any locale not present. Never hardcode these numbers in a component — read them from here (see i18n.md).",
+  "$defaultLocale": "en",
+  "$updated": "2026-08-06",
+  "metrics": [
+    {
+      "id": "membership-accounts",
+      "value": "30M+",
+      "label": {
+        "en": "membership accounts",
+        "de": "Mitgliedskonten"
+      }
+    },
+    {
+      "id": "registered-platforms",
+      "value": "30K+",
+      "label": {
+        "en": "registered platforms",
+        "de": "registrierte Plattformen"
+      }
+    },
+    {
+      "id": "customer-reviews",
+      "value": "175M+",
+      "label": {
+        "en": "customer reviews",
+        "de": "Kundenbewertungen"
+      }
+    },
+    {
+      "id": "buyer-protections",
+      "value": "800M+",
+      "label": {
+        "en": "buyer protections",
+        "de": "Käuferschutzfälle"
+      }
+    },
+    {
+      "id": "protected-purchases",
+      "value": "€62B+",
+      "label": {
+        "en": "protected purchases",
+        "de": "geschützte Einkäufe"
+      }
+    },
+    {
+      "id": "years-expertise",
+      "value": "25+",
+      "label": {
+        "en": "years of trust expertise",
+        "de": "Jahre Trust-Expertise"
+      }
+    }
+  ]
+}

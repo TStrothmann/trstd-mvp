@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/colors_and_type.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="_ds/trstd-core-from-repo-a6fbe485-515c-40cd-b263-26e5883ec15b/_ds_bundle.js"></script>
+<script src="ripple.js"></script>
+<script src="params.js"></script>
+<!-- Consent banner styling, injected from our side into the CMP's shadow root.
+     The same file pastes 1:1 into Usercentrics Admin → Appearance → Custom CSS
+     once Legal signs it off; then uc-theme.js can be removed. -->
+<script src="uc-theme.js"></script>
+<!-- Usercentrics Consent Management, loaded through the live trstd.com GTM container -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PZ5LG2HT');
+/* The consent layer speaks whatever language the page is actually rendered in.
+   routes.js resolves that once (requested locale, English where the page has no
+   translation) and writes it to html lang; this reads it back, so there is no
+   second detection or fallback rule to keep in sync. */
+function trstdUiLang() {
+  var R = window.TrstdRoutes;
+  return (R && R.resolvedLocale && R.resolvedLocale()) ||
+    (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+}
+window.UC_UI_LANGUAGE = trstdUiLang();
+window.addEventListener('UC_UI_INITIALIZED', function(){
+  try { if (window.UC_UI && window.UC_UI.updateLanguage) window.UC_UI.updateLanguage(trstdUiLang()); } catch (e) {}
+});
+window.addEventListener('hashchange',function(){
+  if (location.hash === '#uc-corner-modal-show' && window.UC_UI && window.UC_UI.showSecondLayer) window.UC_UI.showSecondLayer();
+});
+</script>
+<style>
+  body { margin: 0; font-family: "Wix Madefor Text", sans-serif; color: var(--text-primary); }
+  a { color: var(--primary-main); text-decoration: none; }
+  a:hover { color: var(--primary-hover); }
+  * { box-sizing: border-box; }
+  /* Explicit text-flow characters: soft hyphen (&shy; U+00AD), word joiner (U+2060),
+     zero-width space (U+200B), NBSP (U+00A0), narrow NBSP (U+202F) and <wbr> are all honoured.
+     pre-wrap keeps hard line structure; hyphens:manual means only YOUR break points are used. */
+  h1, h2, h3, p, li { hyphens: manual; -webkit-hyphens: manual; }
+  h1, h2, h3 { white-space: pre-wrap; }
+
+  @keyframes flyIn { 0% { opacity: 0; transform: translateY(-10px); } 70% { opacity: 1; transform: translateY(1.5px); } 100% { opacity: 1; transform: none; } }
+</style>
+</helmet>
+<a href="#main" style="position:absolute;left:16px;top:-64px;z-index:400;display:inline-flex;align-items:center;height:48px;padding:0 var(--space-20);border-radius:var(--radius-full);background:var(--primary-main);font-family:'Wix Madefor Text',sans-serif;font-size:16px;color:var(--primary-contrast-text);text-decoration:none;transition:top 160ms ease" style-focus="top:12px;outline:2px solid var(--text-display);outline-offset:2px">Skip to main content</a>
+<header onMouseEnter="{{ barEnter }}" onMouseLeave="{{ barLeave }}" style="position:relative;z-index:200;background:{{ barBg }};backdrop-filter:{{ barBlur }};-webkit-backdrop-filter:{{ barBlur }};border-bottom:1px solid {{ barBorder }};transition:background 260ms ease,border-color 260ms ease,backdrop-filter 260ms ease">
+  <div style="max-width:1360px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;gap:32px">
+    <a href="Home.dc.html" style="font-family:'Wix Madefor Display',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--text-display);flex:none">#trstd</a>
+    <nav style="display:{{ deskDisplay }};align-items:center;gap:2px;flex:1">
+      <sc-for list="{{ hubs }}" as="hub" hint-placeholder-count="5">
+        <a href="{{ hub.href }}" onMouseEnter="{{ hub.onEnter }}" onFocus="{{ hub.onEnter }}" style="display:flex;align-items:center;gap:6px;height:72px;padding:0 12px;font-size:14px;font-weight:500;color:{{ hub.color }};transition:color 160ms ease" style-hover="color:{{ hub.hoverColor }}">{{ hub.label }}<span class="material-symbols-rounded" style="font-size:16px;opacity:0.5;transform:rotate({{ hub.rot }}deg);transition:transform 160ms">expand_more</span></a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;flex:none;margin-left:auto">
+      <a href="JoinBrands.dc.html" data-ripple style="display:{{ loginBtnDisplay }};align-items:center;justify-content:center;gap:8px;height:var(--size-36);padding:0 var(--space-16);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-sm-font-size);font-weight:var(--type-button-sm-font-weight);letter-spacing:var(--type-button-sm-letter-spacing);border-color:var(--primary-main);color:var(--primary-main);background:transparent" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Log in</a>
+      <a href="JoinBrands.dc.html" data-ripple style="display:{{ guestDisplay }};align-items:center;justify-content:center;gap:8px;height:var(--size-36);padding:0 var(--space-16);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-sm-font-size);font-weight:var(--type-button-sm-font-weight);letter-spacing:var(--type-button-sm-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join free</a>
+      <a href="TBD.dc.html" data-ripple style="display:{{ memberDisplay }};align-items:center;gap:10px;height:var(--size-36);padding:0 4px 0 var(--space-12);border-radius:var(--radius-full);border:1px solid var(--divider-default);background:var(--surface-default);color:var(--text-primary);font-size:var(--type-label-md-font-size);font-weight:var(--type-label-lg-font-weight)" style-hover="background:var(--neutral-container);color:var(--text-primary)">
+        {{ accountName }}
+        <span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--primary-on-container);font-size:12px;font-weight:600">{{ accountInitials }}</span>
+      </a>
+      <button onClick="{{ logout }}" data-ripple style="display:{{ memberDisplay }};align-items:center;justify-content:center;height:var(--size-36);padding:0 10px;border:none;border-radius:var(--radius-full);background:transparent;cursor:pointer;font-family:inherit;font-size:var(--type-button-xs-font-size);font-weight:var(--type-button-sm-font-weight);color:var(--text-secondary)" style-hover="background:var(--neutral-container)">Log out</button>
+      <img id="trstd-login-icon" data-trstd-login-icon="" src="{{ loginIcon }}" onClick="{{ loginBadgeAction }}" title="{{ loginTitle }}" alt="{{ loginTitle }}" style="display:block;width:33px;height:21px;margin-left:4px;cursor:pointer">
+      <button onClick="{{ toggleDrawer }}" aria-label="Menu" style="display:{{ mobDisplay }};margin-left:2px;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--outline-default);border-radius:var(--radius-8);background:var(--surface-default);cursor:pointer;color:var(--text-primary)">
+        <span class="material-symbols-rounded">{{ drawerIcon }}</span>
+      </button>
+    </div>
+  </div>
+
+  <sc-if value="{{ panel }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:100%;background:var(--surface-default);box-shadow:0 32px 64px -32px rgba(16,24,40,0.28);animation:flyIn 220ms cubic-bezier(.2,0,0,1);overflow:hidden">
+      <div style="max-width:1360px;margin:0 auto;padding:40px 24px 32px;display:grid;grid-template-columns:{{ panelCols }};gap:20px 48px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+          <div style="font-family:'Wix Madefor Display',sans-serif;font-size:20px;font-weight:600;line-height:1.25;letter-spacing:0;color:var(--text-display);white-space:pre-line">{{ panel.title }}</div>
+          <div style="font-size:13px;line-height:1.55;color:var(--text-secondary);max-width:min(42ch,440px);text-wrap:pretty">{{ panel.sub }}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+            <sc-for list="{{ panel.ctas }}" as="cta" hint-placeholder-count="1">
+              <a href="{{ cta.href }}" data-ripple style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-36);padding:0 var(--space-16);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-sm-font-size);font-weight:var(--type-button-sm-font-weight);letter-spacing:var(--type-button-sm-letter-spacing);color:{{ cta.color }};background:{{ cta.bg }};border-color:{{ cta.border }}" style-hover="background:{{ cta.bgHover }};color:{{ cta.color }}">{{ cta.label }}</a>
+            </sc-for>
+          </div>
+          <div style="font-size:12px;line-height:1.4;color:var(--text-secondary);max-width:34ch">{{ panel.note }}</div>
+        </div>
+        <div style="order:3;display:flex;flex-direction:column;gap:24px">
+          <div style="display:grid;grid-auto-flow:column;grid-template-rows:{{ panel.itemRows }};grid-auto-columns:{{ panel.itemCols }};gap:8px 24px">
+            <sc-for list="{{ panel.items }}" as="item" hint-placeholder-count="6">
+              <a href="{{ item.href }}" style="display:block;padding:12px;border-radius:var(--radius-8);border:1px solid transparent;color:var(--text-primary);transition:background 240ms cubic-bezier(.2,0,0,1),border-color 240ms cubic-bezier(.2,0,0,1)" style-hover="background:{{ panel.accentSoft }};border-color:{{ panel.accentBorder }};color:var(--text-primary)">
+                <div style="font-size:14px;font-weight:600;color:var(--text-display);margin-bottom:3px">{{ item.title }}</div>
+                <div style="font-size:12px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty">{{ item.desc }}</div>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+        <div style="order:2;display:{{ phoneDisplay }};justify-content:center;align-self:end;margin-bottom:{{ phoneCrop }};padding:0 26px;min-width:0">
+          <div style="position:relative;width:{{ phoneW }};aspect-ratio:421/840;padding:8px;border-radius:{{ phoneRadius }};background:#101113;box-shadow:0 18px 40px -18px rgba(16,24,40,0.45)">
+            <div style="position:relative;width:100%;height:100%;border-radius:{{ screenRadius }};overflow:hidden;background:#024DF0">
+              <img src="uploads/people-app-screen.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">
+              <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:{{ statusPad }};font-size:11px;font-weight:600;color:#FFFFFF;letter-spacing:0.01em">
+                <span>{{ clock }}</span>
+                <span style="display:flex;align-items:center;gap:{{ statusGap }}">
+                  <sc-for list="{{ statusIcons }}" as="ic" hint-placeholder-count="3">
+                    <span class="material-symbols-rounded" style="font-size:12px">{{ ic }}</span>
+                  </sc-for>
+                </span>
+              </div>
+              <div style="display:{{ islandDisplay }};position:absolute;left:50%;top:0;transform:translateX(-50%);width:45%;height:20px;border-radius:0 0 12px 12px;background:#101113"></div>
+              <div style="display:{{ holeDisplay }};position:absolute;left:50%;top:8px;transform:translateX(-50%);width:10px;height:10px;border-radius:var(--radius-full);background:#101113"></div>
+            </div>
+            <div style="position:absolute;left:-26px;right:-26px;top:64px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(246,248,252,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -10px rgba(16,24,40,0.35)">
+              <img src="assets/trstd-app-icon.svg" alt="" style="width:36px;height:36px;flex:none;border-radius:9px">
+              <div style="display:flex;flex-direction:column;gap:1px;min-width:0;flex:1">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                  <span style="font-size:12px;font-weight:700;color:#101113">#trstd Login</span>
+                  <span style="font-size:10px;color:var(--text-secondary)">now</span>
+                </div>
+                <div style="font-size:12px;line-height:1.35;color:#101113;white-space:nowrap">✅ This website is verified.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:{{ railBarDisplay }};height:4px;background:var(--primary-container)"></div>
+      <div style="position:relative;z-index:2;display:{{ railDisplay }};background:var(--primary-container);border-top:1px solid var(--primary-container-bold)">
+        <div style="max-width:1360px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px">
+          <sc-for list="{{ panel.rail }}" as="r" hint-placeholder-count="4">
+            <a href="{{ r.href }}" style="font-size:13px;font-weight:500;color:var(--primary-on-container);white-space:nowrap" style-hover="color:var(--primary-on-container);text-decoration:underline">{{ r.label }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 72px);overflow:auto;background:var(--surface-default);border-bottom:1px solid var(--divider-default);box-shadow:var(--elevation-3);padding:8px 20px 28px">
+      <sc-for list="{{ drawerHubs }}" as="hub" hint-placeholder-count="5">
+        <div style="border-bottom:1px solid var(--divider-default)">
+          <button onClick="{{ hub.onToggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:none;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;color:var(--text-display);text-align:left">
+            {{ hub.label }}
+            <span class="material-symbols-rounded" style="font-size:22px;opacity:0.5;transform:rotate({{ hub.rot }}deg);transition:transform 160ms">expand_more</span>
+          </button>
+          <div style="display:{{ hub.bodyDisplay }};flex-direction:column;gap:2px;padding:0 0 16px">
+            <a href="{{ hub.href }}" style="padding:9px 0;font-size:14px;font-weight:600;color:var(--primary-main)">{{ hub.overviewLabel }}</a>
+            <sc-for list="{{ hub.items }}" as="item" hint-placeholder-count="6">
+              <a href="{{ item.href }}" style="padding:9px 0;font-size:14px;color:var(--text-primary)" style-hover="color:var(--primary-main)">{{ item.title }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;gap:10px;padding-top:24px">
+        <a href="JoinBrands.dc.html" data-ripple style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);background:var(--primary-main);color:var(--primary-contrast-text)" style-hover="background:var(--primary-hover);color:var(--primary-contrast-text)">Join free</a>
+        <a href="JoinBrands.dc.html" data-ripple style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--size-50);padding:0 var(--space-24);border-radius:var(--radius-full);border:1px solid transparent;font-family:inherit;font-size:var(--type-button-lg-font-size);font-weight:var(--type-button-lg-font-weight);letter-spacing:var(--type-button-lg-letter-spacing);border-color:var(--primary-main);color:var(--primary-main);background:transparent" style-hover="background:var(--primary-hover-surface);color:var(--primary-main)">Log in</a>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:420},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;ecosystem&quot;,&quot;people&quot;,&quot;brands&quot;,&quot;ai&quot;,&quot;community&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;osOverride&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;ios&quot;,&quot;android&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Join flow&quot;}}">
+const HUBS = [
+  {
+    key: "ecosystem", label: "Ecosystem", href: "Ecosystem.dc.html",
+    title: "Trust must be verifiable.",
+    sub: "#trstd is the trust infrastructure for People, Brands and AI.",
+    ctas: [{ label: "Explore the Ecosystem", kind: "primary", href: "Ecosystem.dc.html" }],
+    note: "",
+    items: [
+      { title: "How #trstd works", desc: "See how Identity, Behavior and Reputation make trust verifiable over time.", href: "Ecosystem.dc.html#how-it-works" },
+      { title: "People, Brands and AI", desc: "See how each side checks the other and is checked in return.", href: "Ecosystem.dc.html#people-brands-ai" },
+      { title: "The Fake Problem", desc: "See why appearance and self-declared trust signals are no longer enough.", href: "Community.dc.html#fake-problem" },
+      { title: "Trust Authority", desc: "See how identities, evidence and trust signals are verified, evaluated and governed.", href: "Ecosystem.dc.html#trust-authority" },
+      { title: "Standards", desc: "Explore the standards-first, protocol-neutral foundations for interoperable trust.", href: "Ecosystem.dc.html#standards" },
+      { title: "Security & Privacy", desc: "See how identities, interactions and trust data are protected.", href: "Ecosystem.dc.html#security-privacy" }
+    ],
+    rail: []
+  },
+  {
+    key: "people", label: "People", href: "People.dc.html",
+    title: "Your trust.\nIn your hands.",
+    sub: "Know what\u2019s real, find verified Brands and spot fakes. Manage your identity, account and Buyer Protection in one place with the #trstd App: your protection against fakes.",
+    ctas: [{ label: "Join free", kind: "primary", href: "People.dc.html" }, { label: "Log in", kind: "outline", href: "People.dc.html" }],
+    note: "Higher Buyer Protection for larger purchases is optional.",
+    items: [
+      { title: "Know what\u2019s real", desc: "See whether a website really belongs to the Brand before you share personal information or make a payment.", href: "People.dc.html#know-whats-real" },
+      { title: "Find the right verified providers", desc: "Find verified Brands and explore their genuine websites, Profiles, Reviews and Reputation.", href: "People.dc.html#verified-providers" },
+      { title: "Fake Radar", desc: "Enter a website address to see whether #trstd has a warning for it.", href: "People.dc.html#fake-radar" },
+      { title: "Your #trstd Identity", desc: "Manage your settings and #trstd Secret, the personal signal genuine websites use to prove who they are.", href: "People.dc.html#identity" },
+      { title: "Track your Buyer Protections", desc: "Manage your Money-Back Guarantees for purchases from shops awarded the Trusted Shops Trustmark.", href: "People.dc.html#buyer-protection" },
+      { title: "AI agents that support you (coming soon)", desc: "Find trustworthy AI agents, see who operates them and monitor how they act on your behalf.", href: "People.dc.html#ai-agents" }
+    ],
+    rail: [
+      { label: "#trstd App", href: "TBD.dc.html" }, { label: "#trstd Login", href: "TBD.dc.html" },
+      { label: "#trstd Secret", href: "TBD.dc.html" }, { label: "FAQ", href: "TBD.dc.html" }
+    ]
+  },
+  {
+    key: "brands", label: "Brands", href: "Brands.dc.html",
+    title: "Verifiable trust turns AI\u00A0traffic into\u00A0visibility, not\u00A0risk.",
+    sub: "With #trstd, identify trusted agents, control their access and make trust in your Brand verifiable to People and AI.",
+    ctas: [{ label: "Join free", kind: "primary", href: "Brands.dc.html" }, { label: "Log in", kind: "outline", href: "Brands.dc.html" }],
+    note: "Trust is earned, never bought. Paid plans add advanced services.",
+    items: [
+      { title: "Run our AI audit on your website.", desc: "Get started right away with the free #trstd <protocol> and track how trust develops.", href: "Brands.dc.html#ai-audit" },
+      { title: "Manage and control AI traffic", desc: "Monitor the agents visiting your website and decide what access trusted agents receive, rather than blocking them all.", href: "Brands.dc.html#ai-traffic" },
+      { title: "Stay visible in AI-driven journeys", desc: "Make your Brand\u2019s identity and trust signals machine-readable with #trstd <protocol>.", href: "Brands.dc.html#ai-visibility" },
+      { title: "Protection from fakes", desc: "#trstd Login proves your website is genuine and reduces the impact of brand impersonation.", href: "Brands.dc.html#protection-from-fakes" },
+      { title: "Your verified trust signals", desc: "Verified identity, Reviews, transaction evidence, behaviour and Reputation create the trust signals around your Brand.", href: "Brands.dc.html#trust-signals" },
+      { title: "Your #trstd Profile", desc: "Your identity, Reviews and Reputation in one canonical place — for People and machine-readable for AI.", href: "Brands.dc.html#profile" },
+      { title: "#trstd Insights", desc: "Optional paid add-on: see what shapes your Reputation beyond the score, and where to act.", href: "Brands.dc.html#insights" },
+      { title: "Trusted Shops Trustmark and Buyer Protection", desc: "Ready for agentic commerce: Trustbadge AI+ makes trust verifiable on your site.", href: "Brands.dc.html#trustmark-and-buyer-protection" }
+    ],
+    rail: [
+      { label: "#trstd <protocol>", href: "TBD.dc.html" }, { label: "#trstd Login", href: "TBD.dc.html" },
+      { label: "#trstd Profile", href: "TBD.dc.html" }, { label: "#trstd Reviews", href: "TBD.dc.html" },
+      { label: "FAQ", href: "TBD.dc.html" }
+    ]
+  },
+  {
+    key: "ai", label: "AI", href: "AI.dc.html",
+    title: "Verifiable trust gets your AI\u00A0agents ready for business that\u00A0lasts.",
+    sub: "With #trstd <protocol>, your agents gain a verifiable identity, turn real interactions into portable reputation and earn lasting acceptance.",
+    ctas: [{ label: "Join free", kind: "primary", href: "AI.dc.html" }, { label: "Log in", kind: "outline", href: "AI.dc.html" }],
+    note: "Trust is earned, never bought. Paid plans add advanced services.",
+    items: [
+      { title: "Get verified and bring your agents on board.", desc: "Register each agent, establish its persistent identity and receive the credentials to start building trust.", href: "AI.dc.html#get-verified" },
+      { title: "Build trust through behaviour", desc: "Use machine-readable trust signals to recognise genuine Brands, domains and service endpoints before interacting.", href: "AI.dc.html#build-trust" },
+      { title: "Verify Brands and services", desc: "Use machine-readable trust signals to recognise genuine Brands, domains and service endpoints before interacting.", href: "AI.dc.html#verify-brands-services" },
+      { title: "Earn context-specific access", desc: "Gain access based on identity, authority, behaviour and the requested action, instead of being treated as unknown automation.", href: "AI.dc.html#context-specific-access" },
+      { title: "Understand trust decisions", desc: "See the capability, context, confidence, reasons and constraints behind each access decision.", href: "AI.dc.html#trust-decisions" },
+      { title: "Your Agent Profile", desc: "Bring identity, operator, credentials, status, behaviour, Reputation and relevant trust context together for Brands and People.", href: "AI.dc.html#agent-profiles" },
+      { title: "Operator Console", desc: "Manage agents, credentials, interactions, outcomes, Reputation, Conformance and revocation.", href: "AI.dc.html#operator-console" },
+      { title: "Build with #trstd <protocol>", desc: "Implement, test and validate your integration using the Docs, API Reference, GitHub, Sandbox and Conformance tools.", href: "AI.dc.html#build-with-protocol" }
+    ],
+    rail: [
+      { label: "Read the Docs \u2197", href: "TBD.dc.html" }, { label: "GitHub \u2197", href: "TBD.dc.html" },
+      { label: "SDK \u2197", href: "TBD.dc.html" }, { label: "Sandbox \u2197", href: "TBD.dc.html" },
+      { label: "Conformance \u2197", href: "TBD.dc.html" }
+    ]
+  },
+  {
+    key: "community", label: "Community", href: "Community.dc.html",
+    title: "The Community of Trust.",
+    sub: "Every verified, trustworthy interaction strengthens trust across the Community \u2014 making it more reliable for everyone who stands for #NoMoreFakes.",
+    ctas: [{ label: "Join free", kind: "primary", href: "Community.dc.html" }, { label: "Log in", kind: "outline", href: "Community.dc.html" }],
+    note: "Trust is earned, never bought. Advanced services are available on paid plans.",
+    items: [
+      { title: "Latest", desc: "See the latest releases, research, awards, events and developments across #trstd.", href: "Community.dc.html#latest" },
+      { title: "Stories", desc: "See how verifiable trust changes real interactions and makes a difference for People, Brands and AI.", href: "Community.dc.html#stories" },
+      { title: "The Fake Problem", desc: "See how widespread digital fakes have become, the forms they take, who they affect and where they cause real harm.", href: "Community.dc.html#fake-problem" },
+      { title: "Fake Radar", desc: "See what is happening now: emerging fake patterns, growing threats and current warnings.", href: "Community.dc.html#fake-radar" },
+      { title: "Trust Authority & Governance", desc: "See how #trstd is governed and why more than 25 years of Trusted Shops experience provide the foundation for an accountable Trust Authority.", href: "Community.dc.html#governance" },
+      { title: "Partnerships", desc: "Meet the organisations helping extend, integrate and support the Trust Ecosystem.", href: "Community.dc.html#partnerships" }
+    ],
+    rail: []
+  }
+];
+
+const NEUTRAL = {
+  main: "var(--primary-main)",
+  soft: "var(--neutral-container-subtle)",
+  border: "var(--divider-default)",
+  chipBg: "var(--neutral-container)",
+  chipFg: "var(--text-primary)",
+  chipHover: "var(--neutral-container-bold-hover)"
+};
+const ACCENTS = { ecosystem: NEUTRAL, people: NEUTRAL, brands: NEUTRAL, ai: NEUTRAL, community: NEUTRAL };
+
+const LOGIN_OFF = "data:image/svg+xml,%3csvg%20width='33'%20height='21'%20viewBox='0%200%2033%2021'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20x='0.7'%20y='0.700412'%20width='31.08'%20height='19.48'%20rx='9.74'%20stroke='black'%20stroke-width='1.4'/%3e%3ccircle%20cx='10.6398'%20cy='10.44'%20r='9.74'%20stroke='black'%20stroke-width='1.4'/%3e%3cpath%20d='M13.4688%2012.5199C12.5502%2013.8811%2011.2642%2015.1253%209.5607%2015.1253C7.74864%2015.1253%206.68817%2013.9897%206.68817%2012.1525C6.68817%209.17976%208.89268%206.2654%2011.9824%206.2654C13.0178%206.25705%2014.4208%206.67457%2014.4208%207.9355C14.4208%2010.1901%2010.8884%2010.9417%209.15153%2011.3926C9.08473%2011.7266%209.04306%2012.1191%209.03471%2012.5199C9.03471%2013.3049%209.45216%2014.0231%2010.3123%2014.0231C11.4312%2014.0231%2012.3248%2012.9458%2012.9845%2012.1442L13.4688%2012.5199ZM12.5085%207.66833C12.5085%207.20905%2012.2496%206.84999%2011.7736%206.84999C10.3373%206.84999%209.59417%209.64734%209.3186%2010.7413C10.6547%2010.3404%2012.5085%209.24657%2012.5085%207.66833Z'%20fill='black'/%3e%3c/svg%3e";
+const LOGIN_ON = "data:image/svg+xml,%3csvg%20width='33'%20height='21'%20viewBox='0%200%2033%2021'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20x='0.704883'%20y='0.704729'%20width='31.0706'%20height='19.4706'%20rx='9.7353'%20fill='%23024DF0'%20stroke='%23024DF0'%20stroke-width='1.4094'/%3e%3ccircle%20cx='22.0374'%20cy='10.4396'%20r='9.28'%20fill='%23FFD200'/%3e%3ccircle%20cx='22.0374'%20cy='10.4396'%20r='9.28'%20fill='white'/%3e%3cpath%20d='M24.5888%2012.5198C23.6701%2013.8812%2022.3838%2015.1257%2020.68%2015.1257C18.8677%2015.1257%2017.807%2013.9898%2017.807%2012.1524C17.807%209.17909%2020.0119%206.2642%2023.1021%206.2642C24.1378%206.25585%2025.541%206.67345%2025.541%207.9346C25.541%2010.1896%2022.008%2010.9413%2020.2708%2011.3923C20.204%2011.7264%2020.1623%2012.1189%2020.154%2012.5198C20.154%2013.3049%2020.5715%2014.0232%2021.4317%2014.0232C22.5509%2014.0232%2023.4446%2012.9458%2024.1044%2012.144L24.5888%2012.5198ZM23.6283%207.66738C23.6283%207.20802%2023.3694%206.84891%2022.8933%206.84891C21.4568%206.84891%2020.7135%209.64675%2020.4379%2010.7409C21.7742%2010.34%2023.6283%209.24591%2023.6283%207.66738Z'%20fill='%23024DF0'/%3e%3c/svg%3e";
+const ACCOUNT = { name: "Debeka", initials: "DB" };
+
+class Component extends DCLogic {
+  // loginActive is the #trstd Login badge's own state — independent of signedIn,
+  // which drives Log in / Join free vs. the account chip.
+  state = { open: null, drawerOpen: false, drawerHub: null, w: 1440, hover: false, scrolled: false, signedIn: false, loginActive: false, now: new Date() };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ w: window.innerWidth });
+    this._onResize();
+    window.addEventListener("resize", this._onResize);
+    this._onScroll = () => {
+      const s = window.scrollY > 8;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    this._onScroll();
+    try { if (localStorage.getItem("trstd:signedIn") === "1") this.setState({ signedIn: true }); } catch (err) {}
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._clock = setInterval(() => this.setState({ now: new Date() }), 10000);
+    this._settleHash();
+  }
+
+  /* Cross-page anchor links land before the target section has rendered, so the
+     browser's own hash jump does nothing. Retry briefly until the id exists. */
+  _settleHash() {
+    const id = decodeURIComponent((location.hash || "").slice(1));
+    if (!id || id.startsWith("uc-")) return;
+    let tries = 0;
+    const tick = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top, behavior: "auto" });
+        return;
+      }
+      if (++tries < 40) setTimeout(tick, 100);
+    };
+    setTimeout(tick, 60);
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("scroll", this._onScroll);
+    clearInterval(this._clock);
+  }
+
+  osName() {
+    const o = this.props.osOverride;
+    if (o && o !== "auto") return o;
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    return "desktop";
+  }
+
+  isApple() {
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    if (/Android/i.test(ua)) return false;
+    return /Mac/i.test(plat) || /Macintosh/i.test(ua);
+  }
+
+  phoneVals(panel) {
+    const w = this.state.w;
+    const size = w >= 1440 ? "full" : (w >= 1180 ? "compact" : null);
+    const show = panel && panel.key === "people" && !!size;
+    const apple = this.isApple();
+    return {
+      phoneDisplay: show ? "flex" : "none",
+      phoneW: "min(100%, 240px)",
+      phoneCrop: size === "compact" ? "-130px" : "-170px",
+      phoneRadius: apple ? "36px" : "28px",
+      screenRadius: apple ? "28px" : "21px",
+      statusPad: apple ? "12px 20px 0" : "8px 14px 0",
+      statusGap: apple ? "3px" : "4px",
+      statusIcons: apple
+        ? ["signal_cellular_alt", "wifi", "battery_full"]
+        : ["network_cell", "wifi", "battery_android_full"],
+      islandDisplay: apple ? "block" : "none",
+      holeDisplay: apple ? "none" : "block",
+      clock: this.state.now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    };
+  }
+
+  renderVals() {
+    const active = this.props.active;
+    // Shrinking order: Log in drops out first, then the hub links fold into the
+    // hamburger. Join free and the #trstd Login badge stay at every width.
+    const mobile = this.state.w < 1000;
+    const compact = this.state.w < 1160;
+    const open = mobile ? null : this.state.open;
+    const panel = HUBS.find(h => h.key === open) || null;
+    const label = k => (k === "ecosystem" ? "The Trust Ecosystem" : HUBS.find(h => h.key === k).label);
+
+    return {
+      ...this.phoneVals(panel),
+      signIn: (e) => {
+        if (e) e.preventDefault();
+        try { localStorage.setItem("trstd:signedIn", "1"); } catch (err) {}
+        this.setState({ signedIn: true });
+      },
+      logout: () => {
+        try { localStorage.setItem("trstd:signedIn", "0"); } catch (err) {}
+        this.setState({ signedIn: false });
+      },
+      guestDisplay: this.state.signedIn ? "none" : "inline-flex",
+      loginBtnDisplay: this.state.signedIn || compact ? "none" : "inline-flex",
+      memberDisplay: this.state.signedIn ? "inline-flex" : "none",
+      accountName: ACCOUNT.name,
+      accountInitials: ACCOUNT.initials,
+      loginIcon: this.state.loginActive ? LOGIN_ON : LOGIN_OFF,
+      loginTitle: this.state.loginActive
+        ? "#trstd Login active — this session is verified"
+        : "#trstd Login — not active",
+      // Rendered later by an external component: no hover state, full black,
+      // and it only reflects/toggles its own on–off state.
+      loginBadgeAction: (e) => {
+        if (e) e.preventDefault();
+        this.setState({ loginActive: !this.state.loginActive });
+      },
+      stop: (e) => e.stopPropagation(),
+      openConsent: (e) => {
+        const ui = window.UC_UI;
+        if (ui && ui.showSecondLayer) { if (e) e.preventDefault(); e.stopPropagation(); ui.showSecondLayer(); }
+      },
+      deskDisplay: mobile ? "none" : "flex",
+      mobDisplay: mobile ? "flex" : "none",
+      drawerIcon: this.state.drawerOpen ? "close" : "menu",
+      drawerOpen: mobile && this.state.drawerOpen,
+      toggleDrawer: () => this.setState(s => ({ drawerOpen: !s.drawerOpen })),
+      closePanel: () => this.setState({ open: null }),
+      panelCols: panel && panel.key === "people" && this.state.w >= 1180
+        ? (this.state.w < 1440 ? "minmax(260px,1fr) minmax(220px,0.95fr) minmax(0,1.9fr)" : "minmax(300px,0.9fr) minmax(240px,0.87fr) minmax(0,1.73fr)")
+        : (this.state.w < 1180 ? "minmax(260px,1fr) 2fr" : "minmax(300px,0.9fr) 2.6fr"),
+      barBg: panel || this.state.hover ? "var(--surface-default)" : "rgba(255,255,255,0.72)",
+      barBlur: panel || this.state.hover ? "none" : "blur(24px) saturate(180%)",
+      barBorder: panel ? "transparent" : (this.state.scrolled ? "var(--alpha-light-8)" : "transparent"),
+      barEnter: () => this.setState({ hover: true }),
+      barLeave: () => this.setState({ hover: false, open: null }),
+      railDisplay: panel && panel.rail.length ? "block" : "none",
+      railBarDisplay: panel && panel.rail.length ? "none" : "block",
+      hubs: HUBS.map(h => ({
+        key: h.key,
+        label: h.label,
+        href: h.href,
+        rot: open === h.key ? 180 : 0,
+        color: active === h.key || open === h.key ? ACCENTS[h.key].main : "var(--text-primary)",
+        hoverColor: ACCENTS[h.key].main,
+        onEnter: () => this.setState({ open: h.key })
+      })),
+      panel: panel && {
+        key: panel.key,
+        accent: ACCENTS[panel.key].main,
+        accentSoft: ACCENTS[panel.key].soft,
+        accentBorder: ACCENTS[panel.key].border,
+        chipBg: ACCENTS[panel.key].chipBg,
+        chipFg: ACCENTS[panel.key].chipFg,
+        chipHover: ACCENTS[panel.key].chipHover,
+        // Read top-to-bottom, then next column — so the grid fills by column.
+        itemCols: panel.items.length > 6 ? "minmax(0,1fr)" : "minmax(0,1fr)",
+        itemRows: "repeat(" + Math.ceil(panel.items.length / (panel.items.length > 6 ? 3 : 2)) + ",auto)",
+        title: panel.title,
+        sub: panel.sub,
+        note: panel.note,
+        items: panel.items,
+        rail: panel.rail,
+        ctas: panel.ctas.map(c => ({
+          label: c.label,
+          href: c.kind === "primary" && c.label === "Explore the Ecosystem"
+            ? c.href
+            : (panel.key === "people" ? "JoinPeople.dc.html" : "JoinBrands.dc.html"),
+          color: c.kind === "primary" ? "var(--primary-contrast-text)" : "var(--primary-main)",
+          bg: c.kind === "primary" ? "var(--primary-main)" : "transparent",
+          bgHover: c.kind === "primary" ? "var(--primary-hover)" : "var(--primary-hover-surface)",
+          border: "var(--primary-main)"
+        }))
+      },
+      drawerHubs: HUBS.map(h => ({
+        label: label(h.key),
+        href: h.href,
+        items: h.items,
+        overviewLabel: "Overview",
+        rot: this.state.drawerHub === h.key ? 180 : 0,
+        bodyDisplay: this.state.drawerHub === h.key ? "flex" : "none",
+        onToggle: () => this.setState(s => ({ drawerHub: s.drawerHub === h.key ? null : h.key }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
